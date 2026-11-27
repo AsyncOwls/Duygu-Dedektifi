@@ -1,5 +1,7 @@
 export var STRINGS = {
 
+  appName: 'Hangi Duygu?',
+
   tutorial: {
     skip:    'Atla',
     next:    'İleri →',
@@ -9,8 +11,8 @@ export var STRINGS = {
         grad:    'linear-gradient(155deg,#FF6B7A 0%,#FF8C42 50%,#FFC93C 100%)',
         shadow:  'rgba(255,100,60,0.5)',
         tag:     'HOŞ GELDİN',
-        title:   'Duygu Avı',
-        caption: 'En iyi duygu avcısı kim?',
+        title:   'Hangi Duygu?',
+        caption: 'Anlat, hissettir, tahmin et.',
       },
       {
         grad:    'linear-gradient(155deg,#B14AED,#3D5AFE)',
@@ -49,6 +51,13 @@ export var STRINGS = {
     archiveEmpty:    'Henüz kayıtlı oyun yok',
     archiveEmptySub: 'Oyun bitince otomatik kaydedilir',
     archiveSwipeHint:'Silmek için sola kaydır',
+    titleLine1:      'Hangi',
+    titleLine2:      'Duygu?',
+    tagline:         'Anlat. Hissettir. Tahmin et.',
+    archiveBtn:      'Kayıtlı Oyunlar',
+    settingsBtn:     'Ayarlar',
+    emotionListBtn:  'Duygu Havuzu',
+    themeLabel:      'Renk:',
     steps:           ['Salla', 'Oyna', 'Tahmin'],
     stepRotate:      'Döndür',
     newGame:      'Yeni Oyun →',

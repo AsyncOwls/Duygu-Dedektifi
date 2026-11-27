@@ -30,63 +30,63 @@ export var CARDS = {
     /* ❤️ Kırmızı — Öfke Ailesi */
     "Nefret": {
       kartlar: [
-        ["Zorba", "Duvar", "Zehir", "Çöp kutusu", "Engelle tuşu"],
-        ["İkiyüzlü", "Maske", "Çamur", "Kara liste", "Alaycı gülüş"],
-        ["Diken", "Sivrisinek", "Ezber", "Çürük", "Tırnak sesi"],
+        ["Zorba", "Duvar", "Çöp kutusu", "Okul bahçesi", "Servis koltuğu"],
+        ["Maske", "Çamur", "Kayıtlı ses", "Takım kaptanı", "Aile düğünü"],
+        ["Diken", "Ezber", "Yaz okulu", "Zorunlu kurs", "Soğuk patates"],
       ],
       not: "Derin bir incinmenin sinyali; hissetmek normal, nasıl davranacağını sen seçersin.", zorluk: 2,
     },
     "Kızgınlık": {
       kartlar: [
-        ["Kardeş", "Kapı", "Kırmızı ışık", "Kuyruk", "Düdük"],
-        ["Lafın yarısı", "Sessize alma", "Arka sıra", "Toplantı", "Omuz silkme"],
+        ["Kardeş", "Kapı", "Şarj kablosu", "Kuyruk", "Düdük"],
+        ["Lafın yarısı", "Sessize alma", "Arka sıra", "Toplantı", "Grup ödevi"],
         ["Kum kalesi", "Maket", "Kahve lekesi", "Silinen dosya", "Lego kule"],
       ],
       not: "Sınırının aşıldığını haber verir; seni ve değerlerini korumak için var.", zorluk: 1,
     },
     "Arzu": {
       kartlar: [
-        ["Mıknatıs", "Harçlık", "Gece yarısı", "Sıcak ekmek", "Uzak ışıklar"],
-        ["Çikolata", "Pastane camı", "Lunapark", "Parfüm", "Son dilim"],
-        ["Yat", "Kırmızı halı", "Uçak bileti", "Sınırsız kart", "Lüks otel"],
+        ["Harçlık", "Gece yarısı", "Sıcak ekmek", "Uzak ışıklar", "Fırın önü"],
+        ["Çikolata", "Pastane", "Lunapark", "Parfüm", "Kalabalık masa"],
+        ["Marina", "Dergi kapağı", "Uçak bileti", "Babanın kartı", "Otel lobisi"],
       ],
       not: "Neyi istediğini gösterir; hedeflerini bulmana yardım eden bir pusula.", zorluk: 3,
     },
     "Sabırsızlık": {
       kartlar: [
-        ["Kargo", "Durak", "Kum saati", "Asansör", "Yarın"],
-        ["Salyangoz", "Trafik", "Yükleme ekranı", "Mikrodalga", "Bekleme müziği"],
-        ["Takvim", "Kapalı hediye", "Fırındaki kek", "Ders bitimi", "Dizi finali"],
+        ["Kargo", "Durak", "Asansör", "Yarın", "Pencere önü"],
+        ["Trafik", "Mikrodalga", "Dedenin hikâyesi", "Eski laptop", "Banka şubesi"],
+        ["Takvim", "Oturma odası", "Fırındaki kek", "Son ders", "Dizi finali"],
       ],
       not: "Bir şeyi çok önemsediğini gösterir; derin bir nefes beklemeyi kolaylaştırır.", zorluk: 2,
     },
     "İnat": {
       kartlar: [
-        ["Baba", "Keçi", "Kaya", "Akşam yemeği", "Son söz"],
+        ["Baba", "Akşam yemeği", "Soğuk çorba", "Duvar saati", "Kapalı kapı"],
         ["Anne", "Atkı", "Şemsiye", "Soğuk kış", "Eşik"],
-        ["Münazara", "Eşek", "Beton", "Bahis", "Kapanmayan konu"],
+        ["Bahis", "Yol tarifi", "Navigasyon", "Dede", "Dağ yolu"],
       ],
       not: "Sözünü korumaya çalışırsın; ama bazen esneyebilmek de bir güçtür.", zorluk: 2,
     },
     "İsyan": {
       kartlar: [
-        ["Müdür", "Kural", "Megafon", "Kafes", "Saç kesimi"],
-        ["Eve dönüş saati", "Duvar yazısı", "Tişört sloganı", "Ev kuralları", "Kırmızı çizgi"],
-        ["Pankart", "Okul meclisi", "Yasak", "Toplu ceza", "Gitar riffi"],
+        ["Müdür", "Saç kesimi", "Forma", "Sabah töreni", "Makas"],
+        ["Eve dönüş saati", "Tişört", "Sokak lambası", "Anahtar", "Mahalle parkı"],
+        ["Okul meclisi", "Teneffüs iptali", "Gitar", "Garaj", "Kantin"],
       ],
       not: "Haksızlığa ses çıkarma isteği; doğru yolla kullanınca gerçek değişim yaratır.", zorluk: 2,
     },
     "Hınç": {
       kartlar: [
-        ["Eski defter", "Rövanş", "Ekran görüntüsü", "Hesap", "Yıllar sonra"],
-        ["Pusu", "Soğuk yemek", "Örümcek ağı", "Doğru zaman", "Sınıf grubu"],
-        ["Yara izi", "Ezilmiş oyuncak", "İlkokul", "Unutulmayan söz", "Sessiz bakış"],
+        ["Eski defter", "Ekran görüntüsü", "Yıllar sonra", "Mezunlar buluşması", "Kantin masası"],
+        ["Sınıf grubu", "Yetenek yarışması", "Eski takım", "Seçme listesi", "Bir yıl sonra"],
+        ["Ezilmiş oyuncak", "İlkokul", "Bisiklet zinciri", "Apartman bahçesi", "Eylül"],
       ],
       not: "Kin de denir. İncinen yanın adalet istiyor; konuşmak, biriktirmekten iyi gelir.", zorluk: 3,
     },
     "Tutku": {
       kartlar: [
-        ["Gitar", "Nasır", "Usta", "Ateş", "Gün doğumu"],
+        ["Gitar", "Nasır", "Usta", "Eski amfi", "Gün doğumu"],
         ["Krampon", "Antrenman", "Saha ışıkları", "Ter", "Kış sabahı"],
         ["Fırça", "Tuval", "Unutulan yemek", "Defalarca", "Sabaha karşı"],
       ],
@@ -94,17 +94,17 @@ export var CARDS = {
     },
     "Hırs": {
       kartlar: [
-        ["Merdiven", "Sıralama", "Kütüphane", "Kronometre", "Taç"],
-        ["Kasa", "Altın", "Patron", "Ofis", "Daha fazlası"],
-        ["Rekor", "Podyum", "Sakatlık", "Ekstra tur", "Ağırlık"],
+        ["Sıralama", "Kütüphane", "Kronometre", "Yaz kampı", "Gece lambası"],
+        ["Limonata standı", "Hesap makinesi", "Mahalle", "Kuzen", "Patron"],
+        ["Sakatlık", "Ekstra tur", "Spor salonu", "Antrenör", "İkinci sıra"],
       ],
       not: "Seni hedefe iten bir motor; arada dinlenirsen çok daha iyi çalışır.", zorluk: 3,
     },
     "Aşk": {
       kartlar: [
-        ["Mektup", "Kelebek", "Ödünç kalem", "Balkon", "Yaz akşamı"],
+        ["Mektup", "Otobüs durağı", "Ödünç kalem", "Balkon", "Yaz akşamı"],
         ["Çevrim içi", "Emoji", "Şarkı listesi", "Yan koltuk", "Sabaha kadar"],
-        ["Gül", "Yıldızlı gece", "Okul gezisi", "Ağaç kabuğu", "Sinema"],
+        ["Okul gezisi", "Sinema", "Patlamış mısır", "Yağmurluk", "Son otobüs"],
       ],
       not: "Birine yakınlık duymak çok doğal; kalbinin bağ kurma isteğini gösterir.", zorluk: 1,
     },
@@ -112,7 +112,7 @@ export var CARDS = {
     /* 🧡 Turuncu — Heyecan Ailesi */
     "Heyecan": {
       kartlar: [
-        ["Bavul", "Geri sayım", "Perde", "Peron", "Sabah 5"],
+        ["Bavul", "Hazır çanta", "Perde", "Peron", "Sabah 5"],
         ["Zarf", "Kurdele", "Sahne arkası", "Kayıt tuşu", "Anons"],
         ["Çadır", "Dönme dolap", "İlk uçuş", "Nehir", "Kar yağışı"],
       ],
@@ -120,33 +120,33 @@ export var CARDS = {
     },
     "Coşku": {
       kartlar: [
-        ["Davul", "Kar tatili", "Havai fişek", "Dalga", "Mahalle maçı"],
-        ["Düğün", "Halay", "Konfeti", "Korna sesi", "Bayram"],
-        ["Konser", "Tribün", "Bayrak", "Nakarat", "Havadaki eller"],
+        ["Davul", "Kar tatili", "Kamyonet", "Dalga", "Mahalle maçı"],
+        ["Düğün", "Korna sesi", "Bayram", "Amca", "Minibüs"],
+        ["Konser", "Tribün", "Bayrak", "Nakarat", "Yağmur"],
       ],
       not: "Sevincin taşmasıdır; başkalarıyla paylaşınca daha da büyür.", zorluk: 2,
     },
     "Merak": {
       kartlar: [
-        ["Anahtar deliği", "Harita", "Karşı pencere", "Fısıltı", "Uzay"],
-        ["Mikroskop", "Fosil", "Böcek", "Deney", "Neden?"],
-        ["Kilitli çekmece", "Kiracı", "Tavan arası", "Yarım cümle", "Sandık"],
+        ["Harita", "Karşı pencere", "Fısıltı", "Uzay", "Yeni komşu"],
+        ["Mikroskop", "Fosil", "Böcek", "Deney", "Arka bahçe"],
+        ["Eski çekmece", "Kiracı", "Tavan arası", "Yarım cümle", "Sandık"],
       ],
       not: "Öğrenmenin motorudur; dünyayı keşfetmeni sağlar.", zorluk: 2,
     },
     "Cesaret": {
       kartlar: [
         ["Mikrofon", "Yüksek dal", "Söz hakkı", "Derin su", "Karanlık oda"],
-        ["Tek ses", "El kaldırmak", "Koridor", "Büyük çocuk", "Titreyen bacak"],
+        ["Tek ses", "El kaldırmak", "Koridor", "Büyük çocuk", "Kantin önü"],
         ["Yüzme havuzu", "Yabancı dil", "Telefon numarası", "Kulis", "Tırmanma duvarı"],
       ],
       not: "Korkmamak değil, korkuya rağmen adım atmaktır; herkesin içinde var.", zorluk: 2,
     },
     "Şaşkınlık": {
       kartlar: [
-        ["Sihirbaz", "Kapı zili", "Sessiz arkadaş", "Yüz puan", "Ters dünya"],
-        ["Temmuzda kar", "İkiz", "Papağan", "Final sahnesi", "Dolu"],
-        ["Eski öğretmen", "Çekiliş", "Gizli yetenek", "Kapalı kutu", "Ani yağmur"],
+        ["Kapı zili", "Sessiz arkadaş", "Yüz puan", "Matematik sınavı", "Kuzenin düğünü"],
+        ["İkiz", "Papağan", "Final sahnesi", "Havaalanı", "Market kasası"],
+        ["Eski öğretmen", "Çekiliş", "Kapalı kutu", "Okul gösterisi", "Ani yağmur"],
       ],
       not: "Beynin yeni bilgiyi işliyor; birkaç saniyelik doğal bir duraklama.", zorluk: 2,
     },
@@ -160,7 +160,7 @@ export var CARDS = {
     },
     "İlham": {
       kartlar: [
-        ["Sokak müzisyeni", "Ampul", "Peçete", "Duş", "Yıldız kayması"],
+        ["Sokak müzisyeni", "Metro", "Peçete", "Duş", "Gece otobüsü"],
         ["Okyanus", "Yürüyüş", "Gün batımı", "Rüzgâr", "Kurşun kalem"],
         ["Müze", "Biyografi", "Belgesel", "Eskiz", "Tren camı"],
       ],
@@ -195,40 +195,40 @@ export var CARDS = {
     "Mutluluk": {
       kartlar: [
         ["Yavru kedi", "Bahçe", "Güneş", "Uzun masa", "Yaz tatili"],
-        ["Bayram sabahı", "Pijama partisi", "Kahkaha", "Aile arabası", "Dondurma"],
-        ["İyi haber", "Ilık rüzgâr", "Sabah kahvaltısı", "Piknik", "Kardeşler"],
+        ["Bayram sabahı", "Pijama partisi", "Kuzenler", "Aile arabası", "Dondurma"],
+        ["Telefon", "Ilık rüzgâr", "Sabah kahvaltısı", "Piknik", "Kardeşler"],
       ],
       not: "Neyin sana iyi geldiğini gösterir; o şeyleri hayatında çoğalt.", zorluk: 1,
     },
     "Neşe": {
       kartlar: [
-        ["Şakacı", "Balon", "Okul servisi", "Tavuk sesi", "Komik video"],
-        ["Su savaşı", "Palyaço", "Kar topu", "Gıdıklama", "Yastık"],
+        ["Dayı", "Balon", "Okul servisi", "Tavuk sesi", "Video"],
+        ["Su savaşı", "Palyaço", "Kar topu", "Kardeş", "Yastık"],
         ["Penguen", "Bilmece", "Maskot", "Taklit", "Hapşırık"],
       ],
       not: "Gülmek stresi azaltır ve insanları birbirine yaklaştırır.", zorluk: 1,
     },
     "Umut": {
       kartlar: [
-        ["Tohum", "Yedek kulübesi", "Gökkuşağı", "İkinci şans", "Şafak"],
-        ["Kardelen", "Mektup kutusu", "Telafi sınavı", "Yeşeren dal", "Bahar havası"],
-        ["Ufuk", "Pusula", "Kayık", "Liman", "Temiz sayfa"],
+        ["Tohum", "Yedek kulübesi", "Hastane koridoru", "Sezon sonu", "Mart ayı"],
+        ["Mektup kutusu", "Telafi sınavı", "Babaanne", "Postacı", "Mutfak penceresi"],
+        ["Kayık", "Liman", "Balıkçı", "Dürbün", "Kıyı"],
       ],
       not: "Zor zamanlarda devam etmeni sağlayan ışık; çok güçlü bir duygu.", zorluk: 2,
     },
     "Gurur": {
       kartlar: [
         ["Madalya", "İlk gol", "Aile fotoğrafı", "Sahne", "Küçük kardeş"],
-        ["Kuş evi", "Sergi", "Diploma", "Alkış", "Buzdolabı kapağı"],
-        ["Tören", "Mezuniyet", "Gazete haberi", "Annenin bakışı", "Pano"],
+        ["Kuş evi", "Sergi", "Diploma", "Okul koridoru", "Buzdolabı kapağı"],
+        ["Tören", "Mezuniyet", "Gazete haberi", "Telefon kamerası", "Pano"],
       ],
       not: "Emeğin karşılığını görmek; kendini takdir etmek çok sağlıklıdır.", zorluk: 1,
     },
     "Özgürlük": {
       kartlar: [
-        ["Bisiklet", "Ev anahtarı", "Sahil yolu", "Kuş", "Yaz sabahı"],
+        ["Bisiklet", "Ev anahtarı", "Sahil yolu", "Harita", "Yaz sabahı"],
         ["Uçurtma", "Açık deniz", "Çayır", "At", "Yalınayak"],
-        ["Kendi odan", "Karavan", "Yaz işi", "Kafes kapısı", "Tatil köyü"],
+        ["Kendi odan", "Karavan", "Yaz işi", "Ehliyet", "Tatil köyü"],
       ],
       not: "Kendi seçimlerini yapma isteği ergenlikte çok doğal ve önemli.", zorluk: 1,
     },
@@ -251,23 +251,23 @@ export var CARDS = {
     "Rahatlama": {
       kartlar: [
         ["Zil sesi", "Sınav çıkışı", "Kayıp kedi", "Ağır çanta", "Doktor"],
-        ["Bulunan telefon", "Geri gelen mesaj", "Şarj aleti", "Yeşil ışık", "Varış"],
-        ["Sıcak duş", "Gönder tuşu", "Tatil başlangıcı", "Bulunan çocuk", "İndirilen yük"],
+        ["Taksi", "Geri gelen mesaj", "Şarj aleti", "Yeşil ışık", "Varış"],
+        ["Sıcak duş", "Gönder tuşu", "Tatil başlangıcı", "AVM anonsu", "Son ödev"],
       ],
       not: "Stres bitince beden kendini sıfırlar; bu anın tadını çıkar.", zorluk: 2,
     },
     "Özgüven": {
       kartlar: [
-        ["Ayna", "Sunum", "Kendi tarzın", "Dans pisti", "Süper kahraman"],
+        ["Ayna", "Sunum", "Yeni ceket", "Dans pisti", "Yeni okul"],
         ["Kaleci", "Penaltı", "Kostüm partisi", "Kısa saç", "Sahne ışığı"],
-        ["Sınıf başkanlığı", "Kendi fikrin", "Röportaj", "Podcast", "Yüksek ses"],
+        ["Sınıf başkanlığı", "Röportaj", "Podcast", "Toplantı salonu", "Kamera"],
       ],
       not: "Hata yapsan da değerli olduğunu bilmektir; zamanla inşa edilir.", zorluk: 3,
     },
     "Zafer": {
       kartlar: [
-        ["Kupa", "Son saniye", "Dağ tepesi", "Bilgisayar oyunu", "Rakip"],
-        ["Bitiş çizgisi", "Maraton", "Konfeti yağmuru", "Seviye atlamak", "Yumruk havada"],
+        ["Gece turnuvası", "Son saniye", "Dağ tepesi", "Bilgisayar oyunu", "Rakip"],
+        ["Bitiş çizgisi", "Maraton", "Seviye", "Su şişesi", "Yağmurlu sabah"],
         ["Soyunma odası", "Final düdüğü", "Okul marşı", "Kale direği", "Dönüş otobüsü"],
       ],
       not: "Zorluğun üstesinden gelmenin coşkusu; emeğinin meyvesini kutla.", zorluk: 1,
@@ -277,16 +277,16 @@ export var CARDS = {
     "Sevgi": {
       kartlar: [
         ["Büyükanne", "Örgü atkı", "Kapı önü", "Sesli mesaj", "Sofra"],
-        ["Pati", "Ev kokusu", "Sarılmak", "Bebek", "Peluş"],
-        ["Not kâğıdı", "Kalp", "Kucak", "Yol arkadaşı", "Doğum günü"],
+        ["Pati", "Ev kokusu", "Veteriner", "Bebek", "Peluş"],
+        ["Not kâğıdı", "Yol arkadaşı", "Doğum günü", "Eski kazak", "Mutfak"],
       ],
       not: "İnsanları birbirine bağlayan güçlü bir yapıştırıcı; hepimizin ihtiyacı.", zorluk: 1,
     },
     "Şefkat": {
       kartlar: [
         ["Kuş yavrusu", "Kâbus", "Yara bandı", "Battaniye", "Küçük el"],
-        ["Ateş ölçer", "Ihlamur", "Titreyen eller", "Yaşlı kedi", "Hastane yatağı"],
-        ["Mendil", "Ninni", "Saç örgüsü", "Islak yavru", "Sıcak süt"],
+        ["Ateş ölçer", "Ihlamur", "Çorba kâsesi", "Yaşlı kedi", "Hastane yatağı"],
+        ["Mendil", "Fırtınalı gece", "Saç örgüsü", "Islak yavru", "Sıcak süt"],
       ],
       not: "Birini korumak ve kollamak istemek; aynısını kendine de gösterebilirsin.", zorluk: 2,
     },
@@ -302,15 +302,15 @@ export var CARDS = {
       kartlar: [
         ["Sokak kedisi", "Eldiven", "Yaşlı komşu", "Yağmurlu gece", "Düşen tepsi"],
         ["Yırtık ayakkabı", "Çatlak gözlük", "Unutulan beslenme", "Kenardaki çocuk", "Kış rüzgârı"],
-        ["Barınak", "Kanadı kırık kuş", "Kar fırtınası", "Sel haberi", "Mama kabı"],
+        ["Barınak", "Güvercin", "Kar fırtınası", "Sel haberi", "Mama kabı"],
       ],
       not: "Başkasının acısına kalbinin açılması; dünyayı daha iyi bir yer yapar.", zorluk: 2,
     },
     "Şükran": {
       kartlar: [
-        ["Ders notları", "Komşu teyze", "Uzatılan el", "Otobüs şoförü", "Sıcak çorba"],
+        ["Ders notları", "Komşu teyze", "Yağmurlu durak", "Otobüs şoförü", "Sıcak çorba"],
         ["Beslenme çantası", "Gece nöbeti", "Anneanne", "Ütü", "Hazır kahvaltı"],
-        ["Rehber öğretmen", "Ödünç kitap", "Tamirci", "Yardım paketi", "Taksici"],
+        ["Rehber öğretmen", "Ödünç kitap", "Tamirci", "Kargo kolisi", "Taksici"],
       ],
       not: "Minnettarlık da denir. İyiyi fark ettirir; mutluluğu gerçekten artırır.", zorluk: 3,
     },
@@ -324,9 +324,9 @@ export var CARDS = {
     },
     "Bağışlama": {
       kartlar: [
-        ["Özür", "Eski dost", "Beyaz sayfa", "Merdiven başı", "Aylar sonra"],
-        ["Abla", "Okunan günlük", "Silinen kayıt", "Uzun sarılma", "Barış çiçeği"],
-        ["Yağmur sonrası", "Bırakılan taş", "Mevsim dönümü", "Sünger", "Kapanan yara"],
+        ["Eski dost", "Merdiven başı", "Aylar sonra", "Kafe", "Ödünç bisiklet"],
+        ["Abla", "Okunan günlük", "Silinen kayıt", "Ortak oda", "Kapı tıklatması"],
+        ["Yağmur sonrası", "Mevsim dönümü", "Dedenin dükkânı", "Eski kuzen", "Bahçe kapısı"],
       ],
       not: "Karşındakinden çok seni özgürleştirir; ama hazır olmadan kendini zorlama.", zorluk: 3,
     },
@@ -334,13 +334,13 @@ export var CARDS = {
       kartlar: [
         ["Forma", "Lakap", "Grup şakası", "Mahalle", "Kamp ateşi"],
         ["Soyadı", "Memleket", "Aile ağacı", "Kahvaltı masası", "Ninenin tarifi"],
-        ["Klan", "Koro", "Gizli selam", "Okul yıllığı", "Kulüp rozeti"],
+        ["Oyun sunucusu", "Koro", "Gizli selam", "Okul yıllığı", "Kulüp rozeti"],
       ],
       not: "Bir gruba kendin olarak kabul edilmek; temel bir insan ihtiyacı.", zorluk: 2,
     },
     "Empati": {
       kartlar: [
-        ["Ayakkabı", "Gece telefonu", "Kulaklık", "Yeni öğrenci", "Gözyaşı"],
+        ["Gece telefonu", "Kulaklık", "Yeni öğrenci", "Otobüs camı", "Arka koridor"],
         ["Tekerlekli sandalye", "İşaret dili", "Başka dil", "Uzun yürüyüş", "Sessiz sofra"],
         ["Kanepe", "Çay bardağı", "Balkon sohbeti", "Ayrılık haberi", "Sorulmamış soru"],
       ],
@@ -348,9 +348,9 @@ export var CARDS = {
     },
     "Sakinlik": {
       kartlar: [
-        ["Deniz feneri", "Nefes", "Telaşlı kalabalık", "Bozuk araba", "Kaplumbağa"],
+        ["Deniz feneri", "Telaşlı kalabalık", "Bozuk araba", "Gece yolu", "Küçük kuzen"],
         ["Yangın tatbikatı", "Kayıp çocuk", "Ağlayan bebek", "İlk yardım", "Uzun kuyruk"],
-        ["Pilot", "Rötar", "Bozuk plan", "Buz kalıbı", "Ağır çekim"],
+        ["Pilot", "Rötar", "Bozuk plan", "Türbülans", "Kabin"],
       ],
       not: "Zor anlarda net düşünmeni sağlar; nefesle güçlenen bir kas gibi.", zorluk: 2,
     },
@@ -358,9 +358,9 @@ export var CARDS = {
     /* 💙 Mavi — Üzüntü Ailesi */
     "Üzüntü": {
       kartlar: [
-        ["Yaşlı köpek", "Boş oda", "Yağmur bulutu", "Gelen haber", "Solan çiçek"],
-        ["Koli", "Veda partisi", "Son gün", "Boş sıra", "İstasyon"],
-        ["Elenme", "Silinen fotoğraflar", "Devrilen saksı", "Sessiz akşam", "Islak yastık"],
+        ["Yaşlı köpek", "Boş oda", "Gelen haber", "Bahçe kulübesi", "Su kabı"],
+        ["Koli", "Kamyon", "Son gün", "Boş sıra", "İstasyon"],
+        ["Elenme", "Devrilen saksı", "Sessiz akşam", "Kulüp listesi", "Eve dönüş yolu"],
       ],
       not: "Kayıpları işlemeni sağlar; ağlamak zayıflık değil, iyileşmenin parçası.", zorluk: 1,
     },
@@ -368,39 +368,39 @@ export var CARDS = {
       kartlar: [
         ["Eski mahalle", "Fotoğraf albümü", "Görüntülü arama", "Tren", "O şarkı"],
         ["Parfüm şişesi", "Yazlık", "Kurabiye kokusu", "Bayram telefonu", "Kartpostal"],
-        ["Gurbet", "Havalimanı", "Saat farkı", "Eski forma", "Boş yatak"],
+        ["Almanya", "Havalimanı", "Saat farkı", "Eski forma", "Üst ranza"],
       ],
       not: "Birini ya da bir şeyi ne kadar değerli bulduğunu gösterir.", zorluk: 1,
     },
     "Yalnızlık": {
       kartlar: [
-        ["Issız ada", "Cumartesi akşamı", "Kalabalık kantin", "Sessiz telefon", "Yeni şehir"],
-        ["Teneffüs", "Yemekhane", "Tek tabak", "Uzun koridor", "Ekran ışığı"],
-        ["Astronot", "Kutup", "Tek ağaç", "Deniz kabuğu", "Gece treni"],
+        ["Pizza kutusu", "Cumartesi akşamı", "Kalabalık kantin", "Sessiz telefon", "Yeni şehir"],
+        ["Teneffüs", "Yemekhane", "Merdiven altı", "Uzun koridor", "Ekran ışığı"],
+        ["Astronot", "Kutup", "Telsiz", "Deniz kabuğu", "Gece treni"],
       ],
       not: "Bağ kurma ihtiyacının sinyali; çok genç hisseder, küçük bir adım değiştirebilir.", zorluk: 2,
     },
     "Pişmanlık": {
       kartlar: [
-        ["Geri al tuşu", "Saat 2", "Tartışma", "Son bakış", "Yarım mektup"],
-        ["Başvuru formu", "Silgi", "Reddedilen teklif", "Cevapsız soru", "Dün"],
-        ["Açılmayan telefon", "Söylenmeyen söz", "Kapı aralığı", "Atlanan kutlama", "Kaçırılan veda"],
+        ["Saat 2", "Tartışma", "Yarım mektup", "Taksi", "Doğum günü pastası"],
+        ["Başvuru formu", "Silgi", "Reddedilen teklif", "Kulüp tanıtımı", "Son tarih"],
+        ["Açılmayan telefon", "Kapı aralığı", "Atlanan kutlama", "Taşınan arkadaş", "Otogar"],
       ],
       not: "Hatalarından ders almanı sağlar; kendini affetmek de bir sonraki adım.", zorluk: 2,
     },
     "Hayal Kırıklığı": {
       kartlar: [
-        ["Maç bileti", "İptal mesajı", "Sönen balon", "Pencere kenarı", "Fragman"],
-        ["Paket", "Yağmurlu tatil", "Tatsız pasta", "Ertelenen gezi", "Fotoğraftaki otel"],
-        ["İmza günü", "İdol", "Sahte gülüş", "Gelmeyen misafir", "Aynı not"],
+        ["Maç bileti", "İptal mesajı", "Yağmurlu cumartesi", "Pencere kenarı", "Fragman"],
+        ["Paket", "Online sipariş", "Pasta", "Ertelenen gezi", "Fotoğraftaki otel"],
+        ["İmza günü", "İdol", "Poster", "Gelmeyen misafir", "Aynı not"],
       ],
       not: "Beklentilerini gösterir; neyi önemsediğini anlamana yardım eder.", zorluk: 2,
     },
     "Dışlanmışlık": {
       kartlar: [
-        ["Grup fotoğrafı", "Cam arkası", "Takım seçimi", "Davetiye", "Tek sandalye"],
+        ["Grup fotoğrafı", "Cam arkası", "Takım seçimi", "Davetiye", "Bahçe partisi"],
         ["Mesaj grubu", "Gizli hesap", "Etiket", "Görüldü", "Parti fotoğrafları"],
-        ["İp atlama", "Saklambaç", "Son seçilen", "Kale arkası", "İç şaka"],
+        ["İp atlama", "Saklambaç", "Mahalle çocukları", "Kale arkası", "İç şaka"],
       ],
       not: "Beyin bunu fiziksel acı gibi işler; hissetmen çok doğal ve gerçek.", zorluk: 2,
     },
@@ -408,31 +408,31 @@ export var CARDS = {
       kartlar: [
         ["Tavan", "Donmuş ekran", "Pazar öğleden sonra", "Çöl", "Yankı"],
         ["Gri gün", "Sonsuz kaydırma", "Soğuk çay", "Aynı sabah", "Kumanda"],
-        ["Final sonrası", "Toplanmış çadır", "Issız stadyum", "Sönmüş ateş", "Saatlerce"],
+        ["Final sonrası", "Toplanmış çadır", "Issız stadyum", "Boş bardaklar", "Saatlerce"],
       ],
       not: "Zihin yorulunca bazen böyle durur; uzun sürerse güvendiğin biriyle konuş.", zorluk: 3,
     },
     "Tükenmişlik": {
       kartlar: [
-        ["Yüzde bir şarj", "Alarm", "Deneme sınavı", "Eriyen mum", "Kum torbası"],
+        ["Alarm", "Deneme sınavı", "Kum torbası", "Okul çantası", "Mutfak masası"],
         ["Dershane", "Ödev yığını", "Kahve", "Bitmeyen hafta", "Servis"],
-        ["Bulaşık", "Bozuk pil", "Kuru toprak", "Sönük ekran", "Koşu bandı"],
+        ["Bulaşık", "Kuru toprak", "Market poşeti", "Küçük kardeşler", "Gece vardiyası"],
       ],
       not: "Bedenin dinlenmek istiyor; mola vermek tembellik değil, ihtiyaç.", zorluk: 2,
     },
     "Çaresizlik": {
       kartlar: [
-        ["Labirent", "Bataklık", "Çekmeyen telefon", "Taşınma", "Bekleme salonu"],
-        ["Duvar arkası", "Tartışan sesler", "Büyükler", "Kesik internet", "Kayan halat"],
-        ["Akıntı", "Kum fırtınası", "Çözülmeyen soru", "Sinyal yok", "Bozuk pusula"],
+        ["Çekmeyen telefon", "Taşınma", "Bekleme salonu", "Veteriner kliniği", "Yağmurlu yol"],
+        ["Duvar arkası", "Tartışan sesler", "Büyükler", "Kesik internet", "Ranza"],
+        ["Akıntı", "Sahil", "Şişme bot", "Sinyal yok", "Cankurtaran kulübesi"],
       ],
       not: "Elinde olmayan şeyler olabilir; yardım istemek en güçlü hamledir.", zorluk: 3,
     },
     "Melankoli": {
       kartlar: [
-        ["Sonbahar", "Buğulu cam", "Plak", "Sahil", "Martı"],
-        ["Sokak lambası", "Eski sinema", "Vapur", "Kahve fincanı", "Gri gökyüzü"],
-        ["Sararmış fotoğraf", "Çocukluk odası", "Kuru yaprak", "Piyano", "Saat tıkırtısı"],
+        ["Sonbahar", "Çay ocağı", "Plak", "Sahil", "Martı"],
+        ["Sokak lambası", "Eski sinema", "Vapur", "Kahve fincanı", "Akşamüstü"],
+        ["Eski dergi", "Çocukluk odası", "Bahçe", "Piyano", "Saat tıkırtısı"],
       ],
       not: "Belli bir sebebi olmayan, biraz tatlı bir hüzün; şarkıların ilham kaynağı.", zorluk: 3,
     },
@@ -450,7 +450,7 @@ export var CARDS = {
       kartlar: [
         ["Ünlü sporcu", "Üst sınıf", "Gökdelen", "Ressam", "Yaşlı balıkçı"],
         ["Fen öğretmeni", "Ağabey", "İtfaiyeci", "Canlı yayın", "Usta eller"],
-        ["Piramit", "Kartal", "Çizim defteri", "Dev ağaç", "Dahi"],
+        ["Piramit", "Kartal", "Çizim defteri", "Dev ağaç", "Satranç kulübü"],
       ],
       not: "Kim olmak istediğini gösterir; ilham kaynağın olabilir.", zorluk: 2,
     },
@@ -458,7 +458,7 @@ export var CARDS = {
       kartlar: [
         ["Dedikodu", "Bileklik", "Köpek", "Teklif", "Yağmurlu maç"],
         ["Kötü sezon", "Taraftar", "Yırtık bayrak", "Kombine", "Deplasman"],
-        ["Yemin", "Ağaç ev", "Ortak sır", "Sorgu", "Yeni grup"],
+        ["Sınıf değişikliği", "Ağaç ev", "Ortak sır", "Sorgu", "Yeni grup"],
       ],
       not: "Değer verdiklerinin yanında durmak; ama seni inciten bir ilişkide kalmak zorunda değilsin.", zorluk: 3,
     },
@@ -473,40 +473,40 @@ export var CARDS = {
     "Kıskançlık": {
       kartlar: [
         ["Yeni arkadaş", "Profil", "Sınıf birincisi", "Ortak fotoğraf", "Üçüncü kişi"],
-        ["Yeni kardeş", "Övgü", "Ön koltuk", "Hediye paketi", "Komşunun tavuğu"],
-        ["Dans partneri", "İkili", "Gülüşmeler", "Kalp emojisi", "Mezuniyet dansı"],
+        ["Yeni kardeş", "Övgü", "Ön koltuk", "Hediye paketi", "Bayram harçlığı"],
+        ["Dans partneri", "İkili", "Mezuniyet dansı", "Prova", "Koridor köşesi"],
       ],
       not: "Değer verdiğin şeyi kaybetme korkusu; konuşmak çoğu zaman iyi gelir.", zorluk: 1,
     },
     "Adalet": {
       kartlar: [
-        ["Hakem", "Torpil", "Not itirazı", "Pizza", "Sıra"],
+        ["Hakem", "Müdürün yeğeni", "Not itirazı", "Pizza", "Sıra"],
         ["Eşit pay", "Tanık", "Kanıt", "Kamera kaydı", "Oy sandığı"],
-        ["Hile", "Puan tablosu", "Jüri", "Kura", "Video hakem"],
+        ["Kart oyunu", "Puan tablosu", "Jüri", "Kura", "Video hakem"],
       ],
       not: "Doğruyu önemsediğini gösterir; sesini duyurman için güçlü bir pusula.", zorluk: 2,
     },
     "Suçluluk": {
       kartlar: [
-        ["Çakıl taşı", "Azarlanan kardeş", "Yalan", "Leke", "Dolap"],
-        ["Kırık vazo", "Ödünç kazak", "Yırtılan kitap", "Anahtar şıngırtısı", "Halı altı"],
-        ["Kaçan kedi", "Açık pencere", "Kayıp yüzük", "Kopya", "Ağır adımlar"],
+        ["Çakıl taşı", "Azarlanan kardeş", "Annenin sorusu", "Leke", "Dolap"],
+        ["Kırık vazo", "Ödünç kazak", "Yırtılan kitap", "Anahtar şıngırtısı", "Yatak altı"],
+        ["Kaçan kedi", "Açık pencere", "Kayıp yüzük", "Kurs parası", "Ağır adımlar"],
       ],
       not: "Değerlerine ters düştüğünü söyler; telafi etmek yükü hafifletir.", zorluk: 2,
     },
     "Kibir": {
       kartlar: [
-        ["Tavus kuşu", "Takipçi", "Pahalı ayakkabı", "Taht", "Selam"],
-        ["Kupa rafı", "Burun", "Çalım", "VIP", "Lüks araba"],
-        ["Kraliçe", "Ansiklopedi", "Alkışçı", "Altın varak", "Balkon konuşması"],
+        ["Takipçi", "Pahalı ayakkabı", "Selam", "Yeni telefon", "Okul kapısı"],
+        ["Kupa rafı", "Çalım", "Lüks araba", "Eski arkadaş", "Restoran"],
+        ["Ansiklopedi", "Balkon konuşması", "Bilgi yarışması", "Yemek davetiyesi", "Altın varak"],
       ],
       not: "Kendini beğenmişlik de denir. Çoğu zaman içteki güvensizliği saklar.", zorluk: 2,
     },
     "Onur": {
       kartlar: [
-        ["Kopya kâğıdı", "Beyaz gömlek", "Verilen söz", "Şövalye", "Cüzdan"],
-        ["İtiraf", "Kayıp eşya", "Para üstü", "Hakem hatası", "Kalkan"],
-        ["Dedenin saati", "Madalyon", "Bayrak direği", "Kalabalık meydan", "Temiz sicil"],
+        ["Kopya kâğıdı", "Beyaz gömlek", "Verilen söz", "Sınav salonu", "Cüzdan"],
+        ["İtiraf", "Kayıp eşya", "Para üstü", "Hakem hatası", "Mahalle bakkalı"],
+        ["Dedenin saati", "Madalyon", "Bayrak direği", "Kalabalık meydan", "Okul kaydı"],
       ],
       not: "Değerlerine uygun yaşamanın verdiği his; kendine saygı duymanı sağlar.", zorluk: 3,
     },
@@ -514,7 +514,7 @@ export var CARDS = {
       kartlar: [
         ["Turnuva", "Kanka", "Satranç", "Yarış pisti", "İki aday"],
         ["Fen olimpiyatı", "Ortalama", "Kuzenler", "Liste başı", "Ders zili"],
-        ["Skor tablosu", "Oyun konsolu", "Lider tablosu", "Bilek güreşi", "Yumurta koşusu"],
+        ["Skor tablosu", "Oyun konsolu", "Bowling", "Bilek güreşi", "Yumurta koşusu"],
       ],
       not: "Seni geliştirir; kazanmak kadar adil oynamak da önemli.", zorluk: 1,
     },
@@ -522,55 +522,55 @@ export var CARDS = {
     /* 💜 Mor — Korku Ailesi */
     "Korku": {
       kartlar: [
-        ["Karanlık koridor", "Tıkırtı", "Bodrum", "Fırtına", "Bilinmeyen numara"],
-        ["Orman", "Yılan", "Kuyu", "Köpek havlaması", "Sis"],
-        ["Dişçi", "İğne", "Cam köprü", "Palyaço maskesi", "Terk edilmiş ev"],
+        ["Apartman merdiveni", "Tıkırtı", "Bodrum", "Fırtına", "Bilinmeyen numara"],
+        ["Orman", "Kamp", "Kuyu", "Köpek havlaması", "Sis"],
+        ["Dişçi", "İğne", "Cam köprü", "Tiyatro kostümü", "Eski bina"],
       ],
       not: "Seni tehlikeden koruyan alarm sistemi; en cesur insanda bile var.", zorluk: 1,
     },
     "Kaygı": {
       kartlar: [
-        ["Sınav sabahı", "Hamster çarkı", "Akrabalar", "Saat 3", "Bildirim"],
-        ["Tercih listesi", "Meslek", "Gelecek yıl", "Sonuç ekranı", "Tırnak"],
+        ["Sınav sabahı", "Yorgan", "Akrabalar", "Saat 3", "Bildirim"],
+        ["Tercih listesi", "Meslek", "Gelecek yıl", "Sonuç ekranı", "Rehberlik odası"],
         ["Okunmamış mesaj", "Sahne sırası", "Sağlık kontrolü", "Randevu", "Pazartesi sabahı"],
       ],
       not: "Beynin seni hazırlamaya çalışıyor; yavaş nefes bu alarmı kısar.", zorluk: 1,
     },
     "Utanç": {
       kartlar: [
-        ["Kırmızı kalem", "Görünmezlik pelerini", "Video", "Devekuşu", "Aile yemeği"],
-        ["Kapüşon", "Sızan sır", "Ekran paylaşımı", "Veli toplantısı", "Kapanan kamera"],
-        ["Sınıf tekrarı", "Yırtık çanta", "Tahta başı", "Sessizleşen oda", "Çorap deliği"],
+        ["Kırmızı kalem", "Okul gazetesi", "Video", "Kantin", "Aile yemeği"],
+        ["Ödev sunumu", "Sızan sır", "Ekran paylaşımı", "Veli toplantısı", "Kapanan kamera"],
+        ["Sınıf tekrarı", "Yırtık çanta", "Tahta başı", "Kapı eşiği", "Çorap deliği"],
       ],
       not: "Herkes yaşar ama az konuşulur; paylaştıkça gücünü kaybeder.", zorluk: 2,
     },
     "Kafa Karışıklığı": {
       kartlar: [
-        ["Yumak", "Kroki", "İki öğretmen", "Kavşak", "Matematik"],
-        ["İki davet", "Yazı tura", "Muamma", "Yarım talimat", "Bulanık fotoğraf"],
+        ["Kampüs", "Kroki", "İki öğretmen", "Kavşak", "Matematik"],
+        ["İki davet", "Yazı tura", "Akraba isimleri", "Yarım talimat", "Bulanık fotoğraf"],
         ["Yabancı şehir", "Metro haritası", "Kullanım kılavuzu", "Kod hatası", "Ters yön"],
       ],
       not: "Öğrenmenin ilk adımı; anlamadığını söylemek cesaret ister.", zorluk: 2,
     },
     "Güvensizlik": {
       kartlar: [
-        ["İnce buz", "Beğeni sayısı", "Prova kabini", "İlk gün", "Kalabalık"],
+        ["Havuz kenarı", "Beğeni sayısı", "Prova kabini", "İlk gün", "Kalabalık"],
         ["Silinen paylaşım", "Grup sohbeti", "Kuaför", "Fotoğraf çekimi", "Sesli okuma"],
-        ["Arkadaş listesi", "İlk buluşma", "Okul tiyatrosu", "Kıyafet dolabı", "Fısıltılar"],
+        ["Arkadaş listesi", "İlk buluşma", "Okul tiyatrosu", "Kıyafet dolabı", "Merdiven"],
       ],
       not: "Herkesin yaşadığı bir his; değerin beğeni sayısıyla ölçülmez.", zorluk: 2,
     },
     "Gözü Kalmak": {
       kartlar: [
         ["Vitrin", "Bilet", "Kaçan otobüs", "Mont", "Dönüş yolu"],
-        ["Kaçan balık", "Pazar tezgâhı", "Yan masa", "Takas", "Satılan ev"],
+        ["Oyuncakçı", "Pazar tezgâhı", "Yan masa", "Takas", "Satılan ev"],
         ["Kapanan dükkân", "Kaçırılan konser", "İkinci el ilan", "Tren penceresi", "Komşu bahçe"],
       ],
       not: "Olmayan bir şeye içinin gitmesi normal; neyi gerçekten istediğini gösterir.", zorluk: 3,
     },
     "Yetersizlik": {
       kartlar: [
-        ["Kuzen", "Yüksek çıta", "Karne", "Paylaşım", "Dağ"],
+        ["Kuzen", "Piyano dersi", "Karne", "Paylaşım", "Bisiklet turu"],
         ["Yedek oyuncu", "Ağır top", "Elemeler", "Kondisyon testi", "Dev oyuncu"],
         ["Ağabeyin karnesi", "Duvardaki diplomalar", "Meslek sohbeti", "Akraba ziyareti", "Aile grubu"],
       ],
@@ -578,24 +578,24 @@ export var CARDS = {
     },
     "Mahcubiyet": {
       kartlar: [
-        ["Ters tişört", "Kantin kuyruğu", "Yanlış isim", "Kıkırtı", "Bebeklik fotoğrafı"],
-        ["Açık mikrofon", "Hıçkırık", "Yanlış sınıf", "Ses çatlaması", "Kayan sandalye"],
+        ["Ters tişört", "Kantin kuyruğu", "Yanlış isim", "Koridor", "Bebeklik fotoğrafı"],
+        ["Açık mikrofon", "Sessiz sınav", "Yanlış sınıf", "Koro provası", "Kayan sandalye"],
         ["El sallamak", "Yanlış mesaj", "Takılan ayak", "Annenin öpücüğü", "Servis durağı"],
       ],
       not: "Herkesin başına gelir; birkaç gün sonra gülerek anlatacağın bir anı olur.", zorluk: 1,
     },
     "Tedirginlik": {
       kartlar: [
-        ["\"Konuşmamız lazım\"", "Susan kuşlar", "Gölge", "Kesilen sohbet", "Cevapsız arama"],
-        ["Kısık sesler", "Ciddi yüzler", "Yavaşlayan araba", "Müdür odası", "Bekleyen anne"],
-        ["Bulutlanan gök", "Çatırdayan dal", "Ayak sesi", "Kapı gıcırtısı", "Tuhaf koku"],
+        ["\"Konuşmamız lazım\"", "Mutfak lambası", "Arka bahçe", "Kesilen sohbet", "Cevapsız arama"],
+        ["Kısık sesler", "Hastane otoparkı", "Yavaşlayan araba", "Müdür odası", "Bekleyen anne"],
+        ["Bulutlanan gök", "Kamp çadırı", "Ayak sesi", "Eski asansör", "Tuhaf koku"],
       ],
       not: "Sezgilerin seni uyarıyor; ne olduğunu sormak çoğu zaman rahatlatır.", zorluk: 2,
     },
     "Panik": {
       kartlar: [
         ["Yangın alarmı", "Kimlik kartı", "Beş dakika", "Boş cep", "Metro"],
-        ["AVM", "Kayıp kardeş", "Kilitlenen kapı", "Yanlış durak", "Siren"],
+        ["AVM", "Kayıp kardeş", "Kilitlenen kapı", "Yanlış durak", "Kalabalık peron"],
         ["Çöken bilgisayar", "Unutulan ödev", "Sahneye çıkış", "Sınav kâğıdı", "Sıfır şarj"],
       ],
       not: "Bedenin geçici bir alarmı; yavaş nefes alıp vermek dalgayı geçirir.", zorluk: 1,
@@ -608,57 +608,57 @@ export var CARDS = {
     /* ❤️ Kırmızı — Öfke Ailesi */
     "Nefret": {
       kartlar: [
-        ["Eski patron", "Parfüm", "Ses tonu", "Diken", "Yırtık fotoğraf"],
-        ["Üvey ağabey", "Miras kavgası", "Avlu", "Soğuk kahvaltı", "Zehir"],
-        ["Sınıf zorbası", "Lakap", "Teneffüs", "Yılan", "Mezun gecesi"],
+        ["Eski patron", "Parfüm", "Ses tonu", "Asansör", "Ofis partisi"],
+        ["Üvey ağabey", "Tapu dairesi", "Avlu", "Kahvaltı sofrası", "Babanın saati"],
+        ["Okul arkadaşı", "Lakap", "Teneffüs", "Market sırası", "Mezunlar buluşması"],
       ],
       not: "Çok derin bir incinmenin izi olabilir; hissetmek seni kötü biri yapmaz.", zorluk: 3,
     },
     "Kızgınlık": {
       kartlar: [
-        ["Kurye", "Korna", "Not", "Çaydanlık", "Bölünen cümle"],
-        ["Ergen oğul", "Kirli tabaklar", "Boyalı duvar", "Yüksek müzik", "Çamurlu ayakkabı"],
-        ["Ekip arkadaşı", "Çalınan fikir", "Proje sunumu", "Kaynayan süt", "Kırmızı ışık"],
+        ["Kurye", "Kapı önü", "Not", "Çaydanlık", "Bölünen cümle"],
+        ["Ergen oğul", "Tabaklar", "Yeni halı", "Hoparlör", "Saat on bir"],
+        ["Ekip arkadaşı", "Sunum dosyası", "Genel müdür", "Çay molası", "E-posta zinciri"],
       ],
       not: "Sınırın çiğnendiğinde yükselen sağlıklı bir alarm; asıl mesele onu nasıl dile getirdiğin.", zorluk: 1,
     },
     "Arzu": {
       kartlar: [
-        ["Katalog", "Deniz manzarası", "Tatlı", "Piyango", "Uzak ışıklar"],
-        ["Pasaport", "Ada", "Seyahat dergisi", "Yelkenli", "Taksit"],
-        ["Pastane vitrini", "Komşunun bahçesi", "Klasik araba", "Maaş günü", "Ekmek kokusu"],
+        ["Katalog", "Balkon", "Karşı yalı", "Akşam yemeği", "Kredi kartı"],
+        ["Pasaport", "Ada", "Bekleme salonu", "Yelkenli", "Maaş bordrosu"],
+        ["Pastane", "Komşunun bahçesi", "Klasik araba", "Ay sonu", "Cam kenarı"],
       ],
       not: "Neyi gerçekten istediğini fark etmek, hayatına yön vermenin ilk adımıdır.", zorluk: 2,
     },
     "Sabırsızlık": {
       kartlar: [
-        ["Eş", "Kuyruk", "Kargo takibi", "Rötar", "Saatin tik takı"],
-        ["Doktor", "Sınav sonucu", "Asansör düğmesi", "Mikrodalga", "Yavaş internet"],
-        ["Yavaş sürücü", "Tek şerit", "Arka koltuk", "Tamirci", "\"Geldik mi?\""],
+        ["Eş", "Banka şubesi", "Kargo", "Havalimanı", "Ayakkabı bağı"],
+        ["Doktor", "Laboratuvar", "Apartman", "Mikrodalga", "Telefon ekranı"],
+        ["Traktör", "Köy yolu", "Arka koltuk", "Tamirci", "Bayram dönüşü"],
       ],
       not: "Beklemek en çok önemsediğimiz şeylerde zorlaşır; bir nefes, saati yavaşlatmaz ama seni yumuşatır.", zorluk: 1,
     },
     "İnat": {
       kartlar: [
-        ["Baba", "Yol ayrımı", "Doktor raporu", "Tartışma", "Üçüncü kez"],
+        ["Baba", "Yol ayrımı", "Doktor raporu", "Navigasyon", "Eski araba"],
         ["Emekli albay", "Koltuk", "Bozuk musluk", "Usta çağırmak", "Kahve saati"],
-        ["Muhtar", "Sistem", "Katır", "Kural", "Yol levhası"],
+        ["Muhtar", "Dilekçe", "Köy meydanı", "Elektrik direği", "Yol levhası"],
       ],
       not: "Çoğu zaman yolu değil, haklı çıkma ihtiyacını korur; geri adım da bir güçtür.", zorluk: 2,
     },
     "İsyan": {
       kartlar: [
-        ["Ev sahibi", "Toplantı", "Zincir", "Son söz", "Kafes"],
-        ["Fabrika", "Fazla mesai", "Yaka kartı", "Pankart", "Düdük"],
-        ["Genç gelin", "Aile meclisi", "Gelenek", "Makas", "Kapıyı çekmek"],
+        ["Ev sahibi", "Apartman toplantısı", "Kira sözleşmesi", "Kapıcı", "Bodrum kat"],
+        ["Fabrika", "Fazla mesai", "Yaka kartı", "Yemekhane", "Vardiya zili"],
+        ["Genç gelin", "Aile meclisi", "Çeyiz sandığı", "Makas", "Gece otobüsü"],
       ],
       not: "Haksız düzene boyun eğmeme isteği; birlikte dile gelince değişim başlatabilir.", zorluk: 2,
     },
     "Hınç": {
       kartlar: [
-        ["Eski ortak", "Düğün", "Senet", "Sıra bende", "Yirmi yıl"],
-        ["Halaoğlu", "Kara liste", "Bayram harçlığı", "Sınıf birinciliği", "Kış"],
-        ["Ayrılan müdür", "Arşiv dosyası", "Fırsat", "Mühür", "Fitil"],
+        ["Eski ortak", "Düğün", "Senet", "Gazete ilanı", "Yirmi yıl"],
+        ["Halaoğlu", "Aile grubu", "Bayram harçlığı", "Sınıf birinciliği", "Kış"],
+        ["Eski müdür", "Arşiv dosyası", "Terfi listesi", "Mühür", "Emeklilik yemeği"],
       ],
       not: "Kapanmamış bir yaranın faturası gibidir; en çok taşıyanı yorar, karşı tarafı değil.", zorluk: 3,
     },
@@ -666,23 +666,23 @@ export var CARDS = {
       kartlar: [
         ["Usta", "Keman", "Gece yarısı", "Unutulan yemek", "Tezgâh"],
         ["Dağcı", "Kuzey yüzü", "Kar fırtınası", "Halat", "Fotoğraf makinesi"],
-        ["Tango hocası", "Kırmızı elbise", "Ateş", "Mektuplar", "Gece treni"],
+        ["Tango hocası", "Bodrum salon", "Eski plak", "Mektuplar", "Gece treni"],
       ],
       not: "İnsanı zamanın dışına çıkaran bir ateş; hayatı anlamlı kılan şeylerden biri.", zorluk: 3,
     },
     "Hırs": {
       kartlar: [
-        ["Köşe ofis", "Kupa", "Seçim", "Hafta sonu", "Merdiven"],
-        ["Borsa", "Gökdelen", "İkinci şube", "Kredi kartı", "Uykusuzluk"],
-        ["Antrenör", "Altın madalya", "Kronometre", "Sakatlık", "Şafak koşusu"],
+        ["Köşe ofis", "Seçim", "Hafta sonu", "Ajanda", "Yönetim kurulu"],
+        ["Borsa ekranı", "Gökdelen", "İkinci şube", "Banka kredisi", "Gece ikisi"],
+        ["Antrenör", "Seçme yarışı", "Kronometre", "Sakatlık", "Şafak koşusu"],
       ],
       not: "Seni ileri taşıyan güçlü bir motor; yalnızca neyi geride bıraktığına arada bir bak.", zorluk: 2,
     },
     "Aşk": {
       kartlar: [
-        ["Yabancı", "İskele", "Şemsiye", "Mektup", "Dans"],
-        ["Elli yıllık eş", "Plak", "Nikâh şahidi", "Çınar", "Kırk yıl"],
-        ["Bisikletli çocuk", "Yaz tatili", "Kasetler", "Yazlık kasaba", "Ağaçtaki isim"],
+        ["Yabancı", "İskele", "Şemsiye", "Vapur", "Kitapçı"],
+        ["Emekli terzi", "Plak", "Mutfak", "Çınar", "Kırk yıl"],
+        ["Bisikletli çocuk", "Yaz tatili", "Kasetler", "Yazlık kasaba", "Dondurmacı"],
       ],
       not: "Yaşın kaç olursa olsun, kalbin hâlâ şaşırtabildiğini hatırlatan güzel bir sarsıntı.", zorluk: 1,
     },
@@ -690,41 +690,41 @@ export var CARDS = {
     /* 🧡 Turuncu — Heyecan Ailesi */
     "Heyecan": {
       kartlar: [
-        ["Torun", "Valiz", "Perde", "Geri sayım", "Zarf"],
-        ["İnsan kaynakları", "İlk maaş", "Anahtar teslimi", "Kurdele", "Sabah dokuz"],
+        ["Torun", "Valiz", "Perde", "Telefon", "Zarf"],
+        ["İnsan kaynakları", "İlk maaş", "Anahtar teslimi", "Boş daire", "Sabah dokuz"],
         ["Rehber", "Balon turu", "Gün doğumu", "Dürbün", "Kalkış anonsu"],
       ],
       not: "Bedende korkuya çok benzer; farkı, kapının ardında güzel bir şey beklemen.", zorluk: 1,
     },
     "Coşku": {
       kartlar: [
-        ["Halay", "Gol", "Yaz yağmuru", "Mezuniyet", "Havai fişek"],
-        ["Kına", "Davul", "Kuzenler", "Bayram sabahı", "Alkış tufanı"],
-        ["Stadyum", "Gitarist", "Bayrak sallamak", "Final", "Meydan"],
+        ["Köy düğünü", "Radyo", "Yaz yağmuru", "Kamyonet kasası", "Sabaha karşı"],
+        ["Kına gecesi", "Kuzenler", "Avlu", "Bahçe hortumu", "Yaz gecesi"],
+        ["Stadyum", "Gitarist", "Otobüs camı", "Son dakika", "Meydan"],
       ],
       not: "Sevinç taşıp kalabalığa karışınca büyür; paylaşılan an, tek başınakinden daha uzun yaşar.", zorluk: 2,
     },
     "Merak": {
       kartlar: [
-        ["Karşı pencere", "Kilitli sandık", "Fısıltı", "Harita", "Bekçi"],
-        ["Neden sorusu", "Mikroskop", "Mağara", "Fosil", "Teleskop"],
-        ["Günlük", "Tavan arası", "Yabancı mektup", "Tanımadık soyadı", "Tozlu kutu"],
+        ["Karşı pencere", "Kilitli sandık", "Gece lambası", "Harita", "Bekçi"],
+        ["Jeolog", "Mikroskop", "Mağara", "Fosil", "Kamp feneri"],
+        ["Günlük", "Tavan arası", "Yabancı pul", "Nüfus kaydı", "Tozlu kutu"],
       ],
       not: "Yetişkinliğin içinde yaşamaya devam eden çocuk; dünyayı canlı tutan şey.", zorluk: 1,
     },
     "Cesaret": {
       kartlar: [
-        ["Hoca", "Derin su", "Kask", "İlk adım", "\"Üç deyince\""],
-        ["Kalabalık salon", "Soru sırası", "Titreyen ses", "Yönetici", "Kapı tokmağı"],
-        ["Kırk yaş", "İstifa dilekçesi", "Tek yön bilet", "Başka şehir", "Uçurum kenarı"],
+        ["Dalış hocası", "Derin su", "Kask", "İskele ucu", "Sabah serinliği"],
+        ["Kalabalık salon", "Soru sırası", "Su bardağı", "Yönetici", "Kapı tokmağı"],
+        ["Kırk yaş", "İstifa dilekçesi", "Tek yön bilet", "Başka şehir", "Pazar kahvaltısı"],
       ],
       not: "Korkunun yokluğu değil, korkuyla birlikte adım atabilmek; her yaşta yeniden öğrenilir.", zorluk: 2,
     },
     "Şaşkınlık": {
       kartlar: [
         ["Muhasebeci", "Kapı zili", "Elektro gitar", "Tapu", "İkizler"],
-        ["Sessiz kiracı", "Kutu", "Gizli yetenek", "Haziranda kar", "Kayıp kedi"],
-        ["Yaşlı teyze", "Deri ceket", "Sürpriz misafir", "Yanlış adres", "Test sonucu"],
+        ["Sessiz kiracı", "Kutu", "Bodrum katı", "Haziran", "Kayıp kedi"],
+        ["Yaşlı teyze", "Deri ceket", "Karaoke barı", "Yanlış adres", "Test sonucu"],
       ],
       not: "Zihnin \"bunu beklemiyordum\" deyip yeniden ayarlanması; insanlar hep bildiğimizden fazlası.", zorluk: 2,
     },
@@ -732,15 +732,15 @@ export var CARDS = {
       kartlar: [
         ["Hobi dükkânı", "Yeni defter", "Bisiklet", "Pazartesi", "Fidan"],
         ["Spor ayakkabı", "Diyet listesi", "Ocak ayı", "Üyelik kartı", "Ayna karşısı"],
-        ["Dil kursu", "Ukulele", "Tarif kitabı", "Deneme dersi", "Video kanalı"],
+        ["Dil kursu", "Ukulele", "Tarif kitabı", "Belediye kursu", "Video kanalı"],
       ],
       not: "Yeni başlangıçların tatlı kıvılcımı; sönse bile seni bir yere götürmüş olur.", zorluk: 2,
     },
     "İlham": {
       kartlar: [
         ["Sokak müzisyeni", "Köprü", "Peçete", "Yarım şarkı", "Martılar"],
-        ["Ressam", "Rüya", "Duş", "Beyaz sayfa", "Şimşek"],
-        ["Çocuk çizimi", "Orman yürüyüşü", "Sahaf", "Kum saati", "Gece kuşu"],
+        ["Ressam", "Rüya", "Duş", "Beyaz sayfa", "Bulaşık"],
+        ["Çocuk çizimi", "Orman yürüyüşü", "Sahaf", "Eski radyo", "Gece kuşu"],
       ],
       not: "Çoğu zaman aramadığın anda gelir; dinlenmiş ve açık bir zihni sever.", zorluk: 2,
     },
@@ -754,16 +754,16 @@ export var CARDS = {
     },
     "Şevk": {
       kartlar: [
-        ["Gönüllüler", "Proje", "Sabahın altısı", "Kürek", "Lokomotif"],
-        ["Komşular", "Boya rulosu", "Bahar temizliği", "Fırça", "Erken kalkmak"],
+        ["Gönüllüler", "Proje", "Sabahın altısı", "Kürek", "Boş arsa"],
+        ["Komşular", "Boya rulosu", "Bahar temizliği", "Merdiven boşluğu", "Termos çay"],
         ["Genç öğretmen", "Köy yolu", "Kara tahta", "Dönem başı", "Tebeşir"],
       ],
       not: "Anlamlı bir işe gönülden girişmek; yorgunluğu bile tatlı kılan enerji.", zorluk: 3,
     },
     "Büyülenme": {
       kartlar: [
-        ["Balıkçı", "Müze", "Işıltı", "Dans gösterisi", "Yıldızlı gök"],
-        ["Saatçi", "Kar tanesi", "Buzul", "Kuzey ışıkları", "Masal"],
+        ["Balıkçı", "Müze", "Gece teknesi", "Dans gösterisi", "Yıldızlı gök"],
+        ["Saatçi", "Kar tanesi", "Buzul", "Kuzey ışıkları", "Büyükbaba"],
         ["Sokak sihirbazı", "Opera", "Akvaryum", "Sis", "Sabun köpüğü"],
       ],
       not: "Dünyanın hâlâ sırları olduğunu hatırlatır; yetişkinlerin en çok ihtiyaç duyduğu anlardan.", zorluk: 2,
@@ -772,41 +772,41 @@ export var CARDS = {
     /* 💛 Sarı — Mutluluk Ailesi */
     "Mutluluk": {
       kartlar: [
-        ["Gurbetçi dayı", "Tam kadro", "Akşam güneşi", "Müjde", "Sahil"],
-        ["Komşu kadın", "Taze simit", "Semt pazarı", "Yaz akşamı", "Kahkaha"],
-        ["Torunlar", "Bahar dalı", "İyi haber", "Kır pikniği", "Kuş cıvıltısı"],
+        ["Gurbetçi dayı", "Tam kadro", "Akşam güneşi", "Telefon", "Sahil"],
+        ["Komşu kadın", "Taze simit", "Semt pazarı", "Yaz akşamı", "Balkon"],
+        ["Torunlar", "Bahar dalı", "Mektup", "Kır pikniği", "Kuş cıvıltısı"],
       ],
       not: "Çoğu zaman büyük olaylarda değil, sıradan bir sofrada saklıdır.", zorluk: 1,
     },
     "Neşe": {
       kartlar: [
         ["Enişte", "Plaj", "Peruk", "Ters giden tarif", "Bir çığlık"],
-        ["Yeğen", "Kostüm", "Su balonu", "Yaz kampı", "Kıkırdama"],
-        ["Komik dayı", "Düğün dansı", "Kayan sandalye", "Yanlış şarkı", "Fotoğraf pozu"],
+        ["Yeğen", "Kostüm", "Su balonu", "Yaz kampı", "Şişme havuz"],
+        ["Dayı", "Düğün salonu", "Kayan sandalye", "Yanlış şarkı", "Fotoğraf pozu"],
       ],
       not: "Hafifliğin ilacıdır; yetişkinler de oyun oynamaya ihtiyaç duyar.", zorluk: 2,
     },
     "Umut": {
       kartlar: [
-        ["Otobüs durağı", "Ütülü gömlek", "Bahar", "Tohum", "Şafak"],
+        ["Otobüs durağı", "Ütülü gömlek", "Dosya", "İş ilanı", "Sabah yedi"],
         ["Fizyoterapist", "Yürüteç", "Hastane penceresi", "Kuş sesi", "Pazartesi sabahı"],
-        ["Küçük dükkân", "İlk müşteri", "Kepenk", "Bereket", "Kahvaltı"],
+        ["Küçük dükkân", "İlk müşteri", "Kepenk", "Kasa defteri", "Kahvaltı"],
       ],
       not: "Karanlıkta bile bir kapı aralığı görebilmek; insanı ayakta tutan sessiz güç.", zorluk: 2,
     },
     "Gurur": {
       kartlar: [
-        ["Diploma", "El yapımı masa", "Gazete", "Kızım", "Bayrak"],
-        ["Oğlum", "Sahne", "Alkış", "Çırak", "Kitap kapağı"],
-        ["Babam", "Tören", "Madalya", "Kendi evi", "Yıllarca emek"],
+        ["Diploma", "El yapımı masa", "Gazete", "Kızım", "Mahalle kahvesi"],
+        ["Oğlum", "Sahne", "Son sıra", "Çırak", "Kitap kapağı"],
+        ["Babam", "Tören", "Kendi evi", "Nasırlı eller", "Fotoğraf çerçevesi"],
       ],
       not: "Emeğin karşılık bulduğunu görmek; kendin ya da sevdiğin için hissetmeyi hak ediyorsun.", zorluk: 1,
     },
     "Özgürlük": {
       kartlar: [
-        ["Emekli", "Sahil yolu", "Rüzgâr", "Açık pencere", "Kuş"],
+        ["Emekli", "Sahil yolu", "Son iş günü", "Karavan", "Eski kravat"],
         ["Motosiklet", "Çıplak ayak", "Kapanan kredi", "Yayla", "Uzun yol"],
-        ["Taşınma kamyonu", "Ayrılık", "Kendi anahtarı", "Tek kişilik ev", "Sessizlik"],
+        ["Taşınma kamyonu", "Ayrılık", "Kendi anahtarı", "Tek kişilik ev", "Boyanmamış duvar"],
       ],
       not: "Kendi zamanının sahibi olmak; bazen tek ihtiyacımız bir pencereyi açmak.", zorluk: 2,
     },
@@ -829,7 +829,7 @@ export var CARDS = {
     "Rahatlama": {
       kartlar: [
         ["Taksici", "Poliklinik", "Kayıp cüzdan", "Bilinmeyen numara", "Zil sesi"],
-        ["Vergi dairesi", "Teslim edilen tez", "Sıcak duş", "Sınav çıkışı", "Ayakkabı çıkarmak"],
+        ["Vergi dairesi", "Tez", "Sıcak duş", "Fakülte kapısı", "Ayakkabılar"],
         ["Pilot", "İniş", "Emniyet kemeri", "Pist ışıkları", "Yağmurlu sabah"],
       ],
       not: "Gerilimin bedenden akıp gitmesi; vücudun \"tehlike geçti\" deme biçimi.", zorluk: 1,
@@ -844,9 +844,9 @@ export var CARDS = {
     },
     "Zafer": {
       kartlar: [
-        ["Kahvehane", "Dava", "Son atış", "Dağ zirvesi", "Konfeti"],
+        ["Kahvehane", "Dava", "Son atış", "Adliye önü", "Gazeteci"],
         ["Mahalle maçı", "Uzatma", "Kaleci", "Omuzlar", "Islık"],
-        ["Kooperatif", "Belediye", "İmza kampanyası", "Sonuç", "Kutlama"],
+        ["Kooperatif", "Belediye", "İmza kampanyası", "Meclis oturumu", "Park alanı"],
       ],
       not: "Uzun bir mücadelenin sonunda gelen o an; tadını çıkarmak serbest.", zorluk: 1,
     },
@@ -862,7 +862,7 @@ export var CARDS = {
     },
     "Şefkat": {
       kartlar: [
-        ["Kedi yavrusu", "Havlu", "Ateşli alın", "Ninni", "Buruşuk el"],
+        ["Kedi yavrusu", "Havlu", "Ateşli alın", "Ilık su", "Buruşuk el"],
         ["Yaşlı anne", "Saç tarağı", "Banyo", "Unutkanlık", "Yorgan"],
         ["Yeni öğrenci", "Okul bahçesi", "Yara bandı", "Düşen çocuk", "Kurabiye"],
       ],
@@ -880,7 +880,7 @@ export var CARDS = {
       kartlar: [
         ["Evsiz adam", "Eldiven", "Sokak köpeği", "Düşen poşet", "Hasta yatağı"],
         ["Simitçi", "Kış gecesi", "Bozuk para", "Islak karton", "Metro merdiveni"],
-        ["Hata yapan çırak", "Yaralı kuş", "Mahkeme salonu", "Hâkim", "İkinci şans"],
+        ["Hata yapan çırak", "Yaralı kuş", "Mahkeme salonu", "Hâkim", "Dosya"],
       ],
       not: "Başkasının yükünü görüp elini uzatabilmek; insan olmanın en sıcak hâli.", zorluk: 2,
     },
@@ -902,9 +902,9 @@ export var CARDS = {
     },
     "Bağışlama": {
       kartlar: [
-        ["Küs kardeş", "Uzatılan el", "Telefon", "Yağmur sonrası", "Yamalı ceket"],
-        ["Ayrılmış eş", "Bayram ziyareti", "Kırık vazo", "Özür mektubu", "Temiz sayfa"],
-        ["Huysuz baba", "Hastane koridoru", "Kapanmamış hesap", "Çay ikramı", "Sessiz kucaklaşma"],
+        ["Küs kardeş", "Eski ev", "Telefon", "Yağmur sonrası", "Yamalı ceket"],
+        ["Ayrılmış eş", "Bayram ziyareti", "Kırık vazo", "Mektup", "Çocuğun düğünü"],
+        ["Huysuz baba", "Hastane koridoru", "Kantin", "Çay ikramı", "Bahçe sandalyesi"],
       ],
       not: "Olanı unutmak değil, o yükü daha fazla taşımamayı seçmek.", zorluk: 2,
     },
@@ -918,7 +918,7 @@ export var CARDS = {
     },
     "Empati": {
       kartlar: [
-        ["Acemi garson", "Yorgun kasiyer", "Yaz işi", "Ağlayan bebek", "Ayakkabı"],
+        ["Acemi garson", "Yorgun kasiyer", "Yaz işi", "Ağlayan bebek", "Uçak koltuğu"],
         ["Yeni gelin", "Gurbet", "Sessiz sofra", "Anılar", "Uzak diyar"],
         ["Sınav öğrencisi", "Kapalı kapı", "Karne", "Masa lambası", "Kendi gençliği"],
       ],
@@ -926,7 +926,7 @@ export var CARDS = {
     },
     "Sakinlik": {
       kartlar: [
-        ["Kalabalık", "Türbülans", "Göl", "Nefes", "Çay demliği"],
+        ["Kalabalık", "Türbülans", "Kabin memuru", "Yaşlı yolcu", "Çay demliği"],
         ["Acil servis", "Nöbetçi doktor", "Bekleme", "Duvar saati", "Yavaş adımlar"],
         ["Bayram telaşı", "Dolu mutfak", "Aşçıbaşı", "Kaynayan tencere", "Kepçe"],
       ],
@@ -936,9 +936,9 @@ export var CARDS = {
     /* 💙 Mavi — Üzüntü Ailesi */
     "Üzüntü": {
       kartlar: [
-        ["Çocukluk evi", "Yaşlı köpek", "Yağmur", "Boş sandalye", "Haber"],
-        ["Komşu dede", "Kapanan dükkân", "Son müşteri", "Sökülen tabela", "Akşam yağmuru"],
-        ["Okul arkadaşı", "Veda yemeği", "Bavul", "İstasyon", "Islak mendil"],
+        ["Çocukluk evi", "Yaşlı köpek", "Veteriner", "Tasma", "Haber"],
+        ["Komşu dede", "Bakkal", "Son müşteri", "Tabela", "Veresiye defteri"],
+        ["Okul arkadaşı", "Akşam yemeği", "Bavul", "İstasyon", "Fotoğraf"],
       ],
       not: "Değer verdiğin bir şeyi kaybetmenin doğal yasıdır; acele ettirmeye gerek yok.", zorluk: 1,
     },
@@ -946,22 +946,22 @@ export var CARDS = {
       kartlar: [
         ["Abla", "Memleket", "Hırka", "Görüntülü arama", "Bir koku"],
         ["Annenin yemeği", "Çocukluk sokağı", "Kartpostal", "Kış akşamı", "Radyo"],
-        ["Askerdeki oğul", "Mektup kutusu", "Duvar takvimi", "Telefon sesi", "Dokunulmamış oda"],
+        ["Askerdeki oğul", "Mektup kutusu", "Duvar takvimi", "Telefon sesi", "Oğlunun odası"],
       ],
       not: "Sevdiğin birinin içinde bıraktığı yer; mesafe ne kadar uzunsa bağ o kadar görünür.", zorluk: 1,
     },
     "Yalnızlık": {
       kartlar: [
-        ["Yeni taşınan", "Metropol", "Tek tabak", "Doğum günü", "Gece on bir"],
-        ["Yaşlı komşu", "Pazar günü", "Televizyon", "Sessiz ev", "Kedi maması"],
-        ["Kamyon şoförü", "Otel odası", "İş seyahati", "Restoranda tek", "Bayram tatili"],
+        ["Yeni taşınan", "Metropol", "Hazır yemek", "Doğum günü", "Gece on bir"],
+        ["Yaşlı komşu", "Pazar günü", "Televizyon", "Radyo tiyatrosu", "Kedi maması"],
+        ["Kamyon şoförü", "Otel odası", "İş seyahati", "Yol kenarı lokanta", "Bayram tatili"],
       ],
       not: "Kalabalığın içinde de hissedilebilir; bağ kurma ihtiyacının sessiz çağrısıdır.", zorluk: 1,
     },
     "Pişmanlık": {
       kartlar: [
         ["Anne", "Otoyol", "Sesli mesaj", "Son cümle", "İstifa"],
-        ["İlk göz ağrısı", "Kaçan fırsat", "Gönderilen e-posta", "Uykusuz saatler", "Yanlış dönemeç"],
+        ["İlk göz ağrısı", "Eski adres", "Gönderilen e-posta", "Arkadaşın düğünü", "Yanlış dönemeç"],
         ["Küçük kardeş", "Kırık oyuncak", "Azarlama", "Uyuyan yüz", "Ertesi gün"],
       ],
       not: "Değerlerine dönmek istediğini gösterir; telafi için çoğu zaman geç değildir.", zorluk: 2,
@@ -969,16 +969,16 @@ export var CARDS = {
     "Hayal Kırıklığı": {
       kartlar: [
         ["İdol", "Broşür", "Kısa tatil", "Paket", "Söz"],
-        ["Ünlü restoran", "Uzun kuyruk", "Soğuk yemek", "Yıldızlı yorum", "Hesap"],
-        ["Dayı", "Okul gösterisi", "Ön sıra", "Telefon mesajı", "Gelmeyen"],
+        ["Ünlü restoran", "Uzun kuyruk", "Garson", "Yıldızlı yorum", "Hesap"],
+        ["Dayı", "Okul gösterisi", "Ön sıra", "Telefon mesajı", "Kostüm"],
       ],
       not: "Beklenti ile gerçek arasındaki boşluk; ne kadar önemsediğini de gösterir.", zorluk: 1,
     },
     "Dışlanmışlık": {
       kartlar: [
-        ["Eski dostlar", "Çay ocağı", "Grup fotoğrafı", "Kesilen sohbet", "Cuma akşamı"],
-        ["Akrabalar", "Bayram masası", "Kendi aralarında", "Ayrı oda", "Mutfak kapısı"],
-        ["Mahalle takımı", "Takım seçimi", "Yedek kulübesi", "Sınıf gezisi", "Tek kişilik sıra"],
+        ["Eski dostlar", "Çay ocağı", "Grup fotoğrafı", "Mesaj grubu", "Cuma akşamı"],
+        ["Akrabalar", "Bayram masası", "Yerel şive", "Mutfak kapısı", "Eski albüm"],
+        ["Mahalle takımı", "Takım seçimi", "Yedek kulübesi", "Sınıf gezisi", "Otobüs koltuğu"],
       ],
       not: "Ait olma ihtiyacına dokunur; acıtması, insanlara ne kadar değer verdiğini gösterir.", zorluk: 2,
     },
@@ -986,15 +986,15 @@ export var CARDS = {
       kartlar: [
         ["Salon", "İmza", "Pazar öğleden sonra", "Kumanda", "Yankı"],
         ["Emekli öğretmen", "Evrak çantası", "Eylül", "Kapanan defter", "Pencere"],
-        ["Mezuniyet ertesi", "Toplanan sahne", "Bitiş çizgisi", "Ağır pazartesi", "Gri gökyüzü"],
+        ["Mezuniyet ertesi", "Toplanan sahne", "Bitiş çizgisi", "Pazartesi", "Boş ajanda"],
       ],
       not: "Bir dönemin bitip yenisinin henüz başlamadığı ara; yeni anlamlar için yer açar.", zorluk: 3,
     },
     "Tükenmişlik": {
       kartlar: [
-        ["Ekip lideri", "Gece nöbeti", "Bitmeyen liste", "Bulaşık", "Yine sabah"],
+        ["Ekip lideri", "Gece nöbeti", "Yapılacaklar listesi", "Soğuk kahve", "Pazar akşamı"],
         ["Üç çocuk", "Okul servisi", "Ödev", "Akşam yemeği", "Çamaşır"],
-        ["Müşteri hizmetleri", "Kulaklık", "Bekleyen çağrı", "Erkenden alarm", "Yine pazartesi"],
+        ["Müşteri hizmetleri", "Kulaklık", "Bekleyen çağrı", "Alarm", "Servis otobüsü"],
       ],
       not: "Tembellik değil, uzun süre fazla vermenin sonucu; dinlenmek bir ihtiyaç, ödül değil.", zorluk: 2,
     },
@@ -1002,15 +1002,15 @@ export var CARDS = {
       kartlar: [
         ["Gişe memuru", "Su baskını", "Yüzde üç şarj", "Kilitli kapı", "Bekleme salonu"],
         ["Yabancı ülke", "Kayıp bagaj", "Kapalı gişe", "Tercüman", "Bozuk otomat"],
-        ["Dağ yolu", "Tipi", "Kayan tekerlek", "Kesik hat", "Yardım"],
+        ["Dağ yolu", "Tipi", "Kayan tekerlek", "Kesik hat", "Son köy"],
       ],
       not: "Kontrolün elden kaydığı an; yardım istemek zayıflık değil, en akıllıca hamle.", zorluk: 2,
     },
     "Melankoli": {
       kartlar: [
-        ["Akordeoncu", "Pencere kenarı", "Sararmış fotoğraf", "Kapanan sezon", "Kasım akşamı"],
-        ["Açık hava sineması", "Gramofon", "Yağmurlu cam", "Siyah beyaz film", "Sonbahar"],
-        ["Kışın sahil", "Kapalı lunapark", "Martı", "Rüzgârlı iskele", "Unutulmuş şarkı"],
+        ["Akordeoncu", "Pencere kenarı", "Eski fotoğraf", "Sezon sonu", "Çay bardağı"],
+        ["Açık hava sineması", "Gramofon", "Tren camı", "Siyah beyaz film", "Ekim"],
+        ["Kışın sahil", "Lunapark", "Martı", "İskele", "Eski şarkı"],
       ],
       not: "Tatlı ile acının karıştığı yumuşak bir gri; bazen ruh yavaşlamak ister.", zorluk: 3,
     },
@@ -1018,25 +1018,25 @@ export var CARDS = {
     /* 🔹 Lacivert — Kararlılık Ailesi */
     "Kararlılık": {
       kartlar: [
-        ["Yaşlı öğrenci", "Fizik tedavi", "Ret mektubu", "Sabah beşi", "Taş duvar"],
-        ["Yüzücü", "Soğuk deniz", "Her gün", "Kulaç", "Rüzgâra karşı"],
-        ["Küçük esnaf", "İflas", "Yeniden açılış", "Kredi", "Tuğla"],
+        ["Yaşlı öğrenci", "Fizik tedavi", "Ret mektubu", "Sabah beşi", "Kütüphane"],
+        ["Yüzücü", "Soğuk deniz", "Şubat sabahı", "Kulaç", "Mendirek"],
+        ["Küçük esnaf", "Yangın", "Sigorta", "Banka müdürü", "Tuğla"],
       ],
       not: "Yenilgilerden sonra yine masaya oturabilmek; yaşla değil, niyetle ilgilidir.", zorluk: 2,
     },
     "Hayranlık": {
       kartlar: [
         ["Maratoncu", "Köy okulu", "Seksen yaş", "Cerrah", "Sokak ressamı"],
-        ["Hemşire", "Bekâr anne", "Çift vardiya", "Ders kitapları", "Gülümseme"],
-        ["Çömlekçi", "Çark", "Ellerin hızı", "Atölye kapısı", "Elli yıl"],
+        ["Hemşire", "Bekâr anne", "Çift vardiya", "Ders kitapları", "Servis durağı"],
+        ["Çömlekçi", "Çark", "Kil", "Atölye kapısı", "Elli yıl"],
       ],
       not: "Başkasında gördüğümüz ışık, çoğu zaman kendimizde büyütmek istediğimiz şeydir.", zorluk: 2,
     },
     "Sadakat": {
       kartlar: [
-        ["Berber", "Takım forması", "Kötü günler", "Köpek", "Yüzük"],
-        ["Emektar çalışan", "Batan şirket", "Son maaş", "Anahtar", "Otuz yıl"],
-        ["Kır at", "Çoban", "Yağmurlu yol", "Kulübe", "Bekleyiş"],
+        ["Berber", "Takım forması", "Küme düşme", "Eski müşteri", "Yüzük"],
+        ["Depo sorumlusu", "Batan şirket", "Son maaş", "Anahtar", "Otuz yıl"],
+        ["Kır at", "Çoban", "Yağmurlu yol", "Kulübe", "Yayla göçü"],
       ],
       not: "Kolay olanı değil, bağlı olduğunu seçmek; zor günlerde anlamı ortaya çıkar.", zorluk: 3,
     },
@@ -1050,41 +1050,41 @@ export var CARDS = {
     },
     "Kıskançlık": {
       kartlar: [
-        ["Yeni iş arkadaşı", "Mesaj", "Özel şaka", "Komşunun oğlu", "Tatil fotoğrafı"],
-        ["Kardeşin bebeği", "Annenin ilgisi", "Aile yemeği", "Fotoğraf albümü", "İkinci tabak"],
+        ["Yeni iş arkadaşı", "Mesaj", "Özel şaka", "Öğle yemeği", "Tatil fotoğrafı"],
+        ["Kardeşin bebeği", "Annem", "Aile yemeği", "Fotoğraf albümü", "İkinci tabak"],
         ["Eşin eski arkadaşı", "Düğün davetiyesi", "Geç gelen cevap", "Kıyafet seçimi", "Ayna önü"],
       ],
       not: "Kaybetme korkusunun bir yüzü; sakin bir konuşma çoğu zaman en iyi ilaçtır.", zorluk: 1,
     },
     "Adalet": {
       kartlar: [
-        ["Pasta dilimi", "Torpil", "Hakem", "Miras", "Vezne"],
-        ["Stajyer", "Maaş bordrosu", "Eşit iş", "Toplantı tutanağı", "Söz hakkı"],
-        ["İki kardeş", "Oyuncak", "Tahterevalli", "Sıra", "Terazi"],
+        ["Pasta dilimi", "Müdürün yeğeni", "Hakem", "Miras", "Vezne"],
+        ["Stajyer", "Maaş bordrosu", "Yeni müdür", "Toplantı tutanağı", "Söz hakkı"],
+        ["İki kardeş", "Oyuncak", "Tahterevalli", "Sıra", "Bisküvi paketi"],
       ],
       not: "Sadece kendin için değil, başkası için de ses çıkarabilmek; toplumun görünmez harcı.", zorluk: 2,
     },
     "Suçluluk": {
       kartlar: [
         ["Meslektaş", "Çizik tampon", "Hatalı rapor", "Azar", "Mola"],
-        ["Arkadaşın sırrı", "Ağız arası", "Kahve sohbeti", "Yayılan haber", "Kaçan bakış"],
-        ["Bekleyen anne", "Ertelenen ziyaret", "Telefon rehberi", "Pazar planı", "Bahane"],
+        ["Arkadaşın sırrı", "Ağız arası", "Kahve sohbeti", "Yayılan haber", "Doğum günü"],
+        ["Anne", "Ertelenen ziyaret", "Telefon rehberi", "Pazar planı", "Bahane"],
       ],
       not: "Vicdanın \"bunu düzelt\" demesi; itiraf ve telafi çoğu zaman yükü hafifletir.", zorluk: 2,
     },
     "Kibir": {
       kartlar: [
-        ["Yat limanı", "Spor araba", "Tavus kuşu", "Kartvizit", "Taht"],
-        ["Köye dönen", "Pahalı saat", "Köy sofrası", "Burun", "Yüksek ses"],
-        ["Profesör", "Konferans", "Yabancı kelimeler", "Asistan", "Alkışsız salon"],
+        ["Yat limanı", "Spor araba", "Garson", "Kartvizit", "Eski sınıf arkadaşı"],
+        ["Köye dönen", "Pahalı saat", "Köy sofrası", "Dede", "Yüksek ses"],
+        ["Profesör", "Konferans", "Yabancı kelimeler", "Asistan", "Öğrenci sorusu"],
       ],
       not: "Çoğu zaman içerideki kırılganlığı saklayan bir zırh; altında kabul görme isteği yatar.", zorluk: 3,
     },
     "Onur": {
       kartlar: [
-        ["Kalın zarf", "Cüzdan", "Şövalye", "El sıkışma", "Akşam eve dönüş"],
-        ["Esnaf", "Fazla para üstü", "Kimse görmedi", "Kâr", "Kantar"],
-        ["Emekli asker", "Tutulan söz", "Madalyon", "Yağmurda bekleyiş", "Dik omuz"],
+        ["Kalın zarf", "Cüzdan", "Belediye ihalesi", "El sıkışma", "Akşam eve dönüş"],
+        ["Esnaf", "Fazla para üstü", "Kapanış saati", "Kâr", "Kantar"],
+        ["Emekli asker", "Eski borç", "Madalyon", "Yağmurlu gece", "Köy kahvesi"],
       ],
       not: "Kimse bakmazken de kendine sadık kalmak; başı dik uyumanın sebebi.", zorluk: 3,
     },
@@ -1092,7 +1092,7 @@ export var CARDS = {
       kartlar: [
         ["Yan komşu", "Sardunya", "Satranç", "Halı saha", "Terfi"],
         ["İki pastane", "Aynı sokak", "İndirim tabelası", "Müşteri", "Sabah açılışı"],
-        ["Kuzen", "Sınav puanı", "Piyano resitali", "Aile sohbeti", "Puan tablosu"],
+        ["Kuzen", "Sınav puanı", "Piyano resitali", "Aile sohbeti", "Yılbaşı yemeği"],
       ],
       not: "Dozunda olunca insanı geliştirir; hele sardunyalar söz konusuysa.", zorluk: 2,
     },
@@ -1100,8 +1100,8 @@ export var CARDS = {
     /* 💜 Mor — Korku Ailesi */
     "Korku": {
       kartlar: [
-        ["Çocuklar", "Bodrum", "Ayak sesi", "Şebeke yok", "Uçurum"],
-        ["Orman", "Fener", "Çatırtı", "Kamp çadırı", "Kurt uluması"],
+        ["Çocuklar", "Bodrum", "Ayak sesi", "Şebeke yok", "Elektrik kesintisi"],
+        ["Orman", "Fener", "Çatırtı", "Kamp çadırı", "Yağmur"],
         ["Yüksek kat", "Cam köprü", "Teleferik", "Kayak hocası", "Rüzgâr uğultusu"],
       ],
       not: "Seni ve sevdiklerini korumak için var; beden önce davranır, akıl sonra yetişir.", zorluk: 1,
@@ -1116,7 +1116,7 @@ export var CARDS = {
     },
     "Utanç": {
       kartlar: [
-        ["Veli toplantısı", "Mikrofon", "Devekuşu", "Dedikodu", "Banka kartı"],
+        ["Veli toplantısı", "Mikrofon", "Öğretmen", "Dedikodu", "Banka kartı"],
         ["Eski komşu", "Pazar yeri", "Ödenmemiş borç", "Küçük yalan", "Kapı önü"],
         ["Eşin ailesi", "Tanışma", "Kırılan biblo", "Saklanan parça", "Tatlı servisi"],
       ],
@@ -1126,14 +1126,14 @@ export var CARDS = {
       kartlar: [
         ["Kayınbirader", "Kılavuz", "Vergi formu", "Kavşak", "Yabancı dil"],
         ["Akıllı telefon", "Şifre", "Teknik destek", "Güncelleme", "Menü"],
-        ["İki doktor", "Farklı teşhis", "Reçete", "Prospektüs", "Labirent"],
+        ["İki doktor", "Farklı teşhis", "Reçete", "Prospektüs", "Eczane"],
       ],
       not: "Zihnin yeni bilgiyi yerleştirmeye çalışması; bilmemek, öğrenmenin ilk adımıdır.", zorluk: 2,
     },
     "Güvensizlik": {
       kartlar: [
-        ["Şık arkadaşlar", "Silinen taslak", "Ayna", "İnce buz", "Kapı eşiği"],
-        ["Ekip toplantısı", "Sunum öncesi", "Kıyafet", "Gülüşmeler", "Beğeni sayısı"],
+        ["Şık arkadaşlar", "Silinen taslak", "Ayna", "Restoran rezervasyonu", "Kapı eşiği"],
+        ["Ekip toplantısı", "Sunum öncesi", "Kıyafet", "Koridor sohbeti", "Beğeni sayısı"],
         ["Ünlü misafir", "Fırın yemeği", "Tuz", "Tadına bakış", "Kısa sessizlik"],
       ],
       not: "İç eleştirmenin sesi çok yükseldiğinde gelir; çoğu zaman kimse senin kadar bakmıyor.", zorluk: 3,
@@ -1142,14 +1142,14 @@ export var CARDS = {
       kartlar: [
         ["Bit pazarı", "Piyano", "Yıllar sonra", "Tren camı", "Satılık ev"],
         ["Antikacı", "Eski fiyat", "Para kesesi", "Geçen yaz", "Dönüş yolu"],
-        ["Konservatuvar", "Çocukluk düşü", "Başka meslek", "Sınav yılı", "Uzaktan bakmak"],
+        ["Konservatuvar", "Çocukluk düşü", "Başka meslek", "Sınav yılı", "Orkestra çukuru"],
       ],
       not: "Alamadığın şey, aslında neyi sevdiğini fısıldar; içinde kalan küçük bir istek.", zorluk: 3,
     },
     "Yetersizlik": {
       kartlar: [
         ["Bebek", "Kayınvalide", "Kırmızı kalem", "İlk iş günü", "Yüksek raf"],
-        ["Yeni şef", "Bilgisayar programı", "Genç meslektaş", "Sistem hatası", "Yavaş eller"],
+        ["Yeni şef", "Bilgisayar programı", "Genç meslektaş", "Sistem hatası", "Eğitim videosu"],
         ["Ortaokullu", "Matematik", "Çocuğun sorusu", "Mutfak masası", "Silgi"],
       ],
       not: "Herkes bir şeyi ilk kez yaparken acemidir; öğrenmek zaman ister.", zorluk: 2,
@@ -1164,7 +1164,7 @@ export var CARDS = {
     },
     "Tedirginlik": {
       kartlar: [
-        ["Konuşkan yolcu", "Sahipsiz çanta", "Gölge", "Sessiz telefon", "Kapalı perde"],
+        ["Konuşkan yolcu", "Sahipsiz çanta", "Son durak", "Sessiz telefon", "Kapalı perde"],
         ["Üst kat kiracısı", "Tıkırtı", "Apartman girişi", "Bekleyen araba", "Sönen lamba"],
         ["Fazla nazik satıcı", "Sözleşme", "Küçük yazılar", "Acele", "İmza yeri"],
       ],
@@ -1186,56 +1186,56 @@ export var CARDS = {
     /* ❤️ Kırmızı — Öfke Ailesi */
     "Nefret": {
       kartlar: [
-        ["Diken", "Cadı", "Alay", "Kara bulut", "Kapı"],
-        ["Zorba", "Kırık oyuncak", "Çöp kutusu", "Gri duvar", "Dikenli tel"],
-        ["Kötü dev", "Ezilmiş çiçek", "Bataklık", "Yalan", "Fırtına bulutu"],
+        ["Mahalle çocuğu", "Bisiklet", "Sokak", "Kapı", "Kum havuzu"],
+        ["Üst sınıf", "Kırık oyuncak", "Otobüs durağı", "Defter", "Her gün"],
+        ["Komşunun kedisi", "Çiçek tarhı", "Çit", "Top", "Pencere"],
       ],
       not: "Çok kırılınca böyle sert bir his olabilir. Bir büyüğe anlat.", zorluk: 3, cocukModu: false,
     },
     "Kızgınlık": {
       kartlar: [
-        ["Ağabey", "Bir kule", "Çamur", "Volkan", "Kapı sesi"],
-        ["Huysuz cüce", "Bozuk tablet", "Boğa", "Hile", "Çaydanlık"],
-        ["Sınıf arkadaşı", "Kırık kalem", "Ejderha", "Kapılan sıra", "Öğle arası"],
+        ["Ağabey", "Bir kule", "Çamur", "Yeni tişört", "Banyo kapısı"],
+        ["Kız kardeş", "Bozuk tablet", "Kaydırak", "Oyun sırası", "Cumartesi"],
+        ["Sınıf arkadaşı", "Kırık kalem", "Resim ödevi", "Kantin kuyruğu", "Öğle arası"],
       ],
       not: "Kızmak çok normal. Önce derin nefes, sonra kelimelerle anlat!", zorluk: 1, cocukModu: true,
     },
     "Arzu": {
       kartlar: [
-        ["Çikolata", "Yaz sıcağı", "Dev", "Uzak dağ", "Kayan yıldız"],
-        ["Pastane", "Hazine", "Sihirli lamba", "Uzun liste", "Yılbaşı"],
-        ["Oyuncak dükkânı", "Kanarya", "Dilek kuyusu", "Altın para", "Hafta sonu"],
+        ["Çikolata", "Yaz sıcağı", "Market rafı", "Teyze", "Bisiklet zili"],
+        ["Pastane", "Cam kavanoz", "Harçlık", "Bakkal", "Yılbaşı"],
+        ["Oyuncak dükkânı", "Kanarya", "Pazar günü", "Ablam", "Kırmızı kutu"],
       ],
       not: "Bir şeyi çok istemek normal; beklemeyi de öğrenebiliriz.", zorluk: 2, cocukModu: false,
     },
     "Sabırsızlık": {
       kartlar: [
-        ["Fırın", "Uzun yol", "Kum saati", "Kuyruk", "Salyangoz"],
-        ["Kargo", "Kırmızı ışık", "Takvim", "Yavaş asansör", "Pencere önü"],
-        ["Salıncak sırası", "Mikrodalga", "Bekleme odası", "Yükleniyor yazısı", "Tost makinesi"],
+        ["Fırın", "Havuç keki", "Babaanne", "Mutfak masası", "Kedi"],
+        ["Kargo", "Kapı zili", "Doğum günü", "Apartman", "Kardeş"],
+        ["Salıncak", "Park", "Tost makinesi", "Kuzen", "Yeni oyun"],
       ],
       not: "Beklemek zor! Şarkı söylemek ya da saymak zamanı kısaltır.", zorluk: 1, cocukModu: true,
     },
     "İnat": {
       kartlar: [
-        ["Brokoli", "Yatma saati", "Büyük kaya", "Panda", "Kırmızı çizme"],
+        ["Brokoli", "Yatma saati", "Dede", "Panda", "Kırmızı çizme"],
         ["Yağmurluk", "Küçük fil", "Banyo saati", "Ayakkabılık", "Sabun"],
-        ["Saç tarağı", "Ödev defteri", "Kaplan yavrusu", "Park çıkışı", "Üçüncü kez"],
+        ["Saç tarağı", "Ödev defteri", "Kaplan yavrusu", "Park çıkışı", "Sabah"],
       ],
       not: "Bazen \"hayır\" demek isteriz, normal! Ortada buluşmak işe yarar.", zorluk: 2, cocukModu: true,
     },
     "İsyan": {
       kartlar: [
-        ["Kral", "Kural", "Yüksek duvar", "Davul", "Karıncalar"],
-        ["Okul müdürü", "Ödev yığını", "Afiş", "Yasak levhası", "Teneffüs"],
+        ["Kral", "Karıncalar", "Saray mutfağı", "Şeker", "Meydan"],
+        ["Okul müdürü", "Forma", "Teneffüs", "Bahçe kapısı", "Sınıf"],
         ["Tavuklar", "Çiftçi", "Çit kapısı", "Toplantı", "Horoz sesi"],
       ],
       not: "Kural haksız gelince itiraz etmek normal; sakin konuşmak işe yarar.", zorluk: 3, cocukModu: true,
     },
     "Hınç": {
       kartlar: [
-        ["Not defteri", "Eski arkadaş", "Kış", "Yarım oyun", "Gölgeler"],
-        ["Kırgın arkadaş", "Küs komşu", "Toz", "Unutulmayan söz", "Taş"],
+        ["Not defteri", "Eski arkadaş", "Kış", "Yarım oyun", "Merdiven"],
+        ["Yan sıradaki çocuk", "Parti", "Toz", "Geçen yaz", "Taş"],
         ["Gizli defter", "Yarış", "Kaybedilen maç", "Bodrum", "Yıl sonu"],
       ],
       not: "Eski kırgınlıkları bir büyüğe anlatmak yükü hafifletir.", zorluk: 3, cocukModu: false,
@@ -1243,24 +1243,24 @@ export var CARDS = {
     "Tutku": {
       kartlar: [
         ["Dinozor", "Keman", "Futbol", "Her sabah", "Geç saat"],
-        ["Gitar teli", "Teleskop", "Yüzme", "Bütün hafta", "Kitaplık"],
+        ["Gitar teli", "Teleskop", "Yüzme", "Pijama", "Kitaplık"],
         ["Satranç tahtası", "Bale", "Böcek koleksiyonu", "El feneri", "Atölye"],
       ],
       not: "Bir şeyi tüm kalbinle sevmek, seni sen yapan şeylerden biri.", zorluk: 3, cocukModu: false,
     },
     "Hırs": {
       kartlar: [
-        ["Madalya", "Kumbara", "Havuz", "Altın yıldız", "Erken kalkış"],
-        ["Çıkartma albümü", "Fındık deposu", "Dağ zirvesi", "Puan tablosu", "Bir tane daha"],
-        ["Video oyunu", "Kartal", "Bilgi yarışması", "Gökdelen", "Rekor"],
+        ["Kumbara", "Havuz", "Erken kalkış", "Yüzme gözlüğü", "Babam"],
+        ["Çıkartma albümü", "Sincap", "Defter", "Yağmurlu sabah", "Abi"],
+        ["Video oyunu", "Kartal", "Bilgi yarışması", "Kütüphane", "Masa lambası"],
       ],
       not: "En iyisi olmak istemek güç verir; dinlenmek de kazanmaktır.", zorluk: 3, cocukModu: true,
     },
     "Aşk": {
       kartlar: [
-        ["Prenses", "Gül", "Mektup", "Ay ışığı", "Dans"],
-        ["Kuğular", "Kalpli kart", "Düğün", "Şiir", "Yıldız yağmuru"],
-        ["Prens", "Çiçek buketi", "Masal şatosu", "Balo", "Pembe mektup"],
+        ["Prenses", "Saray bahçesi", "Mektup", "Kayık", "Pazar yeri"],
+        ["Kuğular", "Köprü", "Mendil", "Akordeon", "Bahar"],
+        ["Prens", "Değirmenci kızı", "Ekmek fırını", "At arabası", "Pencere"],
       ],
       not: "Birini çok özel bulmak güzel bir his; büyüdükçe daha iyi anlarsın.", zorluk: 2, cocukModu: false,
     },
@@ -1269,56 +1269,56 @@ export var CARDS = {
     "Heyecan": {
       kartlar: [
         ["Bavul", "Roket", "Yarın", "Kuzenler", "Lunapark"],
-        ["Kurdele", "Geri sayım", "Arife gecesi", "Sihirli kapı", "Hayvanat bahçesi"],
+        ["Kurdele", "Ayakkabı kutusu", "Arife gecesi", "Sihirli kapı", "Hayvanat bahçesi"],
         ["Perde", "Uçak", "Gizli plan", "Hazine haritası", "Saat sekiz"],
       ],
       not: "Güzel bir şeyi beklerken içindeki kıpır kıpır his, işte bu!", zorluk: 1, cocukModu: true,
     },
     "Coşku": {
       kartlar: [
-        ["Stadyum", "Konfeti", "Bayram sabahı", "Havai fişek", "İlk kar"],
-        ["Konser", "Tef", "Dans pisti", "Herkes ayakta", "Pamuk şeker"],
+        ["Stadyum", "Atkı", "Bayram sabahı", "Balkon", "İlk kar"],
+        ["Konser", "Tef", "Mahalle sokağı", "Amca", "Pamuk şeker"],
         ["Su parkı", "Yunuslar", "Kaydırak", "Bando", "Okulun son günü"],
       ],
       not: "Sevinç içine sığmayınca zıplarsın, bağırırsın. Ne güzel!", zorluk: 2, cocukModu: true,
     },
     "Merak": {
       kartlar: [
-        ["Kilitli kutu", "Ayak izi", "Büyüteç", "Kuyu", "Garip ses"],
-        ["Mikroskop", "Uzaylı", "Karınca yuvası", "Deniz dibi", "Soru işareti"],
+        ["Kilitli kutu", "Ayak izi", "Dedenin dolabı", "Kuyu", "Bahçe duvarı"],
+        ["Mikroskop", "Uzaylı", "Karınca yuvası", "Deniz dibi", "Eski radyo"],
         ["Yeni komşu", "Çatı katı", "Şişedeki mektup", "Mağara ağzı", "Tilki"],
       ],
       not: "Merak, yeni şeyler öğrenmenin anahtarı. Soru sormaya devam!", zorluk: 1, cocukModu: true,
     },
     "Cesaret": {
       kartlar: [
-        ["Yüksek ağaç", "Karanlık mağara", "Küçük fare", "İlk gün", "Kaykay"],
-        ["Sınıfın önü", "Kocaman köpek", "Doğruyu söylemek", "Kale kapısı", "Minik şövalye"],
+        ["Yüksek ağaç", "Mağara", "Küçük fare", "İlk gün", "Kaykay"],
+        ["Sınıfın önü", "Kocaman köpek", "Kırık cam", "Kale kapısı", "Küçük kardeş"],
         ["Derin su", "Aşı günü", "Kertenkele", "Kalabalık salon", "Gece yürüyüşü"],
       ],
       not: "Cesaret korkmamak değil; korksan da denemek demek!", zorluk: 1, cocukModu: true,
     },
     "Şaşkınlık": {
       kartlar: [
-        ["Sihirbaz", "Konuşan papağan", "Hediye paketi", "Pat sesi", "Yazın kar"],
-        ["Uçan inek", "Ters dünya", "Yeşil saç", "Dinozor yumurtası", "Patlamış mısır"],
-        ["Konuşan ağaç", "Mor muz", "Tavşan deliği", "Bulutsuz yağmur", "Gizli geçit"],
+        ["Sihirbaz", "Papağan", "Hediye paketi", "Okul servisi", "Temmuz"],
+        ["İnek", "Çiftlik evi", "Kuaför", "Yumurta", "Patlamış mısır"],
+        ["Elma ağacı", "Muz", "Tavşan", "Dolap", "Öğretmen"],
       ],
       not: "Beklemediğin bir şey olunca böyle olmak çok doğal!", zorluk: 1, cocukModu: true,
     },
     "Heves": {
       kartlar: [
         ["Boya kutusu", "Gitar", "Pazartesi", "Fidan", "Kurs"],
-        ["Krampon", "Aşçı şapkası", "İlk ders", "Tarif defteri", "Bahar sabahı"],
+        ["Krampon", "Aşçı şapkası", "Dedenin mutfağı", "Tarif defteri", "Bahar sabahı"],
         ["Kamp çadırı", "Sihir kitabı", "Tamir çantası", "Eylül", "Model uçak"],
       ],
       not: "Yeni bir şeye başlamak için can atmak çok güzel!", zorluk: 2, cocukModu: true,
     },
     "İlham": {
       kartlar: [
-        ["Bulut", "Boş sayfa", "Mucit", "Elma", "Gece yarısı"],
+        ["Bulut", "Boş sayfa", "Otobüs camı", "Kediler", "Gece yarısı"],
         ["Örümcek ağı", "Ressam", "Sonbahar yaprağı", "Duş", "Masal"],
-        ["Piyano", "Rüya", "Kâğıt uçak", "Şair", "Kuş ötüşü"],
+        ["Piyano", "Rüya", "Kâğıt uçak", "Ninem", "Kuş ötüşü"],
       ],
       not: "Fikirler bazen birden gelir! Yanında hep bir defter olsun.", zorluk: 3, cocukModu: true,
     },
@@ -1332,17 +1332,17 @@ export var CARDS = {
     },
     "Şevk": {
       kartlar: [
-        ["Bahçıvan", "Kova", "Şenlik", "Lokomotif", "Öğle güneşi"],
-        ["Çiftlik", "Tırmık", "Hasat", "Horoz", "Tatil sonu"],
-        ["Temizlik günü", "Süpürge", "Takım çalışması", "Arı kovanı", "Marş"],
+        ["Bahçıvan", "Kova", "Şenlik", "Bisiklet tamiri", "Öğle güneşi"],
+        ["Çiftlik", "Tırmık", "Hasat", "Traktör", "Tatil sonu"],
+        ["Temizlik günü", "Süpürge", "Takım çalışması", "Komşular", "Radyo"],
       ],
       not: "Sevdiğin işi yaparken enerjin hiç bitmiyorsa, buna şevk denir.", zorluk: 3, cocukModu: false,
     },
     "Büyülenme": {
       kartlar: [
-        ["Yıldızlar", "Akvaryum", "Deniz kızı", "Kelebek", "Gökkuşağı"],
-        ["Ateş böceği", "Kar küresi", "Peri", "Mum ışığı", "Kristal mağara"],
-        ["Balina", "Şelale", "Dev ağaç", "Sirk çadırı", "Ay tutulması"],
+        ["Yıldızlar", "Akvaryum", "Dedenin teknesi", "Kelebek", "Yaz gecesi"],
+        ["Ateş böceği", "Kar küresi", "Kamp", "Mum ışığı", "Ninemin köyü"],
+        ["Balina", "Gemi güvertesi", "Dev ağaç", "Sirk çadırı", "Ay tutulması"],
       ],
       not: "Bir güzellik seni içine çekince zaman durur gibi olur.", zorluk: 2, cocukModu: true,
     },
@@ -1350,40 +1350,40 @@ export var CARDS = {
     /* 💛 Sarı — Mutluluk Ailesi */
     "Mutluluk": {
       kartlar: [
-        ["Doğum günü", "Babaanne", "Salıncak", "Güneş", "Şarkı"],
+        ["Doğum günü", "Babaanne", "Salıncak", "Bahçe", "Şarkı"],
         ["Kumdan kale", "Teyze", "Kırmızı bisiklet", "Karpuz", "Yaz akşamı"],
-        ["Yeni arkadaş", "Kedi yavrusu", "Tatlı rüya", "Mahalle", "Pazar kahvaltısı"],
+        ["Yeni arkadaş", "Kedi yavrusu", "Kamyonet", "Mahalle", "Pazar kahvaltısı"],
       ],
       not: "Mutluluk paylaştıkça büyür. Bugün seni ne gülümsetti?", zorluk: 1, cocukModu: true,
     },
     "Neşe": {
       kartlar: [
-        ["Palyaço", "Gıdıklama", "Sabun köpüğü", "Komik şapka", "Su tabancası"],
-        ["Maymun", "Yastık oyunu", "Takma bıyık", "Çamur birikintisi", "Saklambaç"],
-        ["Kartopu", "Hoplayan top", "Kızak", "Şaka", "Hapşu"],
+        ["Dayı", "Sabun köpüğü", "Su tabancası", "Köpek yavrusu", "Yaz öğlesi"],
+        ["Maymun", "Yastık", "Babamın şapkası", "Çamur birikintisi", "Saklambaç"],
+        ["Kartopu", "Top", "Kızak", "Komşu çocukları", "Eldiven"],
       ],
       not: "Kahkaha atmak bedene de iyi gelir. Gül, güldür!", zorluk: 1, cocukModu: true,
     },
     "Umut": {
       kartlar: [
         ["Tohum", "Kayıp kedi", "Pencere", "Sabah", "Bahar"],
-        ["Şişedeki not", "Ada", "Uzak ışık", "Yarın sabah", "Tırtıl"],
-        ["Kardelen", "İkinci şans", "Kuş yuvası", "Bulut arası", "Kayıp mektup"],
+        ["Kayık", "Ada", "Martılar", "Yarın sabah", "Tırtıl"],
+        ["Hastane", "Futbol seçmesi", "Kuş yuvası", "Telefon", "Kayıp mektup"],
       ],
       not: "Zor olsa da güzel günler geleceğine inanmak çok güçlü bir his.", zorluk: 2, cocukModu: true,
     },
     "Gurur": {
       kartlar: [
-        ["Resim", "Karne", "Sahne", "Antrenör", "Alkış"],
-        ["Rozet", "Tören", "Ev yapımı kek", "Bilim fuarı", "Fotoğraf"],
-        ["Ayakkabı bağı", "Yüzme belgesi", "Annem", "Tahta oyuncak", "Sınıf panosu"],
+        ["Resim", "Karne", "Sahne", "Antrenör", "Dede"],
+        ["Rozet", "Mahalle bakkalı", "Ev yapımı kek", "Bilim fuarı", "Fotoğraf"],
+        ["Ayakkabı bağı", "Deniz", "Annem", "Tahta oyuncak", "Sınıf panosu"],
       ],
       not: "Emeğini görmek güzeldir. Kendinle gurur duymayı hak ediyorsun!", zorluk: 1, cocukModu: true,
     },
     "Özgürlük": {
       kartlar: [
-        ["Uçurtma", "Çayır", "Yaz tatili", "Bisiklet", "Rüzgâr"],
-        ["Kanat", "Açık kapı", "Yelkenli", "Balon yolculuğu", "Sonsuz deniz"],
+        ["Bayır", "Çayır", "Yaz tatili", "Bisiklet", "Rüzgâr"],
+        ["Muhabbet kuşu", "Köy evi", "Yelkenli", "Balon yolculuğu", "Kıyı"],
         ["Yalınayak", "Tay", "Okul çıkışı", "Orman yolu", "Kendi odam"],
       ],
       not: "İstediğin gibi koşup oynayabilmek harika! Kanat açmak gibi.", zorluk: 1, cocukModu: true,
@@ -1398,33 +1398,33 @@ export var CARDS = {
     },
     "Keyif": {
       kartlar: [
-        ["Kakao", "Hamak", "Pazar sabahı", "Tembel kedi", "Battaniye"],
-        ["Limonata", "Serin gölge", "Şezlong", "Çizgi roman", "Öğle uykusu"],
+        ["Kakao", "Hamak", "Pazar sabahı", "Tekir", "Battaniye"],
+        ["Limonata", "Serin gölge", "Yaz evi", "Çizgi roman", "Öğle uykusu"],
         ["Köpük banyosu", "Kestane", "Terlik", "Kış akşamı", "Ayı"],
       ],
       not: "Küçük güzel anların tadını çıkarmak da bir beceri!", zorluk: 2, cocukModu: true,
     },
     "Rahatlama": {
       kartlar: [
-        ["Diş hekimi", "Sınav", "Ilık banyo", "Eve dönüş", "Zil"],
-        ["Kalabalık market", "Annemin sesi", "Bulunan cüzdan", "Eve dönen güvercin", "Bitmiş fırtına"],
+        ["Diş hekimi", "Sınav", "Pijama", "Eve dönüş", "Zil"],
+        ["Kalabalık market", "Annemin sesi", "Cüzdan", "Güvercin", "Kar yağışı"],
         ["Uçak inişi", "Ağır sırt çantası", "Perde kapanışı", "Yumuşak yatak", "Deve"],
       ],
       not: "Endişe bitince beden gevşer. \"Oh be!\" demek gibi.", zorluk: 1, cocukModu: true,
     },
     "Özgüven": {
       kartlar: [
-        ["Mikrofon", "Pelerin", "Ayna", "Kaptan", "Atlama tahtası"],
-        ["Sınıf başkanı", "Aslan", "Tahta önü", "Yarışma sahnesi", "Süper kahraman"],
-        ["Kalabalık şehir", "Kartal yavrusu", "Sunum", "Renkli saç", "Pastane siparişi"],
+        ["Mikrofon", "Okul gösterisi", "Ayna", "Kaptan", "Atlama tahtası"],
+        ["Sınıf başkanı", "Yeni okul", "Tahta önü", "Yarışma sahnesi", "Seçim günü"],
+        ["Kalabalık şehir", "Metro", "Sunum", "Renkli saç", "Pastane siparişi"],
       ],
       not: "Kendine inanmak, yeni şeyleri denemeyi kolaylaştırır. Sen yapabilirsin!", zorluk: 2, cocukModu: true,
     },
     "Zafer": {
       kartlar: [
-        ["Kupa", "Bitiş çizgisi", "Minik ejderha", "Satranç", "Düdük"],
+        ["Spor salonu", "Koşu ayakkabısı", "Minik ejderha", "Satranç", "Düdük"],
         ["Halat çekme", "Takım bayrağı", "Dev robot", "Son saniye", "Tepe"],
-        ["Bulmaca kitabı", "Şampiyon", "Mahalle turnuvası", "Küçük balık", "Gökyüzü"],
+        ["Bulmaca kitabı", "Dedem", "Mahalle turnuvası", "Küçük balık", "Gökyüzü"],
       ],
       not: "Emek verip başarınca kutlamak güzel. Rakibine de nazik ol!", zorluk: 1, cocukModu: true,
     },
@@ -1432,15 +1432,15 @@ export var CARDS = {
     /* 💚 Yeşil — Sevgi Ailesi */
     "Sevgi": {
       kartlar: [
-        ["Dede", "Sarılma", "Örgü atkı", "Sıcak çorba", "Köpeğim"],
-        ["Kedim", "Kalpli taş", "Akşam masalı", "Kardeşim", "Bahçe kapısı"],
+        ["Dede", "Hasta gün", "Örgü atkı", "Sıcak çorba", "Köpeğim"],
+        ["Kedim", "Deniz taşı", "Akşam masalı", "Kardeşim", "Bahçe kapısı"],
         ["Fil ailesi", "Kurabiye kokusu", "Annemin eli", "Yolculuk", "Pazar ziyareti"],
       ],
       not: "Sevgi, birine \"iyi ki varsın\" demek gibi. Bugün kime sarıldın?", zorluk: 1, cocukModu: true,
     },
     "Şefkat": {
       kartlar: [
-        ["Bebek", "Yavru kuş", "Yara bandı", "Ninni", "Yuva"],
+        ["Bebek", "Yavru kuş", "Yara bandı", "Gece lambası", "Yuva"],
         ["Oyuncak hastanesi", "Sıcak süt", "Kardeşin dizi", "Islak tavşan", "Nezle"],
         ["Solmuş fide", "Nine", "Kaplumbağa yavrusu", "Sulama", "Kış sabahı"],
       ],
@@ -1448,65 +1448,65 @@ export var CARDS = {
     },
     "Güven": {
       kartlar: [
-        ["Baba", "Can simidi", "Köprü", "İp merdiven", "Fener"],
-        ["Tutulan el", "Bisiklet dersi", "Ağaç dalı", "Kalın halat", "Sıcak ev"],
-        ["Veteriner", "Emniyet kemeri", "Anahtar", "Bilge baykuş", "Kalın duvar"],
+        ["Baba", "Deniz", "Köprü", "İp merdiven", "Fener"],
+        ["Abla", "Bisiklet dersi", "Ağaç dalı", "Kalın halat", "Sıcak ev"],
+        ["Veteriner", "Okul gezisi", "Anahtar", "Orman", "Çadır"],
       ],
       not: "Yanında olan insanlar dünyayı kolaylaştırır. Senin için onlar kim?", zorluk: 2, cocukModu: true,
     },
     "Merhamet": {
       kartlar: [
-        ["Sokak köpeği", "Soğuk gece", "Şemsiye", "Yaşlı adam", "Yaralı kanat"],
+        ["Sokak köpeği", "Soğuk gece", "Şemsiye", "Yaşlı adam", "Kaldırım"],
         ["Düşen çocuk", "Yarım sandviç", "Okul yolu", "Islak güvercin", "Kış rüzgârı"],
-        ["Barınak", "Kumsaldaki balina", "Kırık sepet", "Aç kedi", "Sağanak"],
+        ["Barınak", "Sahil", "Kırık sepet", "Kedi", "Sağanak"],
       ],
       not: "Başkasının zor anını görüp yardım etmek istemek çok değerli.", zorluk: 2, cocukModu: true,
     },
     "Şükran": {
       kartlar: [
         ["Komşu teyze", "Börek", "Postacı", "Kayıp eldiven", "Hasta yatağı"],
-        ["Öğretmen", "Ağaçtaki uçurtma", "Sofra", "Yardım eden eller", "Bayram"],
-        ["Ekmek", "Fırıncı", "Yağmur damlası", "Kurtarıcı köpek", "Resimli kart"],
+        ["Öğretmen", "Ağaçtaki uçurtma", "Sofra", "Bozuk bisiklet", "Bayram"],
+        ["Ekmek", "Fırıncı", "Yağmur damlası", "Köpek", "Resimli kart"],
       ],
       not: "Sana iyilik yapanı fark edip teşekkür etmek kalbi büyütür.", zorluk: 3, cocukModu: true,
     },
     "Huzur": {
       kartlar: [
         ["Anneanne", "Yorgan", "Yağmur sesi", "Ağaç ev", "Dere"],
-        ["Deniz kenarı", "Mışıl uyku", "Bahçe", "Ihlamur", "Gece masalı"],
-        ["Çam ormanı", "Şömine", "Kitap köşesi", "Kuzu yünü", "Sessiz kar"],
+        ["Deniz kenarı", "Yaz sabahı", "Bahçe", "Ihlamur", "Gece masalı"],
+        ["Çam ormanı", "Şömine", "Kitap köşesi", "Kuzu yünü", "Kar"],
       ],
       not: "Her şeyin yerli yerinde olduğu tatlı bir his. Çok güzel!", zorluk: 2, cocukModu: true,
     },
     "Bağışlama": {
       kartlar: [
-        ["Sakar ayı", "Yırtık resim", "Ertesi gün", "Çiçek", "Serçe parmak"],
-        ["Kırık bardak", "Beyaz bayrak", "Bölünmüş kurabiye", "Ormanın tilkisi", "Gün batımı"],
+        ["Sakar ayı", "Yırtık resim", "Ertesi gün", "Çiçek", "Küçük kardeş"],
+        ["Kırık bardak", "Kum kovası", "Kurabiye", "Ormanın tilkisi", "Gün batımı"],
         ["Sökük ayıcık", "Yapıştırıcı", "Yağmur sonrası", "Kirpi ailesi", "Tahta köprü"],
       ],
       not: "Affetmek, içindeki ağır taşı bırakmak gibi. Hafiflersin!", zorluk: 2, cocukModu: true,
     },
     "Aidiyet": {
       kartlar: [
-        ["İzci", "Takım tişörtü", "Sınıf fotoğrafı", "Koro", "Kuş sürüsü"],
-        ["Aile ağacı", "Mahalle maçı", "Aynı şapkalar", "Yunus sürüsü", "Bayram sofrası"],
-        ["Kulüp rozeti", "Kamp ateşi", "Penguen kolonisi", "Okul marşı", "Sıra arkadaşı"],
+        ["İzci", "Takım tişörtü", "Sınıf fotoğrafı", "Koro", "Otobüs"],
+        ["Eski albüm", "Mahalle maçı", "Babaannemin evi", "Kamp otobüsü", "Bayram sofrası"],
+        ["Kulüp", "Kamp ateşi", "Kuzu", "Okul marşı", "Sıra arkadaşı"],
       ],
       not: "Bir gruba katılmak, \"ben de buradayım\" demek. Herkesin bir yeri var.", zorluk: 3, cocukModu: true,
     },
     "Empati": {
       kartlar: [
-        ["Gözyaşı", "Dondurma", "Ayakkabı", "Geçen yıl", "Yabancı dil"],
+        ["Arkadaşım", "Dondurma", "Okul koridoru", "Geçen yıl", "Yabancı dil"],
         ["Yeni öğrenci", "Kayıp ördek", "Yırtık çanta", "İlk hafta", "Hatıra"],
-        ["Kafesteki kuş", "Yaşlı at", "Susamış çiçek", "Dede bastonu", "Ters dönen böcek"],
+        ["Kuş", "Yaşlı at", "Susamış çiçek", "Dede bastonu", "Ters dönen böcek"],
       ],
       not: "Başkasının ne hissettiğini anlamak bir süper güç!", zorluk: 3, cocukModu: true,
     },
     "Sakinlik": {
       kartlar: [
-        ["Göl", "Kaplumbağa", "Akşam", "Fırtına", "Tüy"],
-        ["Bulut izlemek", "Koala", "Yoga minderi", "Kum bahçesi", "Sabah sisi"],
-        ["Denizanası", "Yüzen yaprak", "Kayık", "Rüzgâr gülü", "Gece sessizliği"],
+        ["Göl", "Ders arası", "Akşam", "Fırtına", "Tüy"],
+        ["Bulut izlemek", "Koala", "Kaybolan top", "Pencere kenarı", "Sabah sisi"],
+        ["Denizanası", "Yüzen yaprak", "Kayık", "Rüzgâr gülü", "Gece"],
       ],
       not: "Yavaş nefes, içindeki dalgaları durultur. Bu bir süper güç!", zorluk: 3, cocukModu: true,
     },
@@ -1514,81 +1514,81 @@ export var CARDS = {
     /* 💙 Mavi — Üzüntü Ailesi */
     "Üzüntü": {
       kartlar: [
-        ["Kırmızı balon", "Oyuncak ayı", "Son gün", "Solan çiçek", "Sessiz oda"],
-        ["Taşınma kamyonu", "El sallama", "Yarım resim", "Gri gün", "Sessiz salıncak"],
-        ["Kaybolan kolye", "Su birikintisi", "Göçmen kuşlar", "Bitmiş tatil", "Islak kum"],
+        ["Kırmızı balon", "Oyuncak ayı", "Son gün", "Saksı", "Oda"],
+        ["Taşınma kamyonu", "Otobüs", "Yarım resim", "Cuma", "Arkadaşın evi"],
+        ["Kaybolan kolye", "Su birikintisi", "Göçmen kuşlar", "Tatil", "Islak kum"],
       ],
       not: "Ağlamak ve içinin buruk olması normal. Bir sarılma çok iyi gelir.", zorluk: 1, cocukModu: true,
     },
     "Özlem": {
       kartlar: [
-        ["Tren", "Eski fotoğraf", "Kuzen", "Kartpostal", "Uzak şehir"],
-        ["Eski ev", "Kokulu yastık", "Yaz kampı", "Ay", "Telefon sesi"],
+        ["Tren", "Kazak", "Kuzen", "Kartpostal", "Köy"],
+        ["Eski ev", "Hırka", "Yaz kampı", "Ay", "Telefon sesi"],
         ["Gemici", "Liman", "Plak", "Kış tatili", "Uzay istasyonu"],
       ],
       not: "Birini ne kadar sevdiğini gösterir. Ona bir resim çizebilirsin!", zorluk: 1, cocukModu: true,
     },
     "Yalnızlık": {
       kartlar: [
-        ["Astronot", "Boş park", "Sessiz telefon", "Kutup ayısı", "Pazar akşamı"],
-        ["Issız ada", "Teneffüs köşesi", "Tek ağaç", "Kar tanesi", "Boş sofra"],
-        ["Yeni mahalle", "Deniz kabuğu", "Kapalı kapılar", "Fener bekçisi", "Yaz ortası"],
+        ["Astronot", "Park", "Tablet", "Kutup ayısı", "Pazar akşamı"],
+        ["Tekne", "Teneffüs köşesi", "Tepe", "Kar tanesi", "Akşam yemeği"],
+        ["Yeni mahalle", "Deniz kabuğu", "Apartman bahçesi", "Fener bekçisi", "Yaz ortası"],
       ],
       not: "Herkes bazen böyle hisseder. \"Gel oynayalım\" demek işe yarar.", zorluk: 1, cocukModu: true,
     },
     "Pişmanlık": {
       kartlar: [
-        ["Kaçan otobüs", "Son kurabiye", "Unutulan ödev", "Dün akşam", "Küs arkadaş"],
-        ["Acele", "Dökülen boya", "Kardeşin ağlaması", "Çatlak saksı", "Ertesi hafta"],
-        ["Giden dondurmacı", "Söylenmeyen söz", "Yarım şarkı", "Kaçırılan gol", "Yaz sonu"],
+        ["Kaçan otobüs", "Son kurabiye", "Unutulan ödev", "Dün akşam", "Arkadaşın oyuncağı"],
+        ["Acele", "Dökülen boya", "Kardeşin kulesi", "Çatlak saksı", "Ertesi hafta"],
+        ["Giden dondurmacı", "Taşınan arkadaş", "Yarım şarkı", "Kaçırılan gol", "Yaz sonu"],
       ],
       not: "\"Keşke\" demek, bir dahakine farklı yapmayı öğretir. Hata yapmak normal.", zorluk: 2, cocukModu: true,
     },
     "Hayal Kırıklığı": {
       kartlar: [
-        ["Piknik", "Yağmur", "Kapalı dükkân", "Kutu", "Söz"],
-        ["Çorap hediyesi", "Sönmüş mum", "Kapalı havuz", "Kayıp bilet", "Pazar"],
-        ["Pilsiz oyuncak", "Ertelenen maç", "Sönük balon", "Bozuk kaydırak", "Dolu sinema"],
+        ["Piknik", "Yağmur", "Dükkân", "Kutu", "Söz"],
+        ["Büyük paket", "Pasta", "Plaj", "Bilet", "Pazar"],
+        ["Yeni oyuncak", "Maç günü", "Balon", "Oyun parkı", "Sinema"],
       ],
       not: "Beklediğin olmayınca için söner, normal. Yeni bir plan yapabilirsin!", zorluk: 1, cocukModu: true,
     },
     "Dışlanmışlık": {
       kartlar: [
-        ["İp atlama", "Fısıltı", "Bank", "Davetiye", "Ördek yavrusu"],
-        ["Takım seçimi", "Benekli zebra", "Kapalı çember", "Pijama gecesi", "Öğle masası"],
-        ["Gizli kulüp", "Kara koyun", "Grup fotoğrafı", "Yağmurlu teneffüs", "Çit arkası"],
+        ["İp atlama", "Kantin", "Bank", "Davetiye", "Bahçe"],
+        ["Takım seçimi", "Sınıf gezisi", "Yakan top", "Pijama gecesi", "Öğle masası"],
+        ["Gizli kulüp", "Yeni şehir", "Grup fotoğrafı", "Yağmurlu teneffüs", "Merdiven altı"],
       ],
       not: "Oyuna alınmamak çok acıtır. Bu senin suçun değil; bir büyüğe anlat.", zorluk: 2, cocukModu: true,
     },
     "Boşluk": {
       kartlar: [
-        ["Radyo", "Tavan", "Öğleden sonra", "Çöl", "Musluk"],
-        ["Gri gökyüzü", "Durgun su", "Kapalı perde", "Sıkıcı öğle", "Çakıl"],
-        ["Sessiz ev", "Kum", "Bekleme", "Kurumuş kuyu", "Duvar"],
+        ["Radyo", "Tavan", "Öğleden sonra", "Pencere camı", "Musluk"],
+        ["Uzaktan kumanda", "Durgun su", "Kapalı perde", "Salı", "Çakıl"],
+        ["Ev", "Kum", "Kanepe", "Bahçe sandalyesi", "Duvar"],
       ],
       not: "Bazen hiçbir şey hissetmeyiz. Bir büyüğe anlatmak iyi gelir.", zorluk: 3, cocukModu: false,
     },
     "Tükenmişlik": {
       kartlar: [
-        ["Arı", "Ağır çanta", "Uzun hafta", "Bitmeyen ödev", "Pil"],
-        ["Yorgun at", "Dik merdiven", "Ağır kova", "Bitmeyen gün", "Sönen fener"],
-        ["Kum torbası", "Yokuş", "Düdüklü tencere", "Ağır ders", "Çalar saat"],
+        ["Arı", "Sırt çantası", "Uzun hafta", "Ödev", "Yüzme kursu"],
+        ["At", "Merdiven", "Kova", "Perşembe", "Piyano dersi"],
+        ["Market poşeti", "Yokuş", "Mutfak tezgâhı", "Matematik", "Çalar saat"],
       ],
       not: "Çok yorulunca dinlenmek tembellik değil, ihtiyaç.", zorluk: 3, cocukModu: false,
     },
     "Çaresizlik": {
       kartlar: [
         ["Sıkı kavanoz", "Ağaçtaki kedi", "Minik böcek", "Yüksek raf", "Bozuk asansör"],
-        ["Akıntı", "Kopan ip", "Çamurlu yol", "Minik kayık", "Batan güneş"],
-        ["Şifreli kapı", "Düğümlü bağcık", "Islak kanat", "Dikenli çalı", "Kaçan tren"],
+        ["Akıntı", "Uçurtma", "Çamurlu yol", "Minik kayık", "Nehir kıyısı"],
+        ["Şifreli kapı", "Düğümlü bağcık", "Serçe", "Dikenli çalı", "Kaçan tren"],
       ],
       not: "Hiçbir şey işe yaramıyor gibiyse yardım istemek en akıllıca adım.", zorluk: 2, cocukModu: true,
     },
     "Melankoli": {
       kartlar: [
-        ["Deniz feneri", "Sonbahar", "Müzik kutusu", "Martı", "Eski sokak"],
-        ["Eski iskele", "Tozlu piyano", "Yağmurlu cam", "Güz akşamı", "Sararmış yaprak"],
-        ["Fotoğraf albümü", "Boş sahil", "Saat kulesi", "Sis", "Leylekler"],
+        ["Deniz feneri", "Ekim", "Müzik kutusu", "Martı", "Eski sokak"],
+        ["Eski iskele", "Tozlu piyano", "Tren camı", "Kasım", "Bisiklet"],
+        ["Fotoğraf albümü", "Dedenin şapkası", "Saat kulesi", "Sis", "Leylekler"],
       ],
       not: "Hafif kederli günler de geçer; sevdiğin bir şarkı iyi gelir.", zorluk: 3, cocukModu: false,
     },
@@ -1596,32 +1596,32 @@ export var CARDS = {
     /* 🔹 Lacivert — Kararlılık Ailesi */
     "Kararlılık": {
       kartlar: [
-        ["Paten", "Dağ yolu", "Kunduz", "Çizik", "Damla"],
-        ["Karınca ailesi", "Tırmanma duvarı", "Zor düğüm", "Yağmurlu antrenman", "Kar fırtınası"],
-        ["Somon balığı", "Bisiklet zinciri", "Harf defteri", "Taşlı yol", "Sabah koşusu"],
+        ["Paten", "Dağ yolu", "Kunduz", "Çizik", "Dizlik"],
+        ["Bahçe çiti", "Tırmanma duvarı", "Düğüm", "Yağmurlu antrenman", "Kar fırtınası"],
+        ["Balıkçı", "Bisiklet zinciri", "Harf defteri", "Taşlı yol", "Sabah koşusu"],
       ],
       not: "Düşüp yeniden kalkmak seni güçlü yapar. Vazgeçmediğin için tebrikler!", zorluk: 2, cocukModu: true,
     },
     "Hayranlık": {
       kartlar: [
         ["İtfaiyeci", "Poster", "Abla", "Akrobat", "Çizgi film"],
-        ["Bilim insanı", "Pilot", "Uçak gösterisi", "Dedenin hikâyesi", "İmza"],
-        ["Balerin", "Usta aşçı", "Dev gemi", "Bahar gösterisi", "Kocaman alkış"],
+        ["Bilim insanı", "Pilot", "Uçak gösterisi", "Dedenin hikâyesi", "Havaalanı"],
+        ["Balerin", "Usta aşçı", "Dev gemi", "Bahar gösterisi", "Okul salonu"],
       ],
       not: "Birini örnek almak, senin de neler yapabileceğini gösterir.", zorluk: 2, cocukModu: true,
     },
     "Sadakat": {
       kartlar: [
-        ["En iyi arkadaş", "Bileklik", "Verilen söz", "Okul bahçesi", "Bekçi köpek"],
+        ["En iyi arkadaş", "Bileklik", "Yeni kulüp", "Okul bahçesi", "Bekçi köpek"],
         ["İstasyon", "Köpek tasması", "Her akşam", "Tren rayı", "Midilli"],
-        ["Kaybeden takım", "Fırtınalı yol", "İkiz sincaplar", "Yardım çağrısı", "Taş kale"],
+        ["Kaybeden takım", "Fırtınalı yol", "İkiz sincaplar", "Yardım çağrısı", "Kale"],
       ],
       not: "Zor anda arkadaşının yanında durmak, gerçek dostluğun işaretidir.", zorluk: 3, cocukModu: true,
     },
     "Sorumluluk": {
       kartlar: [
-        ["Hamster", "Nöbetçi rozeti", "Ev anahtarı", "Saksı çiçeği", "Çoban"],
-        ["Bebek arabası", "Kardeşin eli", "Alışveriş listesi", "Söz verilen saat", "Kaptan şapkası"],
+        ["Hamster", "Sınıf kitaplığı", "Ev anahtarı", "Saksı çiçeği", "Çoban"],
+        ["Bebek arabası", "Kardeşin eli", "Alışveriş listesi", "Akşam altı", "Fırın ekmeği"],
         ["Kuş yemliği", "Çöp poşeti", "Yavru köpek", "Kaktüs", "Her öğlen"],
       ],
       not: "Bir işi üstlenip yapmak büyüdüğünü gösterir. Aferin sana!", zorluk: 2, cocukModu: true,
@@ -1629,48 +1629,48 @@ export var CARDS = {
     "Kıskançlık": {
       kartlar: [
         ["Kardeş", "Parlak ayakkabı", "Kucak", "Misafirler", "Hediye"],
-        ["İki arkadaş", "Yeni çocuk", "Gizli şaka", "Ortak oyun", "Öğretmenin övgüsü"],
-        ["Kuzenin bisikleti", "Altın etiket", "Ön sıra", "Sahne ışığı", "Komşunun havuzu"],
+        ["İki arkadaş", "Yeni çocuk", "Gizli şaka", "Ortak oyun", "Öğretmen"],
+        ["Kuzenin bisikleti", "Altın etiket", "Ön sıra", "Sahne ışığı", "Komşu kızı"],
       ],
       not: "Bunu hissetmek normal; sevgi azalmaz, kalpte herkese yer var.", zorluk: 1, cocukModu: true,
     },
     "Adalet": {
       kartlar: [
-        ["Üç sincap", "Pasta dilimi", "Hakem", "Sıra", "Çekiliş"],
-        ["Tahterevalli", "Oyun kuralları", "Yazı tura", "Ayı ve tilki", "Kurabiye tabağı"],
-        ["Yaşlı fil", "Orman toplantısı", "Kaybolan fındık", "Tavşan", "Doğru cevap"],
+        ["Üç sincap", "Pasta dilimi", "Maç", "Sıra", "Çekiliş"],
+        ["Teneffüs zili", "Kutu oyunu", "Yazı tura", "Ayı ve tilki", "Kurabiye tabağı"],
+        ["Yaşlı fil", "Orman toplantısı", "Kaybolan fındık", "Tavşan", "Ağaç kovuğu"],
       ],
       not: "Herkese eşit davranılmasını istemek çok değerli bir his.", zorluk: 3, cocukModu: true,
     },
     "Suçluluk": {
       kartlar: [
         ["Vazo", "Kavanoz", "Ayak sesleri", "Leke", "Yastık"],
-        ["Gizli çikolata", "Masum papağan", "Dolap içi", "Yemek masası", "Merdiven gıcırtısı"],
-        ["Ödünç kitap", "Kırık uçak", "Islak sayfa", "Teneffüs sonrası", "Sessiz yemek"],
+        ["Bisküvi", "Ev kedisi", "Dolap içi", "Yemek masası", "Merdiven gıcırtısı"],
+        ["Ödünç kitap", "Oyuncak uçak", "Islak sayfa", "Teneffüs sonrası", "Kapı aralığı"],
       ],
       not: "Hata herkesin başına gelir. Söylemek içini hafifletir.", zorluk: 2, cocukModu: true,
     },
     "Kibir": {
       kartlar: [
-        ["Tavus kuşu", "Taç", "Spor araba", "Boş tribün", "Kurbağa"],
-        ["Bilgiç baykuş", "Altın düğme", "Kendi heykeli", "Saray", "Sahne arkası"],
-        ["Gümüş bisiklet", "Kocaman parti", "Prens kedi", "Uzun saç", "Ayna önü"],
+        ["Bayram ziyareti", "Yılbaşı partisi", "Spor araba", "Boş tribün", "Kurbağa"],
+        ["Matematik dersi", "Altın düğme", "Heykel", "Saray", "Sahne arkası"],
+        ["Gümüş bisiklet", "Bahçe partisi", "Kedi", "Uzun saç", "Yeni mont"],
       ],
       not: "Herkes bazen hava atar. Başkalarını dinlemek seni daha sevilen yapar.", zorluk: 3, cocukModu: true,
     },
     "Onur": {
       kartlar: [
-        ["Şövalye", "Cüzdan", "El sıkışma", "Bayrak", "Kopya"],
-        ["Dürüst çocuk", "Bulunan para", "Kalkan", "Doğru yol", "Yemin"],
-        ["Bayrak direği", "Madalyon", "Kahraman", "Sancak", "Sabah güneşi"],
+        ["Şövalye", "Cüzdan", "El sıkışma", "Sınav", "Kopya"],
+        ["Bakkal amca", "Bulunan para", "Kalkan", "Market", "Takım kaptanı"],
+        ["Pazartesi töreni", "Madalyon", "Hakem", "Penaltı", "Sabah güneşi"],
       ],
       not: "Doğru olanı yapınca kendine saygın artar.", zorluk: 3, cocukModu: false,
     },
     "Rekabet": {
       kartlar: [
-        ["Çita", "Kronometre", "Komşu çocuğu", "Bilye", "Merdiven"],
+        ["Çita", "Su balonu", "Komşu çocuğu", "Bilye", "Merdiven"],
         ["İki kardeş", "Masa tenisi", "Yarış arabası", "Son tur", "Yan bahçe"],
-        ["İki karga", "En yüksek dal", "Hazine avı", "Spor günü", "Final"],
+        ["İki karga", "En yüksek dal", "Hazine avı", "Spor günü", "Cuma"],
       ],
       not: "Yarışmak eğlenceli ve seni geliştirir. Sonunda el sıkışmayı unutma!", zorluk: 2, cocukModu: true,
     },
@@ -1678,39 +1678,39 @@ export var CARDS = {
     /* 💜 Mor — Korku Ailesi */
     "Korku": {
       kartlar: [
-        ["Gök gürültüsü", "Gölge", "Kuzu", "Örümcek", "Koridor"],
-        ["Kalabalık çarşı", "Sisli orman", "Tavşan yavrusu", "Akşam karanlığı", "Uzun tünel"],
-        ["Havlayan köpek", "Dönme dolap", "Yüksek balkon", "Ani ses", "Fare deliği"],
+        ["Gök gürültüsü", "Kiler", "Kuzu", "Banyo", "Koridor"],
+        ["Kalabalık çarşı", "Kamp alanı", "Tavşan yavrusu", "Akşam", "Uzun tünel"],
+        ["Havlayan köpek", "Dönme dolap", "Yüksek balkon", "Elektrik kesintisi", "Fare deliği"],
       ],
       not: "Korkmak seni korumak için var. Bir büyüğün elini tutmak iyi gelir.", zorluk: 1, cocukModu: true,
     },
     "Kaygı": {
       kartlar: [
-        ["Okul çantası", "Tik tak", "Kirpi", "Gösteri", "Kalabalık"],
-        ["Okuma sırası", "Ders zili", "Yarınki maç", "Fındık faresi", "Uykusuz gece"],
-        ["Geç kalan baba", "Hayvan hastanesi", "Telefon zili", "Pencere başı", "Bulutlu hava"],
+        ["Okul çantası", "Duvar saati", "Kirpi", "Gösteri", "Kalabalık"],
+        ["Okuma sırası", "Ders zili", "Yarınki maç", "Fındık faresi", "Pazar gecesi"],
+        ["Servis şoförü", "Hayvan hastanesi", "Telefon zili", "Pencere başı", "Bulutlu hava"],
       ],
       not: "\"Ya olursa?\" düşünceleri normal. Konuşmak ve nefes almak iyi gelir.", zorluk: 2, cocukModu: true,
     },
     "Utanç": {
       kartlar: [
-        ["Kostüm", "Kabuk", "Gülüşmeler", "Devekuşu", "Kırmızı kalem"],
-        ["Yanlış cevap", "Düşen tepsi", "Yemekhane", "Saklanan kirpi", "Ani sessizlik"],
+        ["Kostüm", "Tiyatro", "Sınıf", "Annemin arkadaşı", "Kırmızı kalem"],
+        ["Kitap okuma", "Düşen tepsi", "Yemekhane", "Su şişesi", "Okul koridoru"],
         ["Yırtık pantolon", "Bale gösterisi", "Fotoğrafçı", "Ördek ayakları", "Kaygan buz"],
       ],
       not: "Herkes bazen saklanmak ister. Hata seni değersiz yapmaz, sen kıymetlisin.", zorluk: 2, cocukModu: true,
     },
     "Kafa Karışıklığı": {
       kartlar: [
-        ["Labirent", "İkizler", "Ters saat", "Yumak", "Bilmece"],
-        ["Ters harita", "Üç kapı", "Yabancı şehir", "Kayıp turist", "Kesirler"],
-        ["Aynalar odası", "Çift başlı ejder", "Sihirli sis", "Yanlış durak", "Bukalemun"],
+        ["Alışveriş merkezi", "İkizler", "Saat", "İki öğretmen", "Bilmece"],
+        ["Harita", "Üç kapı", "Yabancı şehir", "Kayıp turist", "Kesirler"],
+        ["Büyük mağaza", "Çift başlı ejder", "Tarif", "Yanlış durak", "Bukalemun"],
       ],
       not: "Anlamadığında soru sormak çok akıllıca. Kimse her şeyi bilmez!", zorluk: 2, cocukModu: true,
     },
     "Güvensizlik": {
       kartlar: [
-        ["Gözlük", "Zürafa", "Kısa saç", "İnce buz", "Sallanan köprü"],
+        ["Gözlük", "Zürafa", "Kısa saç", "Yeni sınıf", "Mahalle parkı"],
         ["Diş teli", "Sınıf kapısı", "Çilli yüz", "Kocaman fil", "Fotoğraf günü"],
         ["Bilinmeyen oyun", "Satranç kulübü", "Kum tepesi", "Minik kanguru", "İlk telefon"],
       ],
@@ -1718,40 +1718,40 @@ export var CARDS = {
     },
     "Gözü Kalmak": {
       kartlar: [
-        ["Vitrin", "Kumandalı araba", "Renkli kalem", "Saksağan", "Arka koltuk"],
-        ["Pastane camı", "Komşunun elması", "Dondurma arabası", "Aç ayıcık", "Çilekli pasta"],
+        ["Oyuncakçı", "Kumandalı araba", "Renkli kalem", "Saksağan", "Arka koltuk"],
+        ["Doğum günü masası", "Komşunun elması", "Dondurma arabası", "Ayıcık", "Çilekli pasta"],
         ["Arkadaşın köpeği", "Parlak taş", "Pazar tezgâhı", "Uçan balon", "Karga"],
       ],
       not: "Bir şeyi çok istemek normal. Doğum günü listene yazabilirsin!", zorluk: 2, cocukModu: true,
     },
     "Yetersizlik": {
       kartlar: [
-        ["Penguen", "Kâğıt kanat", "Yüzme dersi", "Uzun boylular", "Zor bulmaca"],
-        ["Zor kelime", "Ablanın karnesi", "Kalın kitap", "Kısa bacaklı ördek", "Basket potası"],
-        ["Takla", "Çırak sihirbaz", "Halat tırmanma", "Dev ayakkabı", "Kardeşin çizimi"],
+        ["Spor öğretmeni", "Origami", "Yüzme dersi", "Sınıf korosu", "Lego seti"],
+        ["İngilizce", "Ablanın karnesi", "Kalın kitap", "Ördek", "Basket potası"],
+        ["Takla", "Çırak sihirbaz", "Halat tırmanma", "Futbol topu", "Kardeşin çizimi"],
       ],
       not: "Herkesin ayrı bir yeteneği var. Bir şeyi yapamamak seni küçültmez.", zorluk: 2, cocukModu: true,
     },
     "Mahcubiyet": {
       kartlar: [
-        ["Ters kazak", "Yanlış isim", "Hapşırık", "Domates", "Kamera"],
-        ["Muz kabuğu", "Islak zemin", "Sakız", "Uçan peruk", "Kalabalık asansör"],
+        ["Ters kazak", "Yanlış isim", "Hapşırık", "Pazar alışverişi", "Kamera"],
+        ["Muz kabuğu", "Islak zemin", "Sakız", "Rüzgârlı gün", "Kalabalık asansör"],
         ["Teyzenin övgüsü", "Bebek fotoğrafı", "Adının okunması", "Ters şapka", "Misafir odası"],
       ],
       not: "Yanakların kızarırsa dert etme; herkesin başına gelir, sonra güleriz!", zorluk: 1, cocukModu: true,
     },
     "Tedirginlik": {
       kartlar: [
-        ["Çıtırtı", "Baykuş", "Yabancı sokak", "Asansör", "Bulutlu gök"],
-        ["Yeni bakıcı", "Pencere aralığı", "Garip koku", "Tuhaf sessizlik", "Yabancı araba"],
-        ["Kıpırdayan çalı", "Durgun hava", "Sallanan tekne", "Orman patikası", "Uzaktan gök"],
+        ["Kamp gecesi", "Baykuş", "Yabancı sokak", "Asansör", "Bulutlu gök"],
+        ["Yeni bakıcı", "Pencere aralığı", "Koku", "Komşunun bahçesi", "Yabancı araba"],
+        ["Çalılık", "Durgun hava", "Sallanan tekne", "Orman patikası", "Balık tutma"],
       ],
       not: "Bir şey tuhaf gelince dikkat kesilmek normal. Bir büyüğe sorabilirsin.", zorluk: 2, cocukModu: true,
     },
     "Panik": {
       kartlar: [
-        ["Servis", "Tek ayakkabı", "Beyaz tavşan", "Taşan küvet", "Alarm"],
-        ["Kaçan hamster", "Düşen anahtarlık", "Yanan kek", "Çalan telefon", "Beş dakika"],
+        ["Servis", "Tek ayakkabı", "Kapı", "Taşan küvet", "Sabah"],
+        ["Kaçan hamster", "Düşen anahtarlık", "Yanan kek", "Çalan telefon", "Misafir"],
         ["Dağılan bilyeler", "Uçan kâğıtlar", "Kopan düğme", "Perde arkası", "Kaçan tavuk"],
       ],
       not: "Her şey birden olunca dur, nefes al, sonra tek tek yap.", zorluk: 1, cocukModu: true,

@@ -1,128 +1,270 @@
 /* ============================================================
-   BASE.CSS — Reset, CSS değişkenleri, tipografi
-   Sade tema: nötr krem zemin, canlı duygu renkleri
+   BASE.CSS — Tasarım sistemi (token'lar), reset, tipografi
+   Klasik kart oyunu sadeliği: kâğıt zemin, beyaz kart yüzeyi,
+   tek vurgu rengi, düz yüzeyler, tek gölge.
+
+   Renk temaları: :root = "orman" (varsayılan). Diğer temalar
+   aşağıda [data-theme="..."] bloklarıyla yalnızca renk token'larını
+   ezer. Tema listesi + adları: src/data/themes.js
    ============================================================ */
 
 :root {
-  /* === Duygu renkleri — canlı === */
-  --red:     #FF4757;
-  --orange:  #FF8C42;
-  --yellow:  #FFC93C;
-  --green:   #2ED573;
-  --blue:    #2E9CFF;
-  --navy:    #3D5AFE;
-  --purple:  #B14AED;
+  color-scheme: light;
+  /* ── Zemin & yüzey ── */
+  --bg:        #FAF7F2;   /* kâğıt / masa zemini (native arka planla aynı) */
+  --bg-2:      #F0EBE2;   /* sakin ikincil yüzey: satır, segment, pasif */
+  --surface:   #FFFFFF;   /* kart yüzü */
+  --surface-raised: #FFFFFF; /* segment içindeki seçili parça */
+  --line:      #E5DFD4;   /* tek ince çizgi rengi */
 
-  /* Kart gradyanları — parlak, oyuncu */
-  --grad-red:     linear-gradient(155deg, #FF6B7A, #E63946);
-  --grad-orange:  linear-gradient(155deg, #FFA552, #FF6B00);
-  --grad-yellow:  linear-gradient(155deg, #FFD95E, #FFB300);
-  --grad-green:   linear-gradient(155deg, #4FE88F, #14B859);
-  --grad-blue:    linear-gradient(155deg, #5FB8FF, #0B7ED8);
-  --grad-navy:    linear-gradient(155deg, #667BFE, #2235C4);
-  --grad-purple:  linear-gradient(155deg, #C674FF, #8A2BE2);
+  /* ── Mürekkep ── */
+  --ink:       #1C1B19;
+  --ink-2:     #5E5A53;
+  --ink-3:     #857F75;   /* küçük etiketlerde okunurluk için koyulaştırıldı (≈3.7:1) */
 
-  /* Zemin tonları — duygu çekildiğinde body'ye uygulanır */
-  --tint-red:     #FFF0F2;
-  --tint-orange:  #FFF3E8;
-  --tint-yellow:  #FFF9E5;
-  --tint-green:   #E8FBF0;
-  --tint-blue:    #E8F4FE;
-  --tint-navy:    #ECEEFF;
-  --tint-purple:  #F5EBFE;
+  /* ── Tek vurgu: masa yeşili (birincil eylem, seçim, kart sırtı) ── */
+  --accent:       #1F5D50;
+  --accent-press: #174A40;
+  --accent-soft:  #E1EDE9;
+  --on-accent:    #FFFFFF;
+  /* vurgu yüzeyi üstündeki ince çizgi / doku / örtü (kart sırtı, aktif satır) */
+  --on-accent-hair:   rgba(255, 255, 255, 0.35);
+  --on-accent-strong: rgba(255, 255, 255, 0.5);
+  --on-accent-hatch:  rgba(255, 255, 255, 0.06);
+  --on-accent-veil:   rgba(255, 255, 255, 0.16);
+  --danger:       #D64545;
+  --on-danger:    #FFFFFF;
 
-  /* Tema */
-  --bg:         #FAF7F2;
-  --surface:    #FFFFFF;
-  --ink:        #1A1A1A;
-  --ink-dim:    #5A5A5A;
-  --ink-faint:  #A0A0A0;
-  --border:     rgba(0, 0, 0, 0.08);
+  /* modal örtüsü, küçük gölge */
+  --scrim:     rgba(28, 27, 25, 0.45);
+  --shadow-sm: 0 1px 2px rgba(28, 27, 25, 0.12);
 
-  /* Tipografi — Nunito (yuvarlak, dostça, tek aile) */
-  --font-display: 'Nunito', system-ui, sans-serif;
-  --font-mono:    'Nunito', system-ui, sans-serif;
+  /* ── Duygu aileleri — düz renk (gradyan yok) + beyaz üstünde okunur mürekkep ── */
+  --emo-red:     #E9505E;  --emo-red-ink:     #C22F3D;
+  --emo-orange:  #F7852A;  --emo-orange-ink:  #B9560A;
+  --emo-yellow:  #FFC531;  --emo-yellow-ink:  #8A6400;
+  --emo-green:   #24B864;  --emo-green-ink:   #12804A;
+  --emo-blue:    #2A93EA;  --emo-blue-ink:    #0B66B3;
+  --emo-navy:    #3B4FE0;  --emo-navy-ink:    #2235C4;
+  --emo-purple:  #A050EE;  --emo-purple-ink:  #7A2BC9;
 
-  /* Geçişler */
-  --ease:     cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+  /* ── Takım renkleri (grup modu) ── */
+  --team-0: #E05D4F;
+  --team-1: #4C5FD5;
+  --team-2: #1E9E8A;
+  --team-3: #D99A12;
+
+  /* ── Tipografi — Nunito, tek aile ── */
+  --font: 'Nunito', system-ui, -apple-system, sans-serif;
+  --fs-xs:   12px;
+  --fs-sm:   14px;
+  --fs-md:   16px;
+  --fs-lg:   20px;
+  --fs-xl:   26px;
+  --fs-2xl:  clamp(32px, 9.5vw, 42px);
+  --fs-card: clamp(28px, 8.5vw, 38px);   /* kart üstündeki duygu adı */
+
+  /* ── Boşluk ölçeği (4'lük) ── */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  /* ── Köşe & gölge ── */
+  --r-card: 16px;      /* tek kart köşesi */
+  --r-ctl:  14px;      /* buton, input, satır */
+  --r-pill: 999px;
+  --shadow: 0 1px 2px rgba(28, 27, 25, 0.06), 0 8px 20px -10px rgba(28, 27, 25, 0.22);
+  --shadow-knob: 0 1px 3px rgba(0, 0, 0, 0.2);
+
+  /* ── Kart ölçüsü: oyun kartı oranı 2.5 : 3.5 ── */
+  --card-ratio: 5 / 7;
+  --card-w: min(300px, 80vw);
+
+  /* ── Dokunma & hareket ── */
+  --tap: 48px;
+  --dur: 180ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ── Güvenli alan ── */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
 }
 
-/* Reset */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* ============================================================
+   RENK TEMALARI — yalnızca renk token'larını ezer.
+   Duygu aile renkleri (--emo-*) her temada aynı kalır; koyu temada
+   yalnızca kart yüzünde yazı olarak kullanılan --emo-*-ink açılır.
+   ============================================================ */
+
+/* Lacivert — derin gece mavisi, krem kâğıt */
+[data-theme="lacivert"] {
+  --bg:        #F5F0E6;
+  --bg-2:      #EBE4D5;
+  --surface:   #FFFDF8;
+  --line:      #DFD6C4;
+  --ink:       #141A2B;
+  --ink-2:     #4D5468;
+  --ink-3:     #767B8B;
+  --accent:       #1F3A6B;
+  --accent-press: #172C52;
+  --accent-soft:  #E1E7F2;
+  --on-accent:    #FFFFFF;
+  --scrim:     rgba(20, 26, 43, 0.5);
+  --shadow:    0 1px 2px rgba(20, 26, 43, 0.07), 0 8px 20px -10px rgba(20, 26, 43, 0.25);
+  --shadow-sm: 0 1px 2px rgba(20, 26, 43, 0.14);
 }
 
-html, body {
-  min-height: 100vh;
+/* Kiremit — sıcak toprak turuncusu, kum zemin */
+[data-theme="kiremit"] {
+  --bg:        #FBF3EC;
+  --bg-2:      #F3E4D8;
+  --surface:   #FFFFFF;
+  --line:      #EBD8C9;
+  --ink:       #2A1A14;
+  --ink-2:     #6B5248;
+  --ink-3:     #8F756A;
+  --accent:       #A8452A;
+  --accent-press: #873620;
+  --accent-soft:  #F7E2D8;
+  --on-accent:    #FFFFFF;
+  --scrim:     rgba(42, 26, 20, 0.45);
+  --shadow:    0 1px 2px rgba(42, 26, 20, 0.06), 0 8px 20px -10px rgba(42, 26, 20, 0.24);
+  --shadow-sm: 0 1px 2px rgba(42, 26, 20, 0.12);
+}
+
+/* Lavanta — oyunbaz mor, şeftali zemin */
+[data-theme="lavanta"] {
+  --bg:        #FFF5EF;
+  --bg-2:      #FBE6DA;
+  --surface:   #FFFFFF;
+  --line:      #F1D8CA;
+  --ink:       #24173A;
+  --ink-2:     #5F5070;
+  --ink-3:     #857892;
+  --accent:       #6438C8;
+  --accent-press: #502BA6;
+  --accent-soft:  #ECE4FB;
+  --on-accent:    #FFFFFF;
+  --scrim:     rgba(36, 23, 58, 0.45);
+  --shadow:    0 1px 2px rgba(36, 23, 58, 0.06), 0 8px 20px -10px rgba(36, 23, 58, 0.24);
+  --shadow-sm: 0 1px 2px rgba(36, 23, 58, 0.12);
+}
+
+/* Gece — koyu tema, altın vurgu */
+[data-theme="gece"] {
+  color-scheme: dark;
+  --bg:        #14161B;
+  --bg-2:      #1F222A;
+  --surface:   #252931;
+  --surface-raised: #363B47;
+  --line:      #353A45;
+  --ink:       #F3F0EA;
+  --ink-2:     #BDB8AE;
+  --ink-3:     #8E8A82;
+  --accent:       #F2B544;
+  --accent-press: #D99C2E;
+  --accent-soft:  #3A3222;
+  --on-accent:    #1A1408;
+  --on-accent-hair:   rgba(26, 20, 8, 0.3);
+  --on-accent-strong: rgba(26, 20, 8, 0.45);
+  --on-accent-hatch:  rgba(26, 20, 8, 0.06);
+  --on-accent-veil:   rgba(26, 20, 8, 0.12);
+  --danger:    #E5584F;
+  --scrim:     rgba(0, 0, 0, 0.6);
+  --shadow:    0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-knob: 0 1px 3px rgba(0, 0, 0, 0.5);
+
+  /* koyu kart yüzünde okunur duygu mürekkepleri (≥ 5.8:1) */
+  --emo-red-ink:    #FF7A86;
+  --emo-orange-ink: #FFA25A;
+  --emo-yellow-ink: #FFD45E;
+  --emo-green-ink:  #4FD68A;
+  --emo-blue-ink:   #6DB9FF;
+  --emo-navy-ink:   #97A3FF;
+  --emo-purple-ink: #C792FF;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font);
   color: var(--ink);
-  font-family: var(--font-mono);
+  background: var(--bg);
+  transition: background-color var(--dur);
+  overflow: hidden;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  /* Metin seçimi, kopyalama, sürükleme yok — bu bir oyun, dokunmatik yüzey */
+  /* Dokunmatik oyun yüzeyi: seçim / kopyalama yok */
   user-select: none;
   -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-body {
-  background: var(--bg);
-  transition: background 0.8s var(--ease);
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--safe-l);
+  padding-right: var(--safe-r);
 }
 
-/* Zemin renk sınıfları — JS ekler */
-body.tint-red     { background: var(--tint-red); }
-body.tint-orange  { background: var(--tint-orange); }
-body.tint-yellow  { background: var(--tint-yellow); }
-body.tint-green   { background: var(--tint-green); }
-body.tint-blue    { background: var(--tint-blue); }
-body.tint-navy    { background: var(--tint-navy); }
-body.tint-purple  { background: var(--tint-purple); }
+h1, h2, h3 { font-family: var(--font); line-height: 1.1; }
 
-/* Tipografi */
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; }
-
-button {
+button, input {
   font-family: inherit;
-  cursor: pointer;
-  border: none;
-  background: none;
   color: inherit;
 }
 
-/* Scrollbar gizle */
-* {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
 }
-*::-webkit-scrollbar {
-  display: none;
-}
+
+input { user-select: text; -webkit-user-select: text; }
+
+/* Kaydırma çubuğu gizli */
+* { scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { display: none; }
 
 .hidden { display: none !important; }
 
-.enter {
-  animation: enter 0.5s var(--ease) both;
+/* ── Hareket: kısa ve az ── */
+@keyframes dd-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
 }
-
-@keyframes enter {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slide-up {
-  from { transform: translateY(100%); }
-  to   { transform: translateY(0); }
-}
-
-@keyframes fade-overlay {
+@keyframes dd-fade {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+@keyframes dd-flip {
+  from { opacity: 0.4; transform: perspective(900px) rotateY(-80deg); }
+  to   { opacity: 1;   transform: perspective(900px) rotateY(0deg); }
+}
+@keyframes dd-sheet-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+@keyframes dd-count {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: none; }
+}
+
+.enter { animation: dd-enter 200ms var(--ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }

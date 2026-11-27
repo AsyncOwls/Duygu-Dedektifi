@@ -1,50 +1,43 @@
 import React from 'react';
 import { GROUPS } from '../data/emotions';
 import { STRINGS } from '../data/strings';
+import { CloseIcon, emoColor } from '../components/shared';
 
 export function EmotionListOverlay({ onClose }) {
   const [visible, setVisible] = React.useState(false);
   React.useEffect(() => { const t = setTimeout(() => setVisible(true), 30); return () => clearTimeout(t); }, []);
 
   return (
-    <div style={{
-      position:'fixed', inset:0,
-      background:'#FAF7F2', display:'flex', flexDirection:'column',
-      transform: visible ? 'translateY(0)' : 'translateY(100%)',
-      transition:'transform 0.4s cubic-bezier(0.2,0.8,0.2,1)',
-      zIndex:100,
+    <div className="dd-overlay" style={{
+      zIndex:100, animation:'none',
+      transform: visible ? 'translateY(0)' : 'translateY(24px)',
+      opacity: visible ? 1 : 0,
+      transition:'transform 220ms var(--ease), opacity 220ms var(--ease)',
     }}>
-      <div style={{ padding:'clamp(16px,5vw,24px) clamp(16px,5vw,24px) 12px', display:'flex', alignItems:'center', justifyContent:'space-between', flexShrink:0 }}>
-        <div>
-          <div style={{ fontWeight:900, fontSize:'clamp(18px,5vw,22px)', color:'#1A1A1A' }}>{STRINGS.emotionList.title}</div>
-          <div style={{ fontSize:10, letterSpacing:'0.18em', textTransform:'uppercase', color:'#A0A0A0', marginTop:3, fontWeight:700 }}>{STRINGS.emotionList.subtitle}</div>
+      <div style={{ padding:'var(--sp-4) var(--sp-2) var(--sp-2) var(--sp-4)', display:'flex', alignItems:'center', gap:'var(--sp-3)', flexShrink:0 }}>
+        <div style={{ flex:1, minWidth:0 }}>
+          <div className="dd-h2">{STRINGS.emotionList.title}</div>
+          <div className="dd-eyebrow" style={{ marginTop:4 }}>{STRINGS.emotionList.subtitle}</div>
         </div>
-        <button onClick={onClose} style={{
-          width:38, height:38, borderRadius:'50%', background:'rgba(0,0,0,0.07)',
-          border:'none', fontSize:20, cursor:'pointer',
-          display:'flex', alignItems:'center', justifyContent:'center', color:'#1A1A1A', fontFamily:'Nunito',
-        }}>×</button>
+        <button className="dd-icon-btn" onClick={onClose} aria-label="Kapat"><CloseIcon /></button>
       </div>
 
-      <div style={{ flex:1, overflowY:'auto', padding:'0 clamp(16px,5vw,24px) calc(env(safe-area-inset-bottom,0px) + 24px)' }}>
-        {GROUPS.map((g, gi) => (
-          <div key={gi} style={{ marginBottom:28 }}>
-            <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:12 }}>
-              <div style={{ width:12, height:12, borderRadius:'50%', background:g.grad, flexShrink:0 }}/>
-              <span style={{ fontSize:9, letterSpacing:'0.22em', textTransform:'uppercase', color:'#A0A0A0', fontWeight:700 }}>
-                {g.name} {STRINGS.emotionList.groupSuffix}
-              </span>
-            </div>
-            <div style={{ display:'flex', flexWrap:'wrap', gap:7 }}>
-              {g.emotions.map((e, ei) => (
-                <div key={ei} style={{
-                  padding:'9px 16px', borderRadius:100,
-                  background:g.grad, color:g.text, fontWeight:700, fontSize:14,
-                }}>{e}</div>
-              ))}
-            </div>
-          </div>
-        ))}
+      <div className="dd-body" style={{ paddingBottom:'calc(var(--safe-b) + var(--sp-5))' }}>
+        <div className="dd-narrow">
+          {GROUPS.map((g, gi) => (
+            <section key={gi} style={{ marginBottom:'var(--sp-4)' }}>
+              <div className="dd-section-title">
+                <span className="dd-swatch" style={{ background: emoColor(g), width:12, height:12 }} />
+                <span className="dd-eyebrow" style={{ color:'var(--ink-2)' }}>{g.name} {STRINGS.emotionList.groupSuffix}</span>
+              </div>
+              <div style={{ display:'flex', flexWrap:'wrap', gap:'var(--sp-2)' }}>
+                {g.emotions.map((e, ei) => (
+                  <span key={ei} className="dd-emo-pill" style={{ borderLeft:`4px solid ${emoColor(g)}` }}>{e}</span>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </div>
   );

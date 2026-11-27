@@ -1,16 +1,9 @@
 import React from 'react';
-import { PLAYER_ANIMALS, PLAYER_GRADS, playerAge } from '../data/players';
+import { PLAYER_ANIMALS, playerAge } from '../data/players';
 import { STRINGS } from '../data/strings';
-import { RainbowRings } from '../components/shared';
+import { RainbowRings, BackIcon, ScoreIcon, teamColor } from '../components/shared';
 
 export function PlayerList({ players, currentPlayerIdx, sessionName, onPlayerTap, onGroupPlayerTap, onHome, onScoreOpen, onListOpen, onPlayerAgeChange, ageMode, settings, onSettingsChange }) {
-
-  const GRP_GRADS = [
-    'linear-gradient(135deg,#FF6B7A,#FF8C42)',
-    'linear-gradient(135deg,#3D5AFE,#B14AED)',
-    'linear-gradient(135deg,#2ED573,#2E9CFF)',
-    'linear-gradient(135deg,#FFC93C,#FF8C42)',
-  ];
 
   // Grup modu tespiti
   const isGroupMode = players.length > 0 && players[0] != null && players[0].groupIdx != null;
@@ -33,77 +26,36 @@ export function PlayerList({ players, currentPlayerIdx, sessionName, onPlayerTap
   var currentGroup    = isGroupMode ? groupList.find(function(g) { return g.groupIdx === currentGroupIdx; }) : null;
   var otherGroups     = isGroupMode ? groupList.filter(function(g) { return g.groupIdx !== currentGroupIdx; }) : [];
 
+  const current = players[currentPlayerIdx];
+
   return (
-    <div style={{ display:'flex', flexDirection:'column', flex:1, minHeight:0, overflow:'hidden', background:'#FAF7F2' }}>
+    <div className="dd-screen">
 
-      {/* Header */}
-      <div style={{ padding:'clamp(10px,3vw,14px) clamp(16px,5vw,24px) 0', display:'flex', alignItems:'center', justifyContent:'space-between', flexShrink:0, position:'relative' }}>
-        <button onClick={onHome} style={{
-          width:36, height:36, borderRadius:'50%', background:'#fff', border:'1px solid rgba(0,0,0,0.08)',
-          display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer',
-          boxShadow:'0 4px 12px -4px rgba(0,0,0,0.1)', flexShrink:0, zIndex:1,
-        }}>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path d="M6 2L1 7L6 12" stroke="#1A1A1A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <line x1="1" y1="7" x2="13" y2="7" stroke="#1A1A1A" strokeWidth="2" strokeLinecap="round"/>
-          </svg>
-        </button>
-
-        <div style={{ display:'flex', gap:8, alignItems:'center', zIndex:1 }}>
-          <button onClick={onScoreOpen} style={{
-            width:36, height:36, borderRadius:'50%', background:'#fff', border:'1px solid rgba(0,0,0,0.08)',
-            display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer',
-            boxShadow:'0 4px 12px -4px rgba(0,0,0,0.1)', flexShrink:0,
-          }}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <rect x="1" y="8" width="3" height="7" rx="1" fill="#1A1A1A"/>
-              <rect x="6" y="4" width="3" height="11" rx="1" fill="#1A1A1A"/>
-              <rect x="11" y="1" width="3" height="14" rx="1" fill="#1A1A1A"/>
-            </svg>
-          </button>
-          <button onClick={onListOpen} style={{
-            width:36, height:36, borderRadius:'50%', background:'#fff', border:'1px solid rgba(0,0,0,0.08)',
-            display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer',
-            boxShadow:'0 4px 12px -4px rgba(0,0,0,0.1)', flexShrink:0,
-          }}>
-            <RainbowRings size={10} />
-          </button>
+      {/* Üst bar */}
+      <div className="dd-topbar">
+        <button className="dd-icon-btn" onClick={onHome} aria-label="Ana menü"><BackIcon /></button>
+        <div className="dd-topbar__group">
+          <button className="dd-icon-btn" onClick={onScoreOpen} aria-label="Skor"><ScoreIcon /></button>
+          <button className="dd-icon-btn" onClick={onListOpen} aria-label="Duygu Havuzu"><RainbowRings size={10} /></button>
         </div>
       </div>
 
-      {/* Liste */}
-      <div style={{ flex:1, overflowY:'auto', minHeight:0, padding:'12px 28px calc(env(safe-area-inset-bottom,0px) + 24px)' }}>
-        <div style={{ width:'100%', maxWidth:320, margin:'0 auto', display:'flex', flexDirection:'column', gap:10 }}>
+      <div className="dd-body" style={{ paddingBottom:'calc(var(--safe-b) + var(--sp-5))' }}>
+        <div className="dd-narrow" style={{ display:'flex', flexDirection:'column', gap:'var(--sp-2)' }}>
 
           {isGroupMode ? (
             /* ── GRUP MODU ── */
             <React.Fragment>
-              <div style={{ fontSize:10, letterSpacing:'0.2em', textTransform:'uppercase', color:'#A0A0A0', fontWeight:700, textAlign:'center', paddingTop:2 }}>
-                SIRADAKİ TAKIM
-              </div>
+              <div className="dd-eyebrow" style={{ textAlign:'center', padding:'var(--sp-2) 0' }}>SIRADAKİ TAKIM</div>
 
-              {/* Aktif grup kartı — her oyuncu kendi butonu */}
-              <div style={{
-                width:'100%',
-                display:'flex', flexDirection:'column', alignItems:'stretch',
-                background: GRP_GRADS[currentGroupIdx % GRP_GRADS.length],
-                borderRadius:28,
-                boxShadow:'0 16px 48px -12px rgba(0,0,0,0.35)',
-                overflow:'hidden',
-              }}>
-                {/* Takım adı */}
-                <div style={{ padding:'18px 24px 12px', textAlign:'center' }}>
-                  <span style={{
-                    fontFamily:'Nunito', fontWeight:900,
-                    fontSize:'clamp(18px,5vw,24px)', letterSpacing:'-0.02em',
-                    color:'#fff', textShadow:'0 2px 8px rgba(0,0,0,0.18)',
-                  }}>{currentGroup?.groupName}</span>
+              {/* Aktif takım — sırası gelen oyuncu tek birincil eylem */}
+              <div className="dd-panel" style={{ padding:'var(--sp-3)', boxShadow:'var(--shadow)' }}>
+                <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:'var(--sp-2)', padding:'var(--sp-2) 0 var(--sp-3)' }}>
+                  <span className="dd-swatch" style={{ background: teamColor(currentGroupIdx), width:12, height:12 }} />
+                  <span className="dd-h2" style={{ fontSize:'var(--fs-lg)' }}>{currentGroup?.groupName}</span>
                 </div>
 
-                <div style={{ height:1, background:'rgba(255,255,255,0.18)', margin:'0 20px' }} />
-
-                {/* Oyuncu butonları — yalnız sırası gelen tıklanabilir, öne çıkar */}
-                <div style={{ padding:'8px 12px', display:'flex', flexDirection:'column', gap:6 }}>
+                <div className="dd-stack">
                   {(currentGroup && currentGroup.members ? currentGroup.members : []).map(function(m, mi) {
                     var isCurrent = m.playerIdx === currentPlayerIdx;
                     var animal = PLAYER_ANIMALS[m.playerIdx % PLAYER_ANIMALS.length];
@@ -112,86 +64,48 @@ export function PlayerList({ players, currentPlayerIdx, sessionName, onPlayerTap
                       return (
                         <button
                           key={mi}
+                          className="dd-row"
                           onClick={function() { onGroupPlayerTap(m.playerIdx); }}
-                          style={{
-                            display:'flex', alignItems:'center', gap:12,
-                            borderRadius:16, border:'none', cursor:'pointer',
-                            padding:'16px 18px',
-                            background:'#fff',
-                            boxShadow:'0 10px 26px -6px rgba(0,0,0,0.32)',
-                            transform:'scale(1.03)',
-                            transition:'transform 0.18s',
-                            width:'100%', textAlign:'left',
-                          }}
+                          style={{ minHeight:64, background:'var(--accent)', borderColor:'var(--accent)', color:'var(--on-accent)' }}
                         >
-                          <span style={{ fontSize:32, lineHeight:1, flexShrink:0 }}>{animal}</span>
-                          <span style={{
-                            fontFamily:'Nunito', flex:1, fontWeight:900,
-                            fontSize:'clamp(17px,4.8vw,22px)', color:'#1A1A1A',
-                            letterSpacing:'-0.02em',
-                          }}>{m.name}</span>
-                          <span style={{
-                            fontSize:9, letterSpacing:'0.18em', textTransform:'uppercase',
-                            color:'#9A9A9A', fontWeight:800, flexShrink:0,
-                          }}>ANLATIYOR →</span>
+                          <span className="dd-avatar" style={{ background:'var(--on-accent-veil)', fontSize:26 }}>{animal}</span>
+                          <span className="dd-row__main">
+                            <span className="dd-row__name" style={{ display:'block', fontSize:'var(--fs-lg)', fontWeight:900 }}>{m.name}</span>
+                          </span>
+                          <span style={{ fontSize:11, letterSpacing:'0.12em', fontWeight:800, opacity:0.85, flexShrink:0 }}>ANLATIYOR →</span>
                         </button>
                       );
                     }
 
                     return (
-                      <div
-                        key={mi}
-                        style={{
-                          display:'flex', alignItems:'center', gap:12,
-                          borderRadius:16,
-                          padding:'10px 18px',
-                          background:'rgba(255,255,255,0.08)',
-                          width:'100%', opacity:0.5,
-                        }}
-                      >
-                        <span style={{ fontSize:20, lineHeight:1, flexShrink:0 }}>{animal}</span>
-                        <span style={{
-                          fontFamily:'Nunito', flex:1, fontWeight:700,
-                          fontSize:'clamp(13px,3.5vw,16px)', color:'rgba(255,255,255,0.85)',
-                          letterSpacing:'-0.01em',
-                        }}>{m.name}</span>
-                        <span style={{
-                          fontSize:9, letterSpacing:'0.15em', textTransform:'uppercase',
-                          color:'rgba(255,255,255,0.5)', fontWeight:700, flexShrink:0,
-                        }}>BEKLİYOR</span>
+                      <div key={mi} className="dd-row dd-row--quiet" style={{ minHeight:48, opacity:0.6 }}>
+                        <span className="dd-avatar" style={{ width:32, height:32, fontSize:18 }}>{animal}</span>
+                        <span className="dd-row__main"><span className="dd-row__name" style={{ display:'block', fontSize:'var(--fs-sm)' }}>{m.name}</span></span>
+                        <span className="dd-tag">BEKLİYOR</span>
                       </div>
                     );
                   })}
                 </div>
 
-                <div style={{ padding:'10px 24px 18px', textAlign:'center' }}>
-                  <span style={{ fontSize:10, letterSpacing:'0.14em', textTransform:'uppercase', color:'rgba(255,255,255,0.5)', fontWeight:700 }}>
-                    {STRINGS.playerList.tapHint}
-                  </span>
+                <div className="dd-muted" style={{ textAlign:'center', paddingTop:'var(--sp-3)', fontSize:'var(--fs-xs)' }}>
+                  {STRINGS.playerList.tapHint}
                 </div>
               </div>
 
-              {/* Pasif gruplar */}
+              {/* Diğer takımlar */}
               {otherGroups.map(g => {
                 const memberNames = g.members.map(m => m.name);
                 const nameStr = memberNames.length <= 2
                   ? memberNames.join(', ')
                   : memberNames.slice(0, 2).join(', ') + ` +${memberNames.length - 2}`;
                 return (
-                  <div key={g.groupIdx} style={{
-                    width:'100%', display:'flex', alignItems:'center', gap:12,
-                    background: GRP_GRADS[g.groupIdx % GRP_GRADS.length],
-                    borderRadius:18, padding:'14px 18px', opacity:0.62,
-                  }}>
-                    <div style={{ flex:1, minWidth:0 }}>
-                      <div style={{ fontFamily:'Nunito', fontWeight:900, fontSize:15, color:'#fff', letterSpacing:'-0.01em', lineHeight:1.2 }}>
-                        {g.groupName}
-                      </div>
-                      <div style={{ fontFamily:'Nunito', fontWeight:700, fontSize:11, color:'rgba(255,255,255,0.72)', marginTop:3, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
-                        {nameStr}
-                      </div>
+                  <div key={g.groupIdx} className="dd-row" style={{ minHeight:60 }}>
+                    <span className="dd-swatch" style={{ background: teamColor(g.groupIdx), width:12, height:12, marginLeft:4 }} />
+                    <div className="dd-row__main">
+                      <div className="dd-row__name">{g.groupName}</div>
+                      <div className="dd-row__meta" style={{ overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{nameStr}</div>
                     </div>
-                    <span style={{ fontFamily:'Nunito', fontWeight:900, fontSize:13, color:'rgba(255,255,255,0.85)', flexShrink:0 }}>
+                    <span style={{ fontWeight:900, fontSize:'var(--fs-md)', color:'var(--ink-2)', flexShrink:0, fontVariantNumeric:'tabular-nums' }}>
                       {g.totalScore > 0 ? `+${g.totalScore}` : g.totalScore}
                     </span>
                   </div>
@@ -200,69 +114,46 @@ export function PlayerList({ players, currentPlayerIdx, sessionName, onPlayerTap
             </React.Fragment>
 
           ) : (
-            /* ── BİREYSEL MOD ── */
-            players.map((p, i) => {
-              const isCurrent = i === currentPlayerIdx;
-              const grad = PLAYER_GRADS[i % PLAYER_GRADS.length];
-              const animal = PLAYER_ANIMALS[i % PLAYER_ANIMALS.length];
+            /* ── BİREYSEL MOD: sıradaki oyuncu tek odak kartı, diğerleri sade satır ── */
+            <React.Fragment>
+              <div className="dd-eyebrow" style={{ textAlign:'center', padding:'var(--sp-2) 0' }}>
+                {STRINGS.playerList.nextPlayer}
+              </div>
 
-              if (isCurrent) {
-                return (
-                  <React.Fragment key={i}>
-                    <div style={{ fontSize:10, letterSpacing:'0.2em', textTransform:'uppercase', color:'#A0A0A0', fontWeight:700, textAlign:'center', paddingTop:2 }}>
-                      {STRINGS.playerList.nextPlayer}
-                    </div>
-                    <button
-                      onClick={onPlayerTap}
-                      style={{
-                        width:'100%', aspectRatio:'1/1',
-                        display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:12,
-                        background: grad, borderRadius:28, border:'none', cursor:'pointer',
-                        boxShadow:'0 16px 48px -12px rgba(0,0,0,0.35)',
-                      }}
-                    >
-                      <span style={{ fontSize:56, lineHeight:1 }}>{animal}</span>
-                      <span style={{
-                        fontFamily:'Nunito', fontWeight:900,
-                        fontSize:'clamp(20px,5vw,26px)', letterSpacing:'-0.02em', lineHeight:1,
-                        color:'#fff', textShadow:'0 1px 4px rgba(0,0,0,0.15)',
-                      }}>{p.name}</span>
-                      <span style={{ fontSize:11, letterSpacing:'0.12em', textTransform:'uppercase', color:'rgba(255,255,255,0.7)', fontWeight:700 }}>
-                        {STRINGS.playerList.tapHint}
-                      </span>
-                    </button>
-                  </React.Fragment>
-                );
-              }
-
-              return (
-                <div key={i} style={{
-                  width:'100%', display:'flex', alignItems:'center', gap:12,
-                  background: grad, borderRadius:18, padding:'12px 18px', opacity:0.65,
-                }}>
-                  <span style={{ fontSize:26, lineHeight:1, flexShrink:0 }}>{animal}</span>
-                  <span style={{
-                    fontFamily:'Nunito', fontWeight:900, fontSize:15,
-                    color:'#fff', letterSpacing:'-0.01em',
-                    flex:1, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap',
-                  }}>{p.name}</span>
-                  {ageMode === 'mixed' && (
-                    <span style={{
-                      fontFamily:'Nunito', fontWeight:800, fontSize:9,
-                      letterSpacing:'0.12em', textTransform:'uppercase',
-                      padding:'4px 9px', borderRadius:100,
-                      background:'rgba(255,255,255,0.22)',
-                      color:'#fff', border:'1px solid rgba(255,255,255,0.35)', flexShrink:0,
-                    }}>
-                      {STRINGS.scene.ageBadge[playerAge(p)]}
-                    </span>
-                  )}
-                  <span style={{ fontFamily:'Nunito', fontWeight:900, fontSize:13, color:'rgba(255,255,255,0.8)', flexShrink:0 }}>
-                    {p.score > 0 ? `+${p.score}` : p.score}
-                  </span>
+              {current && (
+                <div className="dd-center" style={{ paddingBottom:'var(--sp-4)' }}>
+                  <button
+                    onClick={onPlayerTap}
+                    className="dd-card enter"
+                    style={{
+                      '--card-w':'min(220px, 58vw, calc((100dvh - 300px) * 0.714))',
+                      alignItems:'center', justifyContent:'center', gap:'var(--sp-3)',
+                      border:'2px solid var(--accent)', padding:'var(--sp-4)',
+                    }}
+                  >
+                    <span className="dd-avatar dd-avatar--lg">{PLAYER_ANIMALS[currentPlayerIdx % PLAYER_ANIMALS.length]}</span>
+                    <span style={{ fontWeight:900, fontSize:'var(--fs-xl)', letterSpacing:'-0.02em', lineHeight:1.1, textAlign:'center', wordBreak:'break-word' }}>{current.name}</span>
+                    <span style={{ fontSize:'var(--fs-sm)', fontWeight:800, color:'var(--accent)' }}>{STRINGS.playerList.tapHint}</span>
+                  </button>
                 </div>
-              );
-            })
+              )}
+
+              {players.map((p, i) => {
+                if (i === currentPlayerIdx) return null;
+                return (
+                  <div key={i} className="dd-row" style={{ minHeight:56 }}>
+                    <span className="dd-avatar">{PLAYER_ANIMALS[i % PLAYER_ANIMALS.length]}</span>
+                    <span className="dd-row__main"><span className="dd-row__name" style={{ display:'block' }}>{p.name}</span></span>
+                    {ageMode === 'mixed' && (
+                      <span className="dd-tag">{STRINGS.scene.ageBadge[playerAge(p)]}</span>
+                    )}
+                    <span style={{ fontWeight:900, fontSize:'var(--fs-md)', color:'var(--ink-2)', flexShrink:0, fontVariantNumeric:'tabular-nums' }}>
+                      {p.score > 0 ? `+${p.score}` : p.score}
+                    </span>
+                  </div>
+                );
+              })}
+            </React.Fragment>
           )}
 
         </div>

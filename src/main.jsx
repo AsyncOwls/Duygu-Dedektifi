@@ -11,6 +11,14 @@ import '@fontsource/nunito/400-italic.css';
 import '@fontsource/nunito/700-italic.css';
 import '@fontsource/nunito/900-italic.css';
 
+// Tasarım sistemi: token'lar + bileşen sınıfları
+import '../css/base.css';
+import '../css/components.css';
+
 import App from './App';
+import { loadTheme, applyTheme } from './data/themes';
+
+// Kayıtlı renk temasını ilk boyamadan önce uygula
+applyTheme(loadTheme());
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);

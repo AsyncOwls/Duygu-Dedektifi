@@ -1,6 +1,6 @@
 {
   "appId": "com.beyzapaksin.duyguavi",
-  "appName": "Duygu Avı",
+  "appName": "Hangi Duygu?",
   "webDir": "dist",
   "ios": {
     "contentInset": "never",

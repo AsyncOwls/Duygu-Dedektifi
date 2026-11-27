@@ -1,476 +1,160 @@
 import React from 'react';
-import { GROUPS } from '../data/emotions';
-import { STRINGS } from '../data/strings';
 
-/* ─── RAINBOW RINGS ─────────────────────────────────────────── */
-export function RainbowRings({ size = 12 }) {
+/* ─── RENK YARDIMCILARI ─────────────────────────────────────────
+   Veri (emotions.js) gradyan taşır; arayüz düz token renklerini kullanır. */
+export function emoColor(group) { return group ? `var(--emo-${group.key})` : 'var(--ink)'; }
+export function emoInk(group)   { return group ? `var(--emo-${group.key}-ink)` : 'var(--ink)'; }
+export function onEmo(group)    { return group && group.text !== 'white' ? group.text : '#fff'; }
+export function teamColor(idx)  { return `var(--team-${(idx || 0) % 4})`; }
+
+/* ─── RAINBOW RINGS (duygu havuzu ikonu) ────────────────────── */
+export function RainbowRings({ size = 10 }) {
+  const keys = ['red', 'orange', 'yellow', 'green', 'blue', 'navy', 'purple'];
+  const s = size * 0.16;
   return (
     <span style={{
-      display:'inline-block', width:size, height:size, borderRadius:'50%',
-      background:'#FF4757', flexShrink:0,
-      boxShadow:`0 0 0 ${size*0.2}px #FF8C42,0 0 0 ${size*0.4}px #FFC93C,0 0 0 ${size*0.6}px #2ED573,0 0 0 ${size*0.8}px #2E9CFF,0 0 0 ${size*1.0}px #3D5AFE,0 0 0 ${size*1.2}px #B14AED`
+      display:'inline-block', width:size * 0.4, height:size * 0.4, borderRadius:'50%',
+      background:'var(--emo-red)', flexShrink:0,
+      boxShadow: keys.slice(1).map((k, i) => `0 0 0 ${s * (i + 1)}px var(--emo-${k})`).join(','),
     }}/>
   );
 }
 
-/* ─── STEP DOTS ─────────────────────────────────────────────── */
-function StepDots({ active }) {
+/* ─── İKONLAR ───────────────────────────────────────────────── */
+export function BackIcon() {
   return (
-    <div style={{ display:'flex', gap:8, justifyContent:'center', padding:'10px 0 0' }}>
-      {[1,2].map(n => (
-        <div key={n} style={{
-          width:6, height:6, borderRadius:'50%',
-          background:'#1A1A1A',
-          opacity: active===n ? 1 : 0.18,
-          transform: active===n ? 'scale(1.5)' : 'scale(1)',
-          transition:'all 0.3s cubic-bezier(0.2,0.8,0.2,1)',
-        }}/>
-      ))}
-    </div>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M8.5 4L2.5 10l6 6M2.5 10h15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  );
+}
+export function ScoreIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="1" y="8" width="3" height="7" rx="1" fill="currentColor"/>
+      <rect x="6.5" y="4" width="3" height="11" rx="1" fill="currentColor"/>
+      <rect x="12" y="1" width="3" height="14" rx="1" fill="currentColor"/>
+    </svg>
+  );
+}
+export function GearIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <circle cx="9" cy="9" r="2.4" stroke="currentColor" strokeWidth="1.6"/>
+      <path d="M9 1.5V3M9 15v1.5M1.5 9H3M15 9h1.5M3.7 3.7l1.06 1.06M13.24 13.24l1.06 1.06M3.7 14.3l1.06-1.06M13.24 4.76l1.06-1.06" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    </svg>
+  );
+}
+export function ArchiveIcon() {
+  return (
+    <svg width="18" height="16" viewBox="0 0 16 14" fill="none" aria-hidden="true">
+      <rect x="0" y="0" width="16" height="2.2" rx="1.1" fill="currentColor"/>
+      <rect x="0" y="5.6" width="11" height="2.2" rx="1.1" fill="currentColor"/>
+      <rect x="0" y="11.2" width="7" height="2.2" rx="1.1" fill="currentColor"/>
+    </svg>
+  );
+}
+export function CloseIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+      <path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+    </svg>
   );
 }
 
-/* ─── DECK VISUAL ───────────────────────────────────────────── */
-function DeckVisual({ icon, label, sub, onClick, playerGrad }) {
-  const [hovered, setHovered] = React.useState(false);
-  const iconBg = playerGrad || 'linear-gradient(135deg,#B14AED,#3D5AFE)';
-  return (
-    <div
-      onClick={onClick}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{ position:'relative', width:'min(280px, 72vw)', aspectRatio:'5/7', cursor:'pointer', userSelect:'none' }}
-    >
-      {[
-        { r:-6, tx:-10, ty:6, op:0.45 },
-        { r: 4, tx:  8, ty:3, op:0.65 },
-      ].map((c,i) => (
-        <div key={i} style={{
-          position:'absolute', inset:0, borderRadius:20,
-          background:'#fff', border:'1px solid rgba(0,0,0,0.07)',
-          transform:`rotate(${c.r}deg) translate(${c.tx}px,${c.ty}px)`,
-          opacity:c.op,
-        }}/>
-      ))}
-      <div style={{
-        position:'absolute', inset:0, borderRadius:20,
-        background:'#fff', border:'1px solid rgba(0,0,0,0.06)',
-        display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:14,
-        boxShadow:'0 24px 48px -16px rgba(0,0,0,0.14)',
-        transform: hovered ? 'translateY(-8px)' : 'translateY(0)',
-        transition:'transform 0.3s cubic-bezier(0.2,0.8,0.2,1)',
-      }}>
-        <div style={{
-          width:56, height:56, borderRadius:'50%', background:iconBg, color:'#fff',
-          display:'flex', alignItems:'center', justifyContent:'center', fontSize:26, fontWeight:900,
-          boxShadow:'0 8px 20px -6px rgba(0,0,0,0.25)',
-        }}>{icon}</div>
-        <div style={{ textAlign:'center' }}>
-          <div style={{ fontWeight:900, fontSize:'clamp(16px,4vw,20px)', color:'#1A1A1A', lineHeight:1.1 }}>{label}</div>
-          <div style={{ fontSize:9, letterSpacing:'0.25em', color:'#A0A0A0', textTransform:'uppercase', marginTop:8 }}>{sub}</div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ─── ICON CHANGE BTN ───────────────────────────────────────── */
-export function IconChangeBtn({ onClick, onMouseDown, onTouchStart, style, accentGrad, accentText, invertPress }) {
-  const [hov, setHov] = React.useState(false);
-  const [pressed, setPressed] = React.useState(false);
-  const hasAccent = !!accentGrad;
-  const bg  = hasAccent ? accentGrad : '#fff';
-  const col = hasAccent ? (accentText || '#fff') : '#5A5A5A';
+/* ─── ↻ DEĞİŞTİR BUTONU ─────────────────────────────────────── */
+export function IconChangeBtn({ onClick, onMouseDown, onTouchStart, style, label }) {
   return (
     <button
+      className="dd-round-btn"
       onClick={onClick}
-      onMouseEnter={() => setHov(true)} onMouseLeave={() => { setHov(false); setPressed(false); }}
-      onMouseDown={e => { setPressed(true); onMouseDown && onMouseDown(e); }}
-      onMouseUp={() => setPressed(false)}
-      onTouchStart={e => { setPressed(true); onTouchStart && onTouchStart(e); }}
-      onTouchEnd={() => setPressed(false)}
-      style={{
-        width:42, height:42, borderRadius:'50%', flexShrink:0,
-        background: bg,
-        border: hasAccent ? 'none' : '1px solid rgba(0,0,0,0.1)',
-        display:'flex', alignItems:'center', justifyContent:'center',
-        cursor:'pointer', color: col,
-        boxShadow: hov ? '0 6px 16px -4px rgba(0,0,0,0.28)' : '0 3px 8px -3px rgba(0,0,0,0.14)',
-        transition: 'transform 0.2s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.2s',
-        transform: pressed ? 'scale(0.84)' : hov ? 'scale(1.06)' : 'scale(1)',
-        fontSize:17, lineHeight:1,
-        ...style,
-      }}
+      onMouseDown={onMouseDown}
+      onTouchStart={onTouchStart}
+      aria-label={label || 'Değiştir'}
+      style={{ background:'transparent', ...style }}
     >↻</button>
   );
 }
 
-/* ─── EMOTION CARD ──────────────────────────────────────────── */
-function EmotionCard({ emotion, group, onShown, animKey, onRedraw }) {
-  const [revealed, setRevealed] = React.useState(true);
-  const [entered, setEntered] = React.useState(false);
-  React.useEffect(() => {
-    setEntered(false); setRevealed(true);
-    const t = setTimeout(() => { setEntered(true); if (onShown) onShown(); }, 60);
-    return () => clearTimeout(t);
-  }, [animKey]);
-  const fontSize = emotion.length > 10 ? 'clamp(24px,7vw,34px)' : emotion.length > 7 ? 'clamp(30px,9vw,42px)' : 'clamp(36px,11vw,52px)';
-
+/* ─── OYUN KARTI ────────────────────────────────────────────────
+   İskambil kartı düzeni: köşe indeksleri (aile sembolü + baş harf),
+   ortada büyük duygu adı, altında içerik. Düz beyaz yüz, tek gölge. */
+export function CardCorner({ group, emotion, br }) {
+  const initial = (emotion || '').charAt(0).toLocaleUpperCase('tr-TR');
   return (
-    <div
-      onClick={() => setRevealed(r => !r)}
-      style={{
-        width:'min(280px, 72vw)', aspectRatio:'5/7', borderRadius:24,
-        background:group.grad,
-        display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center',
-        position:'relative', overflow:'hidden',
-        boxShadow:'0 32px 64px -24px rgba(0,0,0,0.3)',
-        userSelect:'none', cursor:'pointer',
-        transform: entered ? 'translateY(0) scale(1)' : 'translateY(24px) scale(0.95)',
-        opacity: entered ? 1 : 0,
-        transition:'transform 0.5s cubic-bezier(0.2,0.8,0.2,1), opacity 0.5s',
-      }}
-    >
-      <div style={{
-        color:group.text, fontWeight:900, fontSize, lineHeight:1, textAlign:'center', padding:'0 20px',
-        filter: revealed ? 'blur(0)' : 'blur(20px)',
-        transition: revealed ? 'filter 0.18s ease-out' : 'filter 0.45s ease-in-out',
-      }}>{emotion}</div>
-
-      <div style={{
-        position:'absolute', inset:0,
-        display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:10,
-        opacity: revealed ? 0 : 1, transition:'opacity 0.2s', pointerEvents:'none',
-      }}>
-        <div style={{
-          width:40, height:40, borderRadius:'50%',
-          border:`1.5px solid ${group.text==='white'?'rgba(255,255,255,0.8)':'rgba(58,42,0,0.6)'}`,
-          display:'flex', alignItems:'center', justifyContent:'center',
-        }}>
-          <div style={{ width:11, height:11, borderRadius:'50%', background:group.text==='white'?'rgba(255,255,255,0.8)':'rgba(58,42,0,0.6)' }}/>
-        </div>
-        <div style={{
-          fontSize:9, letterSpacing:'0.22em', textTransform:'uppercase', textAlign:'center', lineHeight:1.5,
-          color:group.text==='white'?'rgba(255,255,255,0.85)':'rgba(58,42,0,0.65)',
-        }}>Görmek için<br/>dokun</div>
-      </div>
-
-      {onRedraw && (
-        <IconChangeBtn
-          onClick={e => { e.stopPropagation(); onRedraw(); }}
-          onMouseDown={e => e.stopPropagation()}
-          onTouchStart={e => { e.stopPropagation(); }}
-          style={{ position:'absolute', top:14, right:14 }}
-        />
-      )}
+    <div className={'dd-card__corner' + (br ? ' dd-card__corner--br' : '')} style={{ color: emoInk(group) }}>
+      <span>{initial}</span>
+      <span className="dd-card__corner-sym">{group && group.emoji}</span>
     </div>
   );
 }
 
-/* ─── MINI CHIP ─────────────────────────────────────────────── */
-function MiniChip({ emotion, group }) {
-  const [revealed, setRevealed] = React.useState(false);
-  React.useEffect(() => { setRevealed(false); }, [emotion]);
+export function PlayingCard({ group, emotion, label, action, children, flipKey, style }) {
+  const nameSize = emotion && emotion.length > 12 ? 'clamp(22px,6.4vw,28px)'
+    : emotion && emotion.length > 8 ? 'clamp(26px,7.6vw,33px)'
+    : undefined;
   return (
-    <div
-      onClick={() => setRevealed(r => !r)}
-      style={{
-        borderRadius:20, overflow:'hidden',
-        width:'min(280px, 72vw)',
-        cursor:'pointer', userSelect:'none',
-        boxShadow:`0 2px 8px -4px rgba(0,0,0,0.14)`,
-      }}
-    >
-      <div style={{
-        display:'flex', alignItems:'center', gap:12,
-        padding:'12px 18px',
-        background: group.grad,
-        filter: revealed ? 'blur(0)' : 'blur(5px)',
-        transition: revealed ? 'filter 0.18s ease-out' : 'filter 0.45s ease-in-out',
-        willChange:'filter',
-      }}>
-        <div style={{
-          width:40, height:40, borderRadius:'50%', background:'rgba(255,255,255,0.25)', flexShrink:0,
-          display:'flex', alignItems:'center', justifyContent:'center',
-        }}>
-          <div style={{ width:17, height:17, borderRadius:'50%', background:'rgba(255,255,255,0.6)' }}/>
-        </div>
-        <span style={{
-          fontWeight:900, fontStyle:'italic', fontSize:20, color: group.text,
-          letterSpacing:'-0.01em', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap',
-          userSelect:'none',
-        }}>{emotion}</span>
+    <div key={flipKey} className="dd-card dd-card--flip" style={style}>
+      <CardCorner group={group} emotion={emotion} />
+      <CardCorner group={group} emotion={emotion} br />
+      {action && <div className="dd-card__action">{action}</div>}
+      <div className="dd-card__head">
+        {group && group.family && <div className="dd-card__family">{group.family}</div>}
+        <div className="dd-card__name" style={{ color: emoInk(group), fontSize: nameSize }}>{emotion}</div>
+        <div className="dd-card__rule" style={{ background: emoColor(group) }} />
+      </div>
+      <div className="dd-card__body">
+        {label && <div className="dd-eyebrow dd-card__label">{label}</div>}
+        {children}
       </div>
     </div>
   );
 }
 
-/* ─── SCENE CARD ────────────────────────────────────────────── */
-export function SceneCard({ scene, animKey, displayNum, onChangeScene, onChangeEmotion, group, dark, emotion, width }) {
-  const [entered, setEntered] = React.useState(false);
-  React.useEffect(() => {
-    setEntered(false);
-    const t = setTimeout(() => setEntered(true), 60);
-    return () => clearTimeout(t);
-  }, [animKey]);
-  const emoFont = emotion && emotion.length > 12 ? 'clamp(24px,6.5vw,31px)'
-    : emotion && emotion.length > 8 ? 'clamp(28px,7.5vw,37px)'
-    : 'clamp(32px,9vw,44px)';
-
-  // Beyaz alan: sahne metnine göre dinamik tipografi (duygu bandı sabit kalır)
-  const bodyLen = (scene && scene.body) ? scene.body.length : 0;
-  const tier = bodyLen <= 35 ? 0 : bodyLen <= 60 ? 1 : bodyLen <= 95 ? 2 : 3;
-  const bodyFont   = ['clamp(22px,6.4vw,28px)','clamp(19px,5.4vw,24px)','clamp(16px,4.6vw,20px)','clamp(13.5px,4vw,16.5px)'][tier];
-  const bodyLH     = [1.42, 1.36, 1.3, 1.26][tier];
-  const contentGap = ['clamp(15px,3.8vw,20px)','clamp(12px,3vw,15px)','clamp(9px,2.3vw,12px)','clamp(7px,1.8vw,9px)'][tier];
-  const qFont      = ['clamp(16px,5vw,20px)','clamp(15px,4.5vw,18px)','clamp(14px,4.1vw,16px)','clamp(13px,3.7vw,14.5px)'][tier];
-  const qLH        = [1.5, 1.44, 1.38, 1.34][tier];
-
-  // Soru aynen kalır — sesli okunduğu için duygu adı yazılmaz (gizli kalsın).
-  const questionText = (scene && scene.question) ? scene.question : '';
+export function CardBack({ onClick, children, style }) {
   return (
-    <div style={{
-      width: width || 'min(280px, 72vw)', aspectRatio:'5/8.4',
-      borderRadius:24, flexShrink:0,
-      background: dark ? '#1A1A1A' : '#fff',
-      boxShadow:'0 48px 96px -24px rgba(0,0,0,0.32), 0 16px 32px -12px rgba(0,0,0,0.12)',
-      display:'flex', flexDirection:'column',
-      position:'relative', overflow:'hidden',
-      transform: entered ? 'translateY(0) scale(1)' : 'translateY(28px) scale(0.95)',
-      opacity: entered ? 1 : 0,
-      transition:'transform 0.5s cubic-bezier(0.2,0.8,0.2,1), opacity 0.5s',
-    }}>
-      {/* ÜST band: duygu kartı — görünür, sola hizalı, sabit yükseklik */}
-      <div style={{
-        flex:'0 0 auto', position:'relative',
-        height:'clamp(104px,25vw,128px)',
-        background: group ? group.grad : '#F7F4EE',
-        padding:'0 clamp(22px,6vw,30px)',
-        borderRadius:'24px 24px 0 0',
-        display:'flex', alignItems:'center', justifyContent:'flex-start',
-      }}>
-        <span style={{
-          fontWeight:900,
-          fontSize: emoFont, lineHeight:1.15,
-          letterSpacing:'-0.01em',
-          color: group ? group.text : '#1A1A1A',
-          wordBreak:'break-word', textAlign:'left',
-        }}>{emotion}</span>
-        {onChangeEmotion && (
-          <IconChangeBtn
-            onClick={onChangeEmotion}
-            style={{ position:'absolute', top:'clamp(14px,3.5vw,20px)', right:'clamp(14px,3.5vw,20px)' }}
-          />
-        )}
-      </div>
-
-      <div style={{
-        margin:'0 clamp(22px,6vw,30px)',
-        height:1,
-        background: dark ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.08)',
-        flex:'0 0 auto',
-      }}/>
-
-      {/* ALT beyaz alan: sahne metni + soru */}
-      <div style={{
-        flex:1, position:'relative', minHeight:0, overflow:'hidden',
-        padding:'clamp(20px,4.5vw,26px) clamp(22px,6vw,30px) clamp(12px,3vw,16px)',
-        display:'flex', flexDirection:'column',
-      }}>
-        <div style={{
-          position:'absolute', top:'clamp(12px,3vw,16px)', left:'clamp(16px,4vw,22px)',
-          fontSize:8, letterSpacing:'0.28em', color: dark ? 'rgba(255,255,255,0.2)' : '#D0D0D0', textTransform:'uppercase', fontWeight:700,
-        }}>
-          №{String(displayNum).padStart(2,'0')}
-        </div>
-
-        {/* Ana içerik — dikey ortalı */}
-        <div style={{ flex:1, display:'flex', flexDirection:'column', justifyContent:'center', gap:contentGap }}>
-          {/* Birincil okuma: sahne anlatısı */}
-          <p style={{
-            fontSize:bodyFont,
-            lineHeight:bodyLH,
-            color: dark ? '#fff' : '#1A1A1A',
-            fontWeight:700,
-            margin:0,
-            letterSpacing:'-0.015em',
-          }}>
-            {scene.body}
-          </p>
-          {/* Renk kodlu ayraç — sahneden soruya geçiş */}
-          <div style={{
-            width:30, height:3, borderRadius:3, flexShrink:0,
-            background: group ? group.grad : (dark ? 'rgba(255,255,255,0.25)' : '#E2DED6'),
-            opacity:0.9,
-          }}/>
-          {/* İkincil okuma: yansıtma sorusu */}
-          <p style={{
-            fontWeight:600,
-            fontStyle:'italic',
-            fontSize:qFont,
-            lineHeight:qLH,
-            letterSpacing:'0',
-            color: dark ? 'rgba(255,255,255,0.62)' : '#7C7C7C',
-            margin:0,
-          }}>
-            {questionText}
-          </p>
-        </div>
-
-        {/* Alt satır: renk noktaları (sol) + sahne ↻ (sağ, üstteki ↻ ile aynı sağ kenar) */}
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:10, marginTop:'clamp(8px,2vw,12px)', marginRight:'calc(clamp(14px,3.5vw,20px) - clamp(22px,6vw,30px))', flexShrink:0 }}>
-          <div style={{ display:'flex', gap:7, alignItems:'center' }}>
-            {scene.groups && scene.groups.map(key => {
-              const g = (typeof GROUPS !== 'undefined') && GROUPS.find(x => x.key === key);
-              if (!g) return null;
-              const active = group && key === group.key;
-              return <span key={key} style={{
-                width: active ? 15 : 11, height: active ? 15 : 11,
-                borderRadius:'50%', background:g.grad, flexShrink:0,
-                boxShadow: active
-                  ? `0 0 0 2px ${dark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.08)'}, 0 1px 3px rgba(0,0,0,0.22)`
-                  : '0 1px 2px rgba(0,0,0,0.12)',
-                transition:'all 0.2s',
-              }}/>;
-            })}
-          </div>
-          {onChangeScene && (
-            <IconChangeBtn
-              onClick={onChangeScene}
-              accentGrad={group && group.grad}
-              accentText={dark ? '#1A1A1A' : (group && group.text)}
-              invertPress={dark}
-              style={{ flexShrink:0 }}
-            />
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ─── BTN ───────────────────────────────────────────────────── */
-function Btn({ children, onClick, ghost, disabled }) {
-  const [hov, setHov] = React.useState(false);
-  return (
-    <button
-      onClick={disabled ? undefined : onClick}
-      disabled={disabled}
-      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
-      style={{
-        fontFamily:'Nunito', fontWeight:900, cursor: disabled ? 'default' : 'pointer',
-        fontSize:15, letterSpacing:'0.06em', textTransform:'uppercase',
-        padding:'16px 28px', borderRadius:100,
-        background: disabled ? '#E8E6E1' : ghost ? 'transparent' : '#1A1A1A',
-        color: disabled ? '#B0A898' : ghost ? '#5A5A5A' : '#fff',
-        border: ghost ? '1px solid rgba(0,0,0,0.13)' : 'none',
-        transform: (!disabled && hov) ? 'translateY(-2px)' : 'translateY(0)',
-        transition:'transform 0.2s, box-shadow 0.2s',
-        boxShadow: (!disabled && hov && !ghost) ? '0 8px 20px -6px rgba(0,0,0,0.35)' : 'none',
-      }}
-    >{children}</button>
-  );
-}
-
-/* ─── AGE TOGGLE ────────────────────────────────────────────── */
-function AgeToggle({ isYouth, onChange }) {
-  return (
-    <div style={{
-      display:'flex', alignItems:'center', gap:10,
-      background:'#fff', borderRadius:100,
-      padding:'6px 14px 6px 10px',
-      border:'1px solid rgba(0,0,0,0.08)',
-      boxShadow:'0 2px 8px -3px rgba(0,0,0,0.1)',
-      cursor:'pointer', userSelect:'none',
-    }} onClick={() => onChange(!isYouth)}>
-      <div style={{
-        position:'relative', width:36, height:20, borderRadius:100,
-        background: isYouth ? '#3D5AFE' : '#1A1A1A',
-        transition:'background 0.25s',
-        flexShrink:0,
-      }}>
-        <div style={{
-          position:'absolute', top:3, left: isYouth ? 19 : 3,
-          width:14, height:14, borderRadius:'50%', background:'#fff',
-          transition:'left 0.25s cubic-bezier(0.2,0.8,0.2,1)',
-          boxShadow:'0 1px 4px rgba(0,0,0,0.2)',
-        }}/>
-      </div>
-      <span style={{
-        fontSize:11, fontWeight:800, letterSpacing:'0.08em',
-        color: isYouth ? '#3D5AFE' : '#1A1A1A',
-        transition:'color 0.25s',
-      }}>{isYouth ? STRINGS.scene.ageYouth : STRINGS.scene.ageAdult}</span>
-    </div>
-  );
-}
-
-/* ─── TURN HEADER (shared by EmotionScreen + SceneScreen) ───── */
-export function TurnHeader({ playerName, playerGrad, playerAnimal, onScoreOpen, onListOpen, onHome, onSettingsOpen, groupName }) {
-  return (
-    <div style={{ padding:'clamp(10px,3vw,14px) clamp(16px,5vw,24px) 0', display:'flex', alignItems:'center', justifyContent:'space-between', position:'relative' }}>
-      <button onClick={onHome} style={{
-        width:36, height:36, borderRadius:'50%', background:'#fff', border:'1px solid rgba(0,0,0,0.08)',
-        display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer',
-        boxShadow:'0 4px 12px -4px rgba(0,0,0,0.1)', flexShrink:0, zIndex:1,
-      }}>
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <path d="M6 2L1 7L6 12" stroke="#1A1A1A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          <line x1="1" y1="7" x2="13" y2="7" stroke="#1A1A1A" strokeWidth="2" strokeLinecap="round"/>
-        </svg>
+    <div className="dd-deck" style={style}>
+      <button className="dd-card-back" onClick={onClick} aria-label="Kart çek">
+        <span className="dd-card-back__emblem">{children || '🎭'}</span>
       </button>
+    </div>
+  );
+}
+
+export function MiniCard({ group, emotion }) {
+  return (
+    <div className="dd-mini-card dd-card--flip" style={{ color: emoInk(group) }}>
+      <CardCorner group={group} emotion={emotion} />
+      <CardCorner group={group} emotion={emotion} br />
+      <span>{emotion}</span>
+    </div>
+  );
+}
+
+/* ─── TURN HEADER ───────────────────────────────────────────── */
+export function TurnHeader({ playerName, playerAnimal, onScoreOpen, onListOpen, onHome, onSettingsOpen, groupName }) {
+  return (
+    <div className="dd-topbar">
+      <button className="dd-icon-btn" onClick={onHome} aria-label="Geri"><BackIcon /></button>
 
       {playerName && (
-        <div style={{
-          position:'absolute', left:'50%', transform:'translateX(-50%)',
-          display:'inline-flex', flexDirection:'column', alignItems:'center', gap:2,
-          background: playerGrad, borderRadius:16, padding:'7px 14px 8px 10px',
-          boxShadow:'0 4px 14px -4px rgba(0,0,0,0.25)',
-          maxWidth:'58%',
-        }}>
-          {groupName && (
-            <span style={{ fontFamily:'Nunito', fontWeight:800, fontSize:9, letterSpacing:'0.18em', textTransform:'uppercase', color:'rgba(255,255,255,0.75)', lineHeight:1 }}>
-              {groupName}
-            </span>
-          )}
-          <div style={{ display:'flex', alignItems:'center', gap:6 }}>
-            <span style={{ fontSize:18, lineHeight:1, flexShrink:0 }}>{playerAnimal}</span>
-            <span style={{ fontFamily:'Nunito', fontWeight:900, fontSize:'clamp(13px,3.8vw,16px)', letterSpacing:'-0.01em', color:'#fff', textShadow:'0 1px 3px rgba(0,0,0,0.15)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{playerName}</span>
+        <div className="dd-topbar__center">
+          <div style={{ display:'flex', alignItems:'center', gap:8, minWidth:0 }}>
+            <span style={{ fontSize:22, lineHeight:1, flexShrink:0 }}>{playerAnimal}</span>
+            <div style={{ minWidth:0, display:'flex', flexDirection:'column' }}>
+              {groupName && <span className="dd-eyebrow" style={{ fontSize:10, lineHeight:1.2 }}>{groupName}</span>}
+              <span style={{ fontWeight:900, fontSize:'var(--fs-md)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{playerName}</span>
+            </div>
           </div>
         </div>
       )}
 
-      <div style={{ display:'flex', gap:8, alignItems:'center' }}>
-        <button onClick={onScoreOpen} style={{
-          width:36, height:36, borderRadius:'50%', background:'#fff', border:'1px solid rgba(0,0,0,0.08)',
-          display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer',
-          boxShadow:'0 4px 12px -4px rgba(0,0,0,0.1)', flexShrink:0,
-        }}>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <rect x="1" y="8" width="3" height="7" rx="1" fill="#1A1A1A"/>
-            <rect x="6" y="4" width="3" height="11" rx="1" fill="#1A1A1A"/>
-            <rect x="11" y="1" width="3" height="14" rx="1" fill="#1A1A1A"/>
-          </svg>
-        </button>
+      <div className="dd-topbar__group">
+        <button className="dd-icon-btn" onClick={onScoreOpen} aria-label="Skor"><ScoreIcon /></button>
         {onSettingsOpen && (
-          <button onClick={onSettingsOpen} style={{
-            width:36, height:36, borderRadius:'50%', background:'#fff', border:'1px solid rgba(0,0,0,0.08)',
-            display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer',
-            boxShadow:'0 4px 12px -4px rgba(0,0,0,0.1)', flexShrink:0,
-          }}>
-            <svg width="17" height="17" viewBox="0 0 18 18" fill="none">
-              <circle cx="9" cy="9" r="2.4" stroke="#1A1A1A" strokeWidth="1.5"/>
-              <path d="M9 1.5V3M9 15v1.5M1.5 9H3M15 9h1.5M3.7 3.7l1.06 1.06M13.24 13.24l1.06 1.06M3.7 14.3l1.06-1.06M13.24 4.76l1.06-1.06" stroke="#1A1A1A" strokeWidth="1.5" strokeLinecap="round"/>
-            </svg>
-          </button>
+          <button className="dd-icon-btn" onClick={onSettingsOpen} aria-label="Ayarlar"><GearIcon /></button>
         )}
-        <button onClick={onListOpen} style={{
-          width:36, height:36, borderRadius:'50%', background:'#fff', border:'1px solid rgba(0,0,0,0.08)',
-          display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer',
-          boxShadow:'0 4px 12px -4px rgba(0,0,0,0.1)', flexShrink:0,
-        }}>
-          <RainbowRings size={10} />
-        </button>
+        <button className="dd-icon-btn" onClick={onListOpen} aria-label="Duygu Havuzu"><RainbowRings size={10} /></button>
       </div>
     </div>
   );
