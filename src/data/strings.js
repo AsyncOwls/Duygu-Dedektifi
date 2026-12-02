@@ -1,38 +1,30 @@
 export var STRINGS = {
 
-  appName: 'Hangi Duygu?',
-
   tutorial: {
     skip:    'Atla',
     next:    'İleri →',
     play:    'Oynayalım 🎮',
     slides: [
+      // Karşılama slaytı yok: hemen ardından gelen ana ekran aynı başlığı gösterir.
       {
-        grad:    'linear-gradient(155deg,#FF6B7A 0%,#FF8C42 50%,#FFC93C 100%)',
-        shadow:  'rgba(255,100,60,0.5)',
-        tag:     'HOŞ GELDİN',
-        title:   'Hangi Duygu?',
-        caption: 'Anlat, hissettir, tahmin et.',
-      },
-      {
-        grad:    'linear-gradient(155deg,#B14AED,#3D5AFE)',
-        shadow:  'rgba(100,60,220,0.5)',
+        visual:  'draw',
+        bar:     'var(--emo-purple)',
         tag:     'ADIM 1',
         title:   'Salla',
         titleIos:'Döndür',
-        caption: 'Duygu + 5 kelime gelsin',
+        caption: 'Duygu + 3 ipucu kelime gelsin',
       },
       {
-        grad:    'linear-gradient(155deg,#2ED573,#1DB954)',
-        shadow:  'rgba(30,185,84,0.5)',
+        visual:  'play',
+        bar:     'var(--emo-green)',
         tag:     'ADIM 2',
         title:   'Oyna',
-        caption: '3 kelimeyle hikâye kur',
+        caption: 'İpuçlarıyla hikâye kur',
         pills:   ['⏱️ 90 sn', '🙊 duygu söyleme'],
       },
       {
-        grad:    'linear-gradient(155deg,#5FB8FF,#0B7ED8)',
-        shadow:  'rgba(11,126,216,0.5)',
+        visual:  'guess',
+        bar:     'var(--emo-blue)',
         tag:     'ADIM 3',
         title:   'Tahmin Et',
         caption: null,
@@ -46,7 +38,6 @@ export var STRINGS = {
   },
 
   welcome: {
-    archiveLabel:    'Arşiv',
     archiveTitle:    'Kayıtlı Oyunlar',
     archiveEmpty:    'Henüz kayıtlı oyun yok',
     archiveEmptySub: 'Oyun bitince otomatik kaydedilir',
@@ -67,51 +58,25 @@ export var STRINGS = {
   playerSetup: {
     titleLine1:          'Kim',
     titleLine2:          'oynuyor?',
-    statusEmpty:         'En az 3 kişiyle oynanır',
-    statusNeedMore:      (n) => `${n} kişi daha ekle`,
-    statusReady:         (n) => `${n} oyuncu hazır 🎉`,
     gameNamePlaceholder: 'Oyun adı (opsiyonel)',
     playerPlaceholder:   'İsim gir...',
     startBtn:            'Oynayalım! →',
     needMoreBtn:         (n) => `${n} oyuncu daha ekle`,
-  },
-
-  playerList: {
-    nextPlayer: 'Sıradaki oyuncu',
-    tapHint:    'dokun, turuna başla',
-  },
-
-  emotion: {
-    titleDeck:  'Duygunu Çek.',
-    titleReady: 'Duyguyla Hazırlan.',
-    deckLabel:  'Duygu Destesi',
-    deckSub:    '70 Kart',
-    sceneBtn:   'Sahne Zamanı →',
+    needMoreGroupBtn:    'Her takıma 2+ kişi ekle',
   },
 
   scene: {
-    newTurn:  'Yeni Tur',
-    start:    'Başla',
-    finish:   'Tamamla',
-    ageAdult: 'YETİŞKİN',
-    ageYouth: 'GENÇ',
-    ageChild: 'ÇOCUK',
     ageBadge: { yetiskin:'YETİŞKİN', genc:'GENÇ', cocuk:'ÇOCUK' },
   },
 
   turn: {
-    shakeTitle:   'Telefonu Salla!',
-    rotateTitle:  'Telefonu Döndür!',
-    shakeSub:     'duygu kartın gelsin',
-    shakeTap:     'veya dokun',
-    drawBtn:      'Salla ya da Seç →',
-    titleReady:   'Sahneni Oyna.',
-    reshakeHint:  'Yeniden çekmek için salla 🎲',
+    // Bekleme ekranı: oyuncu adı başlıkta, altında eylem
+    shakeHint:    'Telefonu salla, duygu kartın gelsin',
+    rotateHint:   'Telefonu döndür, duygu kartın gelsin',
+    shakeTap:     'veya desteye dokun',
     finishBtn:    'Tamamla',
-    // Kelime kartı: 5 ipucundan 3'ü seçilir
-    pickTitle:    "3'ünü seç",
-    pickCount:    (n) => `${n}/3 seçildi`,
-    pickStart:    'Başla →',
+    // Kelime kartı: 3 ipucu kelime, Başla ile sayaç
+    startBtn:     'Başla →',
     storyTitle:   'Hikâyeni kur',
   },
 
@@ -126,13 +91,12 @@ export var STRINGS = {
   },
 
   scoreboard: {
-    label:    'Skor',
     title:    'Sıralama',
     rounds:   'tur',
     rankUp:   (n) => `↑ ${n} sıra`,
     rankDown: (n) => `↓ ${n} sıra`,
-    progress: (a, b) => `${a}/${b}`,
     continueBtn: 'Devam →',
+    nextBtn:     (name) => `Sıradaki: ${name} →`,
   },
 
   emotionList: {
@@ -141,25 +105,14 @@ export var STRINGS = {
     groupSuffix: 'Duygular',
   },
 
-  exit: {
-    message: 'Oyun kaydedildi.\nAna menüden kaldığın yerden devam edebilirsin.',
-    cancel:  'İptal',
-    confirm: 'Ana Menüye Dön →',
-  },
-
   settings: {
     title:      'Ayarlar',
-    modLabel:   'MOD',
     modGroup:   'Grup',
     modSolo:    'Bireysel',
     soundLabel: 'Ses',
     vibLabel:   'Titreşim',
-    ageLabel:   'OYUNCU',
-    ageAdult:   'Yetişkin',
-    ageMixed:   'Karma',
-    ageYouth:   'Genç',
-    ageChild:   'Çocuk',
-    ageOptions: [ { value:'yetiskin', label:'Yetişkin' }, { value:'genc', label:'Genç' }, { value:'cocuk', label:'Çocuk' } ],
+    // Karma mod: yalnız yetişkin ve genç
+    ageOptions: [ { value:'yetiskin', label:'Yetişkin' }, { value:'genc', label:'Genç' } ],
     timerLabel: 'SÜRE',
   },
 

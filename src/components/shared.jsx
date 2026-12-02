@@ -37,23 +37,6 @@ export function ScoreIcon() {
     </svg>
   );
 }
-export function GearIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <circle cx="9" cy="9" r="2.4" stroke="currentColor" strokeWidth="1.6"/>
-      <path d="M9 1.5V3M9 15v1.5M1.5 9H3M15 9h1.5M3.7 3.7l1.06 1.06M13.24 13.24l1.06 1.06M3.7 14.3l1.06-1.06M13.24 4.76l1.06-1.06" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
-    </svg>
-  );
-}
-export function ArchiveIcon() {
-  return (
-    <svg width="18" height="16" viewBox="0 0 16 14" fill="none" aria-hidden="true">
-      <rect x="0" y="0" width="16" height="2.2" rx="1.1" fill="currentColor"/>
-      <rect x="0" y="5.6" width="11" height="2.2" rx="1.1" fill="currentColor"/>
-      <rect x="0" y="11.2" width="7" height="2.2" rx="1.1" fill="currentColor"/>
-    </svg>
-  );
-}
 export function CloseIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -132,7 +115,7 @@ export function MiniCard({ group, emotion }) {
 }
 
 /* ─── TURN HEADER ───────────────────────────────────────────── */
-export function TurnHeader({ playerName, playerAnimal, onScoreOpen, onListOpen, onHome, onSettingsOpen, groupName }) {
+export function TurnHeader({ playerName, playerAnimal, onScoreOpen, onListOpen, onHome, groupName }) {
   return (
     <div className="dd-topbar">
       <button className="dd-icon-btn" onClick={onHome} aria-label="Geri"><BackIcon /></button>
@@ -151,9 +134,6 @@ export function TurnHeader({ playerName, playerAnimal, onScoreOpen, onListOpen, 
 
       <div className="dd-topbar__group">
         <button className="dd-icon-btn" onClick={onScoreOpen} aria-label="Skor"><ScoreIcon /></button>
-        {onSettingsOpen && (
-          <button className="dd-icon-btn" onClick={onSettingsOpen} aria-label="Ayarlar"><GearIcon /></button>
-        )}
         <button className="dd-icon-btn" onClick={onListOpen} aria-label="Duygu Havuzu"><RainbowRings size={10} /></button>
       </div>
     </div>

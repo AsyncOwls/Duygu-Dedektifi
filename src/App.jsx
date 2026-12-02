@@ -1,13 +1,11 @@
 import React from 'react';
 import { GROUPS } from './data/emotions';
-import { PLAYER_ANIMALS, PLAYER_GRADS, AGE_BY_MODE, playerAge } from './data/players';
+import { PLAYER_ANIMALS, AGE_BY_MODE, playerAge } from './data/players';
 import { EmotionListOverlay } from './screens/EmotionListOverlay';
 import { TutorialScreen } from './screens/TutorialScreen';
 import { WelcomeScreen } from './screens/WelcomeScreen';
-import { ModeSelectScreen } from './screens/ModeSelectScreen';
 import { AgeSelectScreen } from './screens/AgeSelectScreen';
 import { PlayerSetup } from './screens/PlayerSetup';
-import { PlayerList } from './screens/PlayerList';
 import { ensureMotionPermission, TurnScreen } from './screens/TurnScreen';
 import { RoundResult } from './screens/RoundResult';
 import { Scoreboard } from './screens/Scoreboard';
@@ -57,7 +55,6 @@ export default function App() {
   const [players, setPlayers] = React.useState([]);
   const [prevPlayers, setPrevPlayers] = React.useState(null);
   const [currentPlayerIdx, setCurrentPlayerIdx] = React.useState(0);
-  const pendingPlayerIdx = React.useRef(null);
   const [emotionData, setEmotionData] = React.useState(null);
   const [settings, setSettings] = React.useState(loadSettings);
 
@@ -71,22 +68,22 @@ export default function App() {
   const [showList, setShowList] = React.useState(false);
   const [showScoreboard, setShowScoreboard] = React.useState(false);
   const [sessionId, setSessionId] = React.useState(null);
+  // Arşivde görünen ad: oyun adı ya da oyuncu isimlerinden türetilen ad.
   const [sessionName, setSessionName] = React.useState('');
-  const [sessionStorageName, setSessionStorageName] = React.useState('');
   const [sessionGameMode, setSessionGameMode] = React.useState('group');
   const [sessions, setSessions] = React.useState(loadAllSessions);
   const [usedEmotions, setUsedEmotions] = React.useState([]);
   // Oyuna kayıtlı oyunlar arşivinden girildiyse, çıkışta arşive geri dönmek için.
   const [enteredFromArchive, setEnteredFromArchive] = React.useState(false);
 
-  const gameScreens = ['playerList', 'turn', 'roundResult', 'scoreboard'];
+  const gameScreens = ['turn', 'roundResult', 'scoreboard'];
 
   // Auto-save whenever game state changes
   React.useEffect(() => {
     if (sessionId && players.length > 0 && gameScreens.includes(screen)) {
       const session = {
         id: sessionId,
-        name: sessionStorageName || sessionName,
+        name: sessionName,
         gameMode: sessionGameMode,
         players,
         currentPlayerIdx,
@@ -124,8 +121,7 @@ export default function App() {
     });
     setEnteredFromArchive(false);
     setSessionId(id);
-    setSessionName(gameName);
-    setSessionStorageName(storageName);
+    setSessionName(storageName);
     setSessionGameMode(settings.gameMode);
     setPlayers(newPlayers);
     setPrevPlayers(null);
@@ -134,7 +130,13 @@ export default function App() {
     setUsedEmotions([]);
     persistSession({ id, name: storageName, gameMode: settings.gameMode, players: newPlayers, currentPlayerIdx: 0, usedEmotions: [], updatedAt: Date.now() });
     setSessions(loadAllSessions());
-    setScreen('playerList');
+    // İlk oyuncu doğrudan turuna başlar (iOS hareket izni bu dokunuşta istenir).
+    goToTurn();
+  }
+
+  // Sıradaki oyuncunun turuna geç — hareket izni kullanıcı dokunuşu içinde istenir.
+  function goToTurn() {
+    ensureMotionPermission().finally(() => setScreen('turn'));
   }
 
   function continueSession(session) {
@@ -150,16 +152,13 @@ export default function App() {
     setUsedEmotions(session.usedEmotions || []);
     setPrevPlayers(null);
     setEmotionData(null);
-    setScreen('playerList');
+    // Kayıtlı oyuna dönüşte önce sıralama; "Sıradaki" ile tur başlar.
+    setScreen('scoreboard');
   }
 
   function deleteSession(id) {
     removeSession(id);
     setSessions(loadAllSessions());
-  }
-
-  function handlePlayerAgeChange(idx, value) {
-    setPlayers(prev => prev.map((p, i) => i === idx ? { ...p, age: value } : p));
   }
 
   function handleHome() {
@@ -209,8 +208,6 @@ export default function App() {
     setScreen('scoreboard');
   }
 
-  const homeProps = { onHome: handleHome };
-
   function finishTutorial() {
     localStorage.setItem('duyguAviTutorialSeen', '1');
     setScreen('welcome');
@@ -223,7 +220,7 @@ export default function App() {
       )}
       {screen === 'welcome' && (
         <WelcomeScreen
-          onStart={() => setScreen('modeSelect')}
+          onStart={() => setScreen('ageSelect')}
           sessions={sessions}
           onContinueSession={continueSession}
           onDeleteSession={deleteSession}
@@ -233,50 +230,21 @@ export default function App() {
           initialArchiveTab={sessionGameMode}
         />
       )}
-      {screen === 'modeSelect' && (
-        <ModeSelectScreen
-          onSelect={(mode) => { updateSettings({ gameMode: mode }); setScreen('ageSelect'); }}
-          onBack={() => setScreen('welcome')}
-        />
-      )}
       {screen === 'ageSelect' && (
         <AgeSelectScreen
-          onSelect={(ageMode) => { updateSettings({ ageMode }); setScreen('setup'); }}
-          onBack={() => setScreen('modeSelect')}
+          gameMode={settings.gameMode}
+          onSelect={(ageMode, gameMode) => { updateSettings({ ageMode, gameMode }); setScreen('setup'); }}
+          onBack={() => setScreen('welcome')}
         />
       )}
       {screen === 'setup' && (
         <PlayerSetup ageMode={settings.ageMode} gameMode={settings.gameMode} onStart={startGame} onBack={() => setScreen('ageSelect')} />
       )}
-      {screen === 'playerList' && (
-        <PlayerList
-          players={players}
-          currentPlayerIdx={currentPlayerIdx}
-          sessionName={sessionName}
-          onPlayerTap={() => { ensureMotionPermission().finally(() => setScreen('turn')); }}
-          onGroupPlayerTap={(idx) => {
-            pendingPlayerIdx.current = idx;
-            ensureMotionPermission().finally(() => {
-              setCurrentPlayerIdx(pendingPlayerIdx.current);
-              setScreen('turn');
-            });
-          }}
-          onHome={handleHome}
-          onScoreOpen={() => setShowScoreboard(true)}
-          onListOpen={() => setShowList(true)}
-          onPlayerAgeChange={handlePlayerAgeChange}
-          ageMode={settings.ageMode}
-          settings={settings}
-          onSettingsChange={updateSettings}
-        />
-      )}
       {screen === 'turn' && (
         <TurnScreen
           playerName={players[currentPlayerIdx]?.name}
-          playerGrad={PLAYER_GRADS[currentPlayerIdx % PLAYER_GRADS.length]}
           playerAnimal={PLAYER_ANIMALS[currentPlayerIdx % PLAYER_ANIMALS.length]}
           initialAge={players[currentPlayerIdx] ? playerAge(players[currentPlayerIdx]) : (AGE_BY_MODE[settings.ageMode] || 'yetiskin')}
-          allowAgeSwitch={settings.ageMode === 'mixed'}
           groupName={players[currentPlayerIdx]?.groupName || null}
           timerDuration={settings.timerDuration}
           vibrationEnabled={settings.vibration}
@@ -286,9 +254,7 @@ export default function App() {
           onEmotionUsed={markEmotionUsed}
           onListOpen={() => setShowList(true)}
           onScoreOpen={() => setShowScoreboard(true)}
-          settings={settings}
-          onSettingsChange={updateSettings}
-          {...homeProps}
+          onHome={handleHome}
         />
       )}
       {screen === 'roundResult' && (
@@ -304,7 +270,10 @@ export default function App() {
         <Scoreboard
           players={players}
           prevPlayers={prevPlayers}
-          onContinue={() => setScreen('playerList')}
+          nextPlayer={players[currentPlayerIdx]}
+          nextAnimal={PLAYER_ANIMALS[currentPlayerIdx % PLAYER_ANIMALS.length]}
+          onContinue={goToTurn}
+          onHome={handleHome}
         />
       )}
 

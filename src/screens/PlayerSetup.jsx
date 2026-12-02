@@ -1,5 +1,5 @@
 import React from 'react';
-import { MAX_PLAYERS, PLAYER_ANIMALS, AGES } from '../data/players';
+import { MAX_PLAYERS, PLAYER_ANIMALS, MIXED_AGES } from '../data/players';
 import { STRINGS } from '../data/strings';
 import { BackIcon, teamColor } from '../components/shared';
 
@@ -37,10 +37,10 @@ export function PlayerSetup({ onStart, onBack, ageMode, gameMode }) {
     setTimeout(() => inputRef.current && inputRef.current.focus(), 0);
   }
   function removePlayer(i) { setPlayers(p => p.filter((_, idx) => idx !== i)); }
-  // Rozete dokununca sıradaki yaş kategorisine geçer (çocuk → genç → yetişkin → …).
+  // Rozete dokununca yetişkin ↔ genç arasında geçer.
   function togglePlayerAge(i) {
     setPlayers(p => p.map((pl, idx) => idx === i
-      ? { ...pl, age: AGES[(AGES.indexOf(pl.age) + 1) % AGES.length] } : pl));
+      ? { ...pl, age: MIXED_AGES[(MIXED_AGES.indexOf(pl.age) + 1) % MIXED_AGES.length] } : pl));
   }
   function handleSoloKey(e) { if (e.key === 'Enter') addPlayer(); }
 
@@ -94,19 +94,6 @@ export function PlayerSetup({ onStart, onBack, ageMode, gameMode }) {
     ? groups.length >= 2 && groups.every(g => g.players.length >= 2)
     : players.length >= 3;
 
-  const readyGroups = isGroup ? groups.filter(g => g.players.length >= 2).length : 0;
-  const totalGroupPlayers = isGroup ? groups.reduce((s, g) => s + g.players.length, 0) : 0;
-
-  const statusText = isGroup
-    ? (canStart
-        ? `${groups.length} takım · ${totalGroupPlayers} kişi hazır!`
-        : `${readyGroups}/${groups.length} takım hazır (en az 2 kişi/takım)`)
-    : (players.length === 0
-        ? STRINGS.playerSetup.statusEmpty
-        : players.length < 3
-        ? STRINGS.playerSetup.statusNeedMore(3 - players.length)
-        : STRINGS.playerSetup.statusReady(players.length));
-
   function handleStart() {
     if (!canStart) return;
     if (isGroup) {
@@ -122,15 +109,12 @@ export function PlayerSetup({ onStart, onBack, ageMode, gameMode }) {
   return (
     <div className="dd-screen">
 
-      {/* Üst bar: geri + başlık + durum */}
-      <div className="dd-topbar" style={{ minHeight:72 }}>
+      {/* Üst bar: geri + başlık (eksik oyuncu durumu alttaki butonda yazar) */}
+      <div className="dd-topbar">
         <button className="dd-icon-btn" onClick={onBack} aria-label="Geri"><BackIcon /></button>
-        <div style={{ position:'absolute', left:56, right:56, top:'50%', transform:'translateY(-40%)', textAlign:'center', pointerEvents:'none' }}>
+        <div style={{ position:'absolute', left:56, right:56, top:'50%', transform:'translateY(-50%)', textAlign:'center', pointerEvents:'none' }}>
           <div style={{ fontWeight:900, fontSize:'var(--fs-xl)', letterSpacing:'-0.02em', lineHeight:1.1 }}>
             {STRINGS.playerSetup.titleLine1} <span style={{ fontWeight:600, fontStyle:'italic', color:'var(--ink-2)' }}>{STRINGS.playerSetup.titleLine2}</span>
-          </div>
-          <div style={{ fontSize:'var(--fs-xs)', fontWeight:700, marginTop:4, color: canStart ? 'var(--accent)' : 'var(--ink-3)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
-            {statusText}
           </div>
         </div>
       </div>
@@ -292,7 +276,7 @@ export function PlayerSetup({ onStart, onBack, ageMode, gameMode }) {
           {canStart
             ? STRINGS.playerSetup.startBtn
             : (isGroup
-                ? `Her takıma 2+ kişi ekle`
+                ? STRINGS.playerSetup.needMoreGroupBtn
                 : STRINGS.playerSetup.needMoreBtn(3 - players.length))}
         </button>
       </div>

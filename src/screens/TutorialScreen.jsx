@@ -44,11 +44,8 @@ function TinyCard({ children, rotate }) {
 }
 
 // Her adımın görsel anlatımı (metin yerine ikon/grafik)
-function SlideVisual({ index }) {
-  // index 0 — karşılama: ikon yok, yalnızca tipografi (başlık aşağıda)
-  if (index === 0) return null;
-
-  if (index === 1) {
+function SlideVisual({ slide }) {
+  if (slide.visual === 'draw') {
     return (
       <div style={{ display:'flex', alignItems:'center', gap:'var(--sp-4)' }}>
         <TBubble size={96} fs={46}>📱</TBubble>
@@ -61,7 +58,7 @@ function SlideVisual({ index }) {
     );
   }
 
-  if (index === 2) {
+  if (slide.visual === 'play') {
     return (
       <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'var(--sp-4)' }}>
         <div style={{ display:'flex', alignItems:'center', gap:'var(--sp-3)' }}>
@@ -70,7 +67,7 @@ function SlideVisual({ index }) {
           <TBubble size={92} fs={44}>🎭</TBubble>
         </div>
         <div style={{ display:'flex', gap:'var(--sp-2)', flexWrap:'wrap', justifyContent:'center' }}>
-          {STRINGS.tutorial.slides[index].pills.map(p => (
+          {slide.pills.map(p => (
             <span key={p} className="dd-tag" style={{ minHeight:32, padding:'0 12px', fontSize:'var(--fs-sm)', textTransform:'none', letterSpacing:0 }}>{p}</span>
           ))}
         </div>
@@ -78,12 +75,9 @@ function SlideVisual({ index }) {
     );
   }
 
-  // index 3 — tahmin
+  // 'guess' — tahmin
   return <TBubble size={104} fs={52}>🔍</TBubble>;
 }
-
-// Slayt başına ince renk çizgisi (duygu renkleri sırayla)
-var SLIDE_BAR = ['var(--emo-red)', 'var(--emo-purple)', 'var(--emo-green)', 'var(--emo-blue)'];
 
 export function TutorialScreen({ onDone }) {
   const [slide, setSlide] = React.useState(0);
@@ -127,25 +121,12 @@ export function TutorialScreen({ onDone }) {
         className="dd-center enter"
         style={{ flex:1, minHeight:0, overflowY:'auto', padding:'0 var(--sp-5)', gap:'var(--sp-5)' }}
       >
-        <SlideVisual index={slide} />
+        <SlideVisual slide={s} />
 
         <div className="dd-heading-block">
           <div className="dd-eyebrow">{s.tag}</div>
-          {slide === 0 ? (
-            <h1 className="dd-hero">
-              <span>{STRINGS.welcome.titleLine1}</span>
-              <span className="dd-hero__accent">{STRINGS.welcome.titleLine2}</span>
-            </h1>
-          ) : (
-            <div className="dd-title">{IS_IOS && s.titleIos ? s.titleIos : s.title}</div>
-          )}
-          {slide === 0 ? (
-            <div className="dd-spectrum" aria-hidden="true" style={{ justifyContent:'center', marginTop:'var(--sp-3)' }}>
-              {['red', 'orange', 'yellow', 'green', 'blue', 'navy', 'purple'].map(k => <span key={k} style={{ background:`var(--emo-${k})` }} />)}
-            </div>
-          ) : (
-            <div style={{ width:32, height:4, borderRadius:4, background: SLIDE_BAR[slide % SLIDE_BAR.length], margin:'var(--sp-1) auto 0' }} />
-          )}
+          <div className="dd-title">{IS_IOS && s.titleIos ? s.titleIos : s.title}</div>
+          <div style={{ width:32, height:4, borderRadius:4, background: s.bar, margin:'var(--sp-1) auto 0' }} />
           {s.caption && <div className="dd-sub" style={{ marginTop:'var(--sp-1)' }}>{s.caption}</div>}
         </div>
 

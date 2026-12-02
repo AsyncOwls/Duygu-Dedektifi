@@ -5,7 +5,7 @@ import { BackIcon, CloseIcon, teamColor } from '../components/shared';
 import { THEMES, loadTheme, applyTheme, nextTheme } from '../data/themes';
 import { EmotionListOverlay } from './EmotionListOverlay';
 
-function SwipeableSessionCard({ session, index, onContinue, onDelete, formatDate }) {
+function SwipeableSessionCard({ session, onContinue, onDelete }) {
   const cardRef = React.useRef(null);
   const startX = React.useRef(null);
   const currentOffset = React.useRef(0);
@@ -127,12 +127,6 @@ function SwipeableSessionCard({ session, index, onContinue, onDelete, formatDate
 function SessionsArchive({ sessions, onContinue, onDelete, onClose, initialTab }) {
   const [activeTab, setActiveTab] = React.useState(initialTab || 'group');
 
-  function formatDate(ts) {
-    if (!ts) return '';
-    const d = new Date(ts);
-    return d.toLocaleDateString('tr-TR', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
-  }
-
   const groupCount = sessions.filter(s => (s.gameMode || 'group') === 'group').length;
   const soloCount  = sessions.filter(s => (s.gameMode || 'group') === 'solo').length;
   const filtered   = sessions.filter(s => (s.gameMode || 'group') === activeTab);
@@ -148,10 +142,7 @@ function SessionsArchive({ sessions, onContinue, onDelete, onClose, initialTab }
       {/* Başlık */}
       <div style={{ padding:'var(--sp-2) var(--sp-4) var(--sp-3) var(--sp-2)', flexShrink:0, display:'flex', alignItems:'center', gap:'var(--sp-2)' }}>
         <button className="dd-icon-btn" onClick={onClose} aria-label="Geri"><BackIcon /></button>
-        <div>
-          <div className="dd-eyebrow">{STRINGS.welcome.archiveLabel}</div>
-          <div className="dd-h2">{STRINGS.welcome.archiveTitle}</div>
-        </div>
+        <div className="dd-h2">{STRINGS.welcome.archiveTitle}</div>
       </div>
 
       {/* Sekmeler */}
@@ -178,14 +169,12 @@ function SessionsArchive({ sessions, onContinue, onDelete, onClose, initialTab }
               <div style={{ fontSize:'var(--fs-md)', fontWeight:800, color:'var(--ink-2)' }}>{STRINGS.welcome.archiveEmpty}</div>
               <div className="dd-muted">{STRINGS.welcome.archiveEmptySub}</div>
             </div>
-          ) : filtered.map((s, i) => (
+          ) : filtered.map(s => (
             <SwipeableSessionCard
               key={s.id}
               session={s}
-              index={i}
               onContinue={onContinue}
               onDelete={onDelete}
-              formatDate={formatDate}
             />
           ))}
           {filtered.length > 0 && (

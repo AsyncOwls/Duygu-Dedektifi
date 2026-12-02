@@ -192,8 +192,7 @@
   transition: transform 120ms var(--ease), background var(--dur);
 }
 .dd-btn:active { transform: scale(0.98); background: var(--accent-press); }
-.dd-btn:disabled,
-.dd-btn.is-disabled {
+.dd-btn:disabled {
   background: var(--bg-2);
   color: var(--ink-3);
   cursor: default;
@@ -253,15 +252,6 @@
   transition: background var(--dur);
 }
 .dd-icon-btn:active { background: var(--bg-2); }
-.dd-icon-btn__dot {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
 
 /* Küçük yuvarlak eylem (kart üstü ↻, + ekle) */
 .dd-round-btn {
@@ -377,22 +367,7 @@
   right: 4px;
 }
 
-/* Kart üstü kelime seçimi */
-.dd-word {
-  width: 100%;
-  min-height: 44px;
-  padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-ctl);
-  text-align: center;
-  font-size: clamp(16px, 4.8vw, 19px);
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--ink);
-  transition: background var(--dur), color var(--dur), opacity var(--dur);
-}
-.dd-word.is-dim { opacity: 0.35; cursor: default; }
-
-/* Hikâye modu — seçilen 3 kelime */
+/* Hikâye modu — kartın 3 ipucu kelimesi */
 .dd-story-word {
   text-align: center;
   font-size: clamp(20px, 6vw, 24px);
@@ -525,7 +500,6 @@
   font-size: 22px;
   line-height: 1;
 }
-.dd-avatar--lg { width: 88px; height: 88px; font-size: 48px; }
 
 .dd-check {
   width: 24px;
@@ -790,17 +764,12 @@
 .dd-colorbar { display: flex; gap: 3px; margin-top: 6px; }
 .dd-colorbar span { width: 14px; height: 4px; border-radius: 2px; background: var(--line); }
 
-/* ============ YARDIMCI ============ */
-.dd-spacer { flex: 1; }
-.dd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-
 /* Kısa ekranlar (≤ 680px yükseklik): kart oranı korunur, iç boşluk sıkılaşır */
 @media (max-height: 680px) {
   .dd-card__family { display: none; }
   .dd-card__head { padding-top: 30px; padding-bottom: var(--sp-2); }
   .dd-card__rule { margin-top: var(--sp-2); }
   .dd-card__body { padding-bottom: 26px; }
-  .dd-word { font-size: 16px; padding-top: 6px; padding-bottom: 6px; }
   .dd-story-word { font-size: 20px; padding: 6px 0; }
 }
 

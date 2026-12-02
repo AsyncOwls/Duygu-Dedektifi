@@ -2,7 +2,7 @@ import React from 'react';
 import { GROUPS } from '../data/emotions';
 import { PLAYER_ANIMALS } from '../data/players';
 import { STRINGS } from '../data/strings';
-import { teamColor, emoColor, CloseIcon } from '../components/shared';
+import { teamColor, emoColor, CloseIcon, BackIcon } from '../components/shared';
 
 // Toplanan renkler — 7 küçük çizgi (duygu ailesi başına bir tane)
 function ColorBar({ guessedColors }) {
@@ -73,7 +73,9 @@ function MemberRow({ p, scoreDelta }) {
   );
 }
 
-export function Scoreboard({ players, prevPlayers, onContinue, onClose }) {
+/* Ekran olarak (tur sonu / kayıtlı oyuna dönüş): "Sıradaki" ile telefon bir sonraki oyuncuya geçer.
+   Örtü olarak (onClose): yalnız sıralamayı gösterir. */
+export function Scoreboard({ players, prevPlayers, nextPlayer, nextAnimal, onContinue, onClose, onHome }) {
   const isOverlay = !!onClose;
   const totalRounds = players.reduce((sum, p) => sum + (p.told || 0), 0);
   const isGroup = players.some(p => p.groupIdx != null);
@@ -158,11 +160,11 @@ export function Scoreboard({ players, prevPlayers, onContinue, onClose }) {
     <div className={isOverlay ? 'dd-overlay' : 'dd-screen'}>
 
       {/* Başlık */}
-      <div style={{ padding:`var(--sp-4) ${isOverlay ? 'var(--sp-2)' : 'var(--sp-4)'} var(--sp-3) var(--sp-4)`, flexShrink:0, display:'flex', alignItems:'center', gap:'var(--sp-3)' }}>
-        <div style={{ flex:1, minWidth:0 }}>
-          <div className="dd-eyebrow">{STRINGS.scoreboard.label}</div>
-          <div className="dd-h2">{STRINGS.scoreboard.title}</div>
-        </div>
+      <div style={{ padding:`var(--sp-4) ${isOverlay ? 'var(--sp-2)' : 'var(--sp-4)'} var(--sp-3) ${onHome ? 'var(--sp-2)' : 'var(--sp-4)'}`, flexShrink:0, display:'flex', alignItems:'center', gap:'var(--sp-3)' }}>
+        {onHome && (
+          <button className="dd-icon-btn" onClick={onHome} aria-label="Ana menü"><BackIcon /></button>
+        )}
+        <div className="dd-h2" style={{ flex:1, minWidth:0 }}>{STRINGS.scoreboard.title}</div>
         {totalRounds > 0 && (
           <span className="dd-tag">{totalRounds} {STRINGS.scoreboard.rounds}</span>
         )}
@@ -216,7 +218,9 @@ export function Scoreboard({ players, prevPlayers, onContinue, onClose }) {
 
       {!isOverlay && (
         <div className="dd-footer">
-          <button className="dd-btn" onClick={onContinue}>{STRINGS.scoreboard.continueBtn}</button>
+          <button className="dd-btn" onClick={onContinue}>
+            {nextPlayer ? STRINGS.scoreboard.nextBtn(`${nextAnimal || ''} ${nextPlayer.name}`.trim()) : STRINGS.scoreboard.continueBtn}
+          </button>
         </div>
       )}
       {isOverlay && <div style={{ height:'var(--safe-b)', flexShrink:0 }} />}
