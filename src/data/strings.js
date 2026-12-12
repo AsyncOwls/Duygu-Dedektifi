@@ -1,3 +1,11 @@
+// Türkçe ilgi eki (Ayşe'nin, Mert'in, Can'ın, Duygu'nun): son ünlüye göre.
+function genitive(name) {
+  var w = String(name || '').toLocaleLowerCase('tr-TR');
+  var v = (w.match(/[aıoueiöü]/g) || ['e']).pop();
+  var suf = { a:'ın', 'ı':'ın', o:'un', u:'un', e:'in', i:'in', 'ö':'ün', 'ü':'ün' }[v];
+  return (/[aıoueiöü]$/.test(w) ? 'n' : '') + suf;
+}
+
 export var STRINGS = {
 
   tutorial: {
@@ -5,39 +13,47 @@ export var STRINGS = {
     next:    'İleri →',
     play:    'Oynayalım 🎮',
     slides: [
-      // Karşılama slaytı yok: hemen ardından gelen ana ekran aynı başlığı gösterir.
       {
-        visual:  'draw',
-        bar:     'var(--emo-purple)',
+        grad:    'linear-gradient(155deg,#FF6B7A 0%,#FF8C42 50%,#FFC93C 100%)',
+        shadow:  'rgba(255,100,60,0.5)',
+        tag:     'HOŞ GELDİN',
+        title:   'Hangi Duygu?',
+        caption: 'İki kişi, aynı olay, gizli duygular.',
+        note:    'Oyun bir rol: kimse gerçek hayatını anlatmak zorunda değil. Bir kart iyi gelmezse geçmek her zaman serbest.',
+      },
+      {
+        grad:    'linear-gradient(155deg,#B14AED,#3D5AFE)',
+        shadow:  'rgba(100,60,220,0.5)',
         tag:     'ADIM 1',
-        title:   'Salla',
-        titleIos:'Döndür',
-        caption: 'Duygu + 3 ipucu kelime gelsin',
+        title:   'Gizli Kart',
+        caption: 'Sahneye iki kişi çıkar. Telefon sırayla geçer; herkes kendi duygusunu gizlice görür.',
       },
       {
-        visual:  'play',
-        bar:     'var(--emo-green)',
+        grad:    'linear-gradient(155deg,#2ED573,#1DB954)',
+        shadow:  'rgba(30,185,84,0.5)',
         tag:     'ADIM 2',
-        title:   'Oyna',
-        caption: 'İpuçlarıyla hikâye kur',
-        pills:   ['⏱️ 90 sn', '🙊 duygu söyleme'],
+        title:   'Anlat',
+        caption: 'Aynı olayı ikiniz de yaşadınız. Sırayla "ben ne yaptım?" diye anlatın.',
+        pills:   ['⏱️ kişi başı 45 sn', '🙊 duygunun adını söyleme'],
       },
       {
-        visual:  'guess',
-        bar:     'var(--emo-blue)',
+        grad:    'linear-gradient(155deg,#5FB8FF,#0B7ED8)',
+        shadow:  'rgba(11,126,216,0.5)',
         tag:     'ADIM 3',
         title:   'Tahmin Et',
-        caption: null,
+        caption: 'İki duygu da sahnedeki renklerden. Aynı mı, farklı mı? Her anlatıcı için tek tahmin.',
         scoring: [
-          ['🎯', 'Doğru tahmin',    '+2'],
-          ['🎤', 'İyi anlatım',     '+1'],
-          ['🌈', '7 rengi tamamla', '+5'],
+          ['🎯', 'Bir duyguyu bil',   '+2'],
+          ['⚖️', 'Aynı/farklıyı bil', '+1'],
+          ['🎤', 'Duygun bulunursa',  '+1'],
+          ['🌈', '7 rengi tamamla',   '+5'],
         ],
       },
     ],
   },
 
   welcome: {
+    archiveLabel:    'Arşiv',
     archiveTitle:    'Kayıtlı Oyunlar',
     archiveEmpty:    'Henüz kayıtlı oyun yok',
     archiveEmptySub: 'Oyun bitince otomatik kaydedilir',
@@ -49,7 +65,7 @@ export var STRINGS = {
     settingsBtn:     'Ayarlar',
     emotionListBtn:  'Duygu Havuzu',
     themeLabel:      'Renk:',
-    steps:           ['Salla', 'Oyna', 'Tahmin'],
+    steps:           ['Gör', 'Anlat', 'Tahmin'],
     stepRotate:      'Döndür',
     newGame:      'Yeni Oyun →',
     continueGame: 'Haydi Oynayalım! →',
@@ -58,6 +74,10 @@ export var STRINGS = {
   playerSetup: {
     titleLine1:          'Kim',
     titleLine2:          'oynuyor?',
+    titleLine:           'Kim oynuyor?',
+    statusEmpty:         'En az 4 kişiyle oynanır',
+    statusNeedMore:      (n) => `${n} kişi daha ekle`,
+    statusReady:         (n) => `${n} oyuncu hazır 🎉`,
     gameNamePlaceholder: 'Oyun adı (opsiyonel)',
     playerPlaceholder:   'İsim gir...',
     startBtn:            'Oynayalım! →',
@@ -66,18 +86,63 @@ export var STRINGS = {
   },
 
   scene: {
+    ageAdult: 'YETİŞKİN',
+    ageYouth: 'GENÇ',
     ageBadge: { yetiskin:'YETİŞKİN', genc:'GENÇ', cocuk:'ÇOCUK' },
   },
 
   turn: {
+    shakeTitle:   'Telefonu Salla!',
+    rotateTitle:  'Telefonu Döndür!',
+    shakeSub:     'sahne kartın gelsin',
     // Bekleme ekranı: oyuncu adı başlıkta, altında eylem
     shakeHint:    'Telefonu salla, duygu kartın gelsin',
     rotateHint:   'Telefonu döndür, duygu kartın gelsin',
     shakeTap:     'veya desteye dokun',
     finishBtn:    'Tamamla',
-    // Kelime kartı: 3 ipucu kelime, Başla ile sayaç
+    // Sahne kartı: Başla ile 3-2-1 ve sayaç
     startBtn:     'Başla →',
-    storyTitle:   'Hikâyeni kur',
+    possibleColors: 'Bu sahnede çıkabilecek renkler',
+  },
+
+  // İkili Sahne modu
+  duet: {
+    tapToSee:     'Dokun, kartını gör',
+    handA:        'Telefonu al, kimse görmesin',
+    handB:        'Sıra sende, kimse görmesin',
+    secretLabel:  'Gizli duygun',
+    secretHint:   'Kimseye gösterme',
+    passTo:       (name) => `Gördüm · ${name} alsın →`,
+    showScene:    'Gördüm · Sahneyi aç →',
+    sceneLabel:   'Ortak sahne',
+    order:        'Bu olayı ikiniz de yaşadınız',
+    possibleColors: 'İki duygu da bu ailelerden',
+    toGuesses:    'Tahminlere geç →',
+    // Psikolog: anlatıcıya iskele + rol çerçevesi + geçme hakkı
+    tellPrompt:   'Bedenin ne yaptı? Aklından ne geçti? Ne yaptın?',
+    rule:         'Duygunun adını ya da eş anlamını söyleme.',
+    roleHint:     'Bu bir rol: gerçek hayatından anlatmak zorunda değilsin.',
+    passHint:     'Bu kart iyi gelmiyorsa değiştir, sebep söylemen gerekmez.',
+    skipScene:    'Bu sahneyi geç',
+    guessRule:    'Herkes her anlatıcı için tek duygu söyler.',
+    reflectDiff:  'Aynı olay, iki farklı duygu. Olayın hangi yanına baktınız?',
+    reflectSame:  'Aynı duygu, farklı davranış. Neyi farklı yaptınız?',
+    colFor:       (name) => name + "'" + genitive(name),
+    colSame:      'Aynı mı?',
+    colOne:       'Duygu',
+    // Geri tuşu onayı
+    leaveTitle:   'Turdan çıkılsın mı?',
+    leaveSub:     'Bu turun kartları iptal olur, skorlar korunur.',
+    leaveStay:    'Tura devam',
+    leaveRestart: 'Turu baştan başlat',
+    leaveHome:    'Ana menüye dön',
+    nextTeller:   'Sıradaki →',
+    tellingNow:   'anlatıyor',
+    nextTellerFull: (name) => `Sıra ${name}'de →`,
+    sameBadge:    '= Aynı duygu',
+    diffBadge:    '≠ Farklı duygular',
+    whoKnew:      'Kim neyi bildi? İşaretle',
+    legend:       'Duyguyu bildi +2 · Aynı/farklıyı bildi +1',
   },
 
   roundResult: {
@@ -91,6 +156,8 @@ export var STRINGS = {
   },
 
   scoreboard: {
+    label:    'Skor',
+    progress: (a, b) => `${a}/${b}`,
     title:    'Sıralama',
     rounds:   'tur',
     rankUp:   (n) => `↑ ${n} sıra`,
@@ -113,7 +180,7 @@ export var STRINGS = {
     vibLabel:   'Titreşim',
     // Karma mod: yalnız yetişkin ve genç
     ageOptions: [ { value:'yetiskin', label:'Yetişkin' }, { value:'genc', label:'Genç' } ],
-    timerLabel: 'SÜRE',
+    timerLabel: 'SÜRE (kişi başı)',
   },
 
 };

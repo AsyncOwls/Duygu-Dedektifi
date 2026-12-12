@@ -1,15 +1,20 @@
+/* Duygu aileleri — 7 aile × 10 duygu ("7 rengi tamamla" bonusu buna bağlı).
+   Psikolog revizyonu: yaklaşma duyguları (Aşk, Hayranlık, Arzu, Tutku) öfke
+   ailesinden çıkarıldı; değer/tutum/yetenek olan kartlar (Sorumluluk, Adalet,
+   Rekabet, Yaratıcılık, İnat, Empati, Bağışlama, Şevk, Gözü Kalmak) yerine
+   gerçek duygular kondu; Lacivert "Güç Ailesi" oldu (güçlü/değerli hissetme).
+   Gradyanlar beyaz metin kontrastı için koyulaştırıldı. */
 export var GROUPS = [
   {
     key: 'red',
     name: 'Kırmızı',
     emoji: '❤️',
     family: 'Öfke Ailesi',
-    grad: 'linear-gradient(155deg,#FF6B7A,#E63946)',
+    grad: 'linear-gradient(155deg,#F2495C,#C62835)',
     tint: '#FFF0F2',
     text: 'white',
     emotions: [
-      'Nefret', 'Kızgınlık', 'Arzu', 'Sabırsızlık', 'İnat',
-      'İsyan', 'Hınç', 'Tutku', 'Hırs', 'Aşk'
+      'Kızgınlık', 'Nefret', 'Hınç', 'Sabırsızlık', 'İsyan', 'Kıskançlık', 'Haset', 'Tiksinti', 'Bıkkınlık', 'Küskünlük'
     ]
   },
   {
@@ -17,12 +22,11 @@ export var GROUPS = [
     name: 'Turuncu',
     emoji: '🧡',
     family: 'Heyecan Ailesi',
-    grad: 'linear-gradient(155deg,#FFA552,#FF6B00)',
+    grad: 'linear-gradient(155deg,#FF8A3D,#E05500)',
     tint: '#FFF3E8',
     text: 'white',
     emotions: [
-      'Heyecan', 'Coşku', 'Merak', 'Cesaret', 'Şaşkınlık',
-      'Heves', 'İlham', 'Yaratıcılık', 'Şevk', 'Büyülenme'
+      'Heyecan', 'Coşku', 'Merak', 'Şaşkınlık', 'Heves', 'İlham', 'Büyülenme', 'Tutku', 'Arzu', 'Beklenti'
     ]
   },
   {
@@ -34,8 +38,7 @@ export var GROUPS = [
     tint: '#FFF9E5',
     text: '#3a2a00',
     emotions: [
-      'Mutluluk', 'Neşe', 'Umut', 'Gurur', 'Özgürlük',
-      'Tatmin', 'Keyif', 'Rahatlama', 'Özgüven', 'Zafer'
+      'Mutluluk', 'Sevinç', 'Neşe', 'Umut', 'Gurur', 'Özgürlük', 'Tatmin', 'Keyif', 'Rahatlama', 'Zafer'
     ]
   },
   {
@@ -43,12 +46,11 @@ export var GROUPS = [
     name: 'Yeşil',
     emoji: '💚',
     family: 'Sevgi Ailesi',
-    grad: 'linear-gradient(155deg,#4FE88F,#14B859)',
+    grad: 'linear-gradient(155deg,#2FC46F,#0E8F45)',
     tint: '#E8FBF0',
     text: 'white',
     emotions: [
-      'Sevgi', 'Şefkat', 'Güven', 'Merhamet', 'Şükran',
-      'Huzur', 'Bağışlama', 'Aidiyet', 'Empati', 'Sakinlik'
+      'Sevgi', 'Aşk', 'Şefkat', 'Merhamet', 'Güven', 'Şükran', 'Huzur', 'Sakinlik', 'Aidiyet', 'Hayranlık'
     ]
   },
   {
@@ -56,7 +58,7 @@ export var GROUPS = [
     name: 'Mavi',
     emoji: '💙',
     family: 'Üzüntü Ailesi',
-    grad: 'linear-gradient(155deg,#5FB8FF,#0B7ED8)',
+    grad: 'linear-gradient(155deg,#3A9BF0,#0A63B0)',
     tint: '#E8F4FE',
     text: 'white',
     emotions: [
@@ -67,14 +69,13 @@ export var GROUPS = [
   {
     key: 'navy',
     name: 'Lacivert',
-    emoji: '🔹',
-    family: 'Kararlılık Ailesi',
-    grad: 'linear-gradient(155deg,#667BFE,#2235C4)',
+    emoji: '🔷',
+    family: 'Güç Ailesi',
+    grad: 'linear-gradient(155deg,#4A5BE0,#1A2A9E)',
     tint: '#ECEEFF',
     text: 'white',
     emotions: [
-      'Kararlılık', 'Hayranlık', 'Sadakat', 'Sorumluluk', 'Kıskançlık',
-      'Adalet', 'Suçluluk', 'Kibir', 'Onur', 'Rekabet'
+      'Kararlılık', 'Cesaret', 'Özgüven', 'Onur', 'Sadakat', 'Hırs', 'Kibir', 'Yetkinlik', 'Haklılık', 'Değerlilik'
     ]
   },
   {
@@ -82,12 +83,11 @@ export var GROUPS = [
     name: 'Mor',
     emoji: '💜',
     family: 'Korku Ailesi',
-    grad: 'linear-gradient(155deg,#C674FF,#8A2BE2)',
+    grad: 'linear-gradient(155deg,#B05CF0,#7A1FD0)',
     tint: '#F5EBFE',
     text: 'white',
     emotions: [
-      'Korku', 'Kaygı', 'Utanç', 'Kafa Karışıklığı', 'Güvensizlik',
-      'Gözü Kalmak', 'Yetersizlik', 'Mahcubiyet', 'Tedirginlik', 'Panik'
+      'Korku', 'Kaygı', 'Utanç', 'Suçluluk', 'Kafa Karışıklığı', 'Güvensizlik', 'Yetersizlik', 'Mahcubiyet', 'Tedirginlik', 'Panik'
     ]
   }
 ];

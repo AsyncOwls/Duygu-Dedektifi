@@ -2,13 +2,16 @@ import React from 'react';
 import { GROUPS } from '../data/emotions';
 import { IS_IOS } from '../data/players';
 import { STRINGS } from '../data/strings';
-import { getEmotionCard, isPlayable } from '../data/emotionCards';
-import { TurnHeader, IconChangeBtn, PlayingCard, CardBack, emoColor, onEmo } from '../components/shared';
+import { isPlayable } from '../data/emotionCards';
+import { SCENES, SCENES_GENC } from '../data/scenes';
+import { TurnHeader, SceneCard, FloatingBubbles } from '../components/shared';
+import { ShakePrompt, TimerBar, GradPill, BottomBar, CountdownCover, TimeUpCover, gradColor } from '../components/turnParts';
 
 /* ─── TURN SCREEN ───────────────────────────────────────────────
-   Telefon sallanınca (veya dokununca) oyunda daha önce çıkmamış bir duygu
-   çekilir. Kartta 3 ipucu kelime çıkar; oyuncu Başla'ya basar ve sayaç boyunca
-   bu kelimelerle (biri, ikisi ya da üçü) bir hikâye anlatır. (Sahne kartı yok.) */
+   Duygu + sahne tek kartta (ilk versiyon). Telefon sallanınca (veya dokununca)
+   oyunda daha önce çıkmamış bir sahne ve o sahnenin renk ailelerinden bir duygu
+   çekilir. Kartın altındaki noktalar sahnede çıkabilecek renkleri gösterir.
+   Oyuncu Başla'ya basar, 3-2-1 sayımından sonra sayaç boyunca anlatır. */
 
 var ALL_EMOTIONS = GROUPS.flatMap(g => g.emotions.map(e => ({ emotion: e, group: g })));
 
@@ -59,71 +62,45 @@ function haptic(pattern) {
   if (IS_IOS) iosHaptic();
 }
 
-// Bu yaş kategorisinde oynanabilir, mümkünse oyunda henüz çıkmamış bir duygu.
-function pickEmotion(age, usedKeys, excludeEmotion) {
-  let pool = ALL_EMOTIONS.filter(it => isPlayable(it.emotion, age) && it.emotion !== excludeEmotion);
+function scenePool(age) { return age === 'genc' ? SCENES_GENC : SCENES; }
+function sceneKey(s) { return s.title; }
+
+// Sahnenin renk ailelerinden, bu yaşta oynanabilir (mümkünse çıkmamış) bir duygu.
+function pickEmotionForScene(groups, age, usedKeys, excludeEmotion) {
+  let pool = ALL_EMOTIONS.filter(it => groups.includes(it.group.key) && isPlayable(it.emotion, age) && it.emotion !== excludeEmotion);
+  if (!pool.length) pool = ALL_EMOTIONS.filter(it => groups.includes(it.group.key));
   if (!pool.length) pool = ALL_EMOTIONS.slice();
   const fresh = pool.filter(it => usedKeys.indexOf(it.emotion) === -1);
   if (fresh.length) pool = fresh;
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-/* ─── KELİME KARTI ───
-   Oyun kartı: köşe indeksleri, ortada duygu adı, altında 3 ipucu kelime.
-   ready (sayaç başlamadan önce): duyguyu değiştir (↻) düğmesi görünür. */
-function WordCard({ emotion, group, card, ready, onChangeEmotion, flipKey }) {
-  return (
-    <PlayingCard
-      flipKey={flipKey}
-      group={group}
-      emotion={emotion}
-      label={STRINGS.turn.storyTitle}
-      action={ready ? <IconChangeBtn onClick={onChangeEmotion} /> : null}
-    >
-      {card.kelimeler.map((w, n) => (
-        <React.Fragment key={n}>
-          {n > 0 && <span className="dd-story-dot" style={{ background: emoColor(group) }} />}
-          <div className="dd-story-word">{w}</div>
-        </React.Fragment>
-      ))}
-    </PlayingCard>
-  );
+// Oyunda çıkmamış bir sahne (tükenince havuz sıfırlanır); groupKey verilirse o renge uyumlu.
+function pickScene(age, usedScenes, groupKey, excludeKey) {
+  let pool = scenePool(age);
+  if (groupKey) {
+    const compat = pool.filter(s => s.groups && s.groups.includes(groupKey));
+    if (compat.length >= 3) pool = compat;
+  }
+  let avail = pool.filter(s => usedScenes.indexOf(sceneKey(s)) === -1 && sceneKey(s) !== excludeKey);
+  if (!avail.length) avail = pool.filter(s => sceneKey(s) !== excludeKey);
+  if (!avail.length) avail = pool;
+  return avail[Math.floor(Math.random() * avail.length)];
 }
 
-/* ─── BEKLEME: telefonu alan oyuncu + kapalı deste — salla/döndür ya da dokun ───
-   Oyuncu adı burada büyük gösterilir (telefonun kime geçeceği); üst barda tekrar edilmez. */
-function ShakePrompt({ onDraw, playerName, playerAnimal, groupName }) {
-  return (
-    <div
-      onClick={onDraw}
-      className="dd-center enter"
-      style={{ flex:1, width:'100%', gap:'var(--sp-5)', cursor:'pointer', padding:'var(--sp-4)' }}
-    >
-      <CardBack style={{ '--card-w':'min(200px, 52vw, calc((100dvh - 360px) * 0.714))' }}>📱</CardBack>
-      <div className="dd-heading-block">
-        {groupName && <div className="dd-eyebrow">{groupName}</div>}
-        <div className="dd-title">{playerAnimal} {playerName}</div>
-        <div className="dd-sub">{IS_IOS ? STRINGS.turn.rotateHint : STRINGS.turn.shakeHint}</div>
-        <div className="dd-muted" style={{ marginTop:'var(--sp-1)' }}>👆 {STRINGS.turn.shakeTap}</div>
-      </div>
-    </div>
-  );
-}
-
-export function TurnScreen({ playerName, playerAnimal, initialAge, onEmotionDrawn, onTurnEnd, onEmotionUsed, usedEmotions, onListOpen, onScoreOpen, onHome, timerDuration, vibrationEnabled, groupName }) {
+export function TurnScreen({ playerName, playerAnimal, playerGrad, initialAge, onEmotionDrawn, onTurnEnd, onEmotionUsed, usedEmotions, usedScenes = [], onSceneUsed, onListOpen, onScoreOpen, onHome, timerDuration, vibrationEnabled, groupName }) {
   /* ── Durum ── */
   const age = initialAge || 'yetiskin';   // 'cocuk' | 'genc' | 'yetiskin'
   const [phase, setPhase] = React.useState('idle'); // 'idle' | 'revealed'
   const [emo, setEmo] = React.useState(null);        // { emotion, group }
+  const [scene, setScene] = React.useState(null);    // { title, body, question, groups }
+  const [animKey, setAnimKey] = React.useState(0);
   const [timeUp, setTimeUp] = React.useState(false); // yalnız süre dolunca: "Süre Doldu" örtüsü
   const emotion = emo && emo.emotion;
   const group = emo && emo.group;
 
-  /* ── Kelime kartı: 3 ipucu gösterilir, Başla'ya basılınca sayaç ── */
+  /* ── Kart açık, Başla'ya basılınca 3-2-1 ve sayaç ── */
   const [ready, setReady] = React.useState(false); // kart açık, sayaç henüz başlamadı
-  const [cardIdx, setCardIdx] = React.useState(0); // duygunun kartlarından hangisi
-  const entry = emotion ? getEmotionCard(emotion, age) : null;
-  const card = entry ? { kelimeler: entry.kartlar[cardIdx % entry.kartlar.length] } : null;
 
   /* ── Sayaç ── */
   const TOTAL = [60, 90, 120].includes(timerDuration) ? timerDuration : 90;
@@ -142,6 +119,7 @@ export function TurnScreen({ playerName, playerAnimal, initialAge, onEmotionDraw
 
   function markUsed() {
     if (emotion) onEmotionUsed(emotion); // oyunda çıkan duygular tekrar gelmesin
+    if (scene && onSceneUsed) onSceneUsed(sceneKey(scene));
   }
 
   // Süre doldu: titreşim + örtü (anlatıcı cümlesini bitirir, sonra tahminlere geçilir).
@@ -166,11 +144,8 @@ export function TurnScreen({ playerName, playerAnimal, initialAge, onEmotionDraw
     onTurnEnd();
   }
 
-  /* ── Yeni duygu göster: kart açılır, sayaç sıfırlanır ── */
+  /* ── Duygu göster: kart açılır, sayaç sıfırlanır ── */
   function showEmotion(e) {
-    // Duygunun kartlarından biri rastgele (aynı duygu her seferinde farklı kelimelerle gelebilir)
-    const ent = getEmotionCard(e.emotion, age);
-    setCardIdx(ent ? Math.floor(Math.random() * ent.kartlar.length) : 0);
     setEmo(e);
     onEmotionDrawn({ emotion: e.emotion, group: e.group, age });
     setPhase('revealed');
@@ -178,9 +153,12 @@ export function TurnScreen({ playerName, playerAnimal, initialAge, onEmotionDraw
     setStarted(false); setTimeLeft(TOTAL); setEnded(false); setCountdown(0);
   }
 
-  /* ── Çekme: oyunda çıkmamış bir duygu ── */
+  /* ── Çekme: çıkmamış sahne + o sahnenin renklerinden bir duygu ── */
   function drawNew() {
-    showEmotion(pickEmotion(age, usedEmotions, null));
+    const sc = pickScene(age, usedScenes, null, null);
+    setScene(sc);
+    setAnimKey(k => k + 1);
+    showEmotion(pickEmotionForScene(sc.groups, age, usedEmotions, null));
     if (vibrationEnabled !== false) haptic([0, 45, 30, 60]);
   }
 
@@ -193,7 +171,7 @@ export function TurnScreen({ playerName, playerAnimal, initialAge, onEmotionDraw
   /* ── Yeni tur: "Telefonu Döndür/Salla" ekranına geri dön ── */
   function backToIdle() {
     setPhase('idle');
-    setEmo(null);
+    setEmo(null); setScene(null);
     setStarted(false); setTimeLeft(TOTAL); setEnded(false); setCountdown(0);
     setReady(false);
   }
@@ -204,10 +182,18 @@ export function TurnScreen({ playerName, playerAnimal, initialAge, onEmotionDraw
     else onHome();
   }
 
-  /* ── Duyguyu değiştir (↻): yeni kart ── */
+  /* ── Duyguyu değiştir (↻ üstte): sahne sabit, sahnenin renklerinden yeni duygu ── */
   function changeEmotion() {
+    if (!emo || !scene) return;
+    showEmotion(pickEmotionForScene(scene.groups, age, usedEmotions, emotion));
+    if (vibrationEnabled !== false) haptic(25);
+  }
+
+  /* ── Sahneyi değiştir (↻ altta): duygu sabit, o renge uyumlu yeni sahne ── */
+  function changeScene() {
     if (!emo) return;
-    showEmotion(pickEmotion(age, usedEmotions, emotion));
+    setScene(pickScene(age, usedScenes, group.key, scene && sceneKey(scene)));
+    setAnimKey(k => k + 1);
     if (vibrationEnabled !== false) haptic(25);
   }
 
@@ -274,22 +260,15 @@ export function TurnScreen({ playerName, playerAnimal, initialAge, onEmotionDraw
   }
 
 
-  const mins = Math.floor(timeLeft / 60);
-  const secs = timeLeft % 60;
-  const timeStr = `${mins}:${String(secs).padStart(2, '0')}`;
-  const isUrgent = timeLeft <= 10;
-  const progress = timeLeft / TOTAL;
-  // Kart, ekran yüksekliğine sığacak şekilde (2.5:3.5 oranı korunur)
-  const cardW = 'min(300px, 82vw, calc((100dvh - 196px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 0.714))';
-
-  // Geri sayım / süre doldu örtüsü, seçilen duygunun düz renginde
-  const coverBg = group ? emoColor(group) : 'var(--accent)';
-  const coverInk = group ? onEmo(group) : 'var(--on-accent)';
+  const cardW = 'min(280px, 72vw, calc((100dvh - 210px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 0.595))';
+  // Örtüler seçilen duygunun renginde
+  const overlayColor = gradColor(group && group.grad, '#FAF7F2');
 
   return (
-    <div className="dd-screen">
+    <div style={{ position:'relative', display:'flex', flexDirection:'column', flex:1, minHeight:0, background:'#FAF7F2' }}>
       <TurnHeader
-        playerName={phase === 'idle' ? null : playerName}
+        playerName={playerName}
+        playerGrad={playerGrad}
         playerAnimal={playerAnimal}
         groupName={groupName}
         onScoreOpen={onScoreOpen}
@@ -298,66 +277,45 @@ export function TurnScreen({ playerName, playerAnimal, initialAge, onEmotionDraw
       />
 
       {phase === 'idle' ? (
-        <div style={{ flex:1, minHeight:0, display:'flex', flexDirection:'column', paddingBottom:'calc(var(--safe-b) + var(--sp-4))' }}>
-          <ShakePrompt onDraw={handlePromptDraw} playerName={playerName} playerAnimal={playerAnimal} groupName={groupName} />
+        <div style={{ flex:1, display:'flex', flexDirection:'column', padding:'clamp(8px,3vw,20px) clamp(16px,4vw,24px) calc(env(safe-area-inset-bottom,0px) + 20px)' }}>
+          <ShakePrompt playerGrad={playerGrad} playerAnimal={playerAnimal} onDraw={handlePromptDraw} />
         </div>
       ) : (
         <React.Fragment>
-          <div className="dd-center" style={{ flex:1, minHeight:0, padding:'var(--sp-2) var(--sp-4)', overflow:'hidden', '--card-w': cardW }}>
-            {card && (
-              <WordCard
-                flipKey={emotion + ':' + cardIdx}
-                emotion={emotion} group={group} card={card}
-                ready={ready}
-                onChangeEmotion={changeEmotion}
-              />
-            )}
+          <div style={{ flex:1, minHeight:0, position:'relative', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:'clamp(10px,3vw,16px) clamp(16px,5vw,24px)', overflow:'hidden' }}>
+            <FloatingBubbles />
+            <div style={{ position:'relative', zIndex:1, display:'flex', flexDirection:'column', alignItems:'center' }}>
+              {scene && (
+                <SceneCard
+                  width={cardW}
+                  scene={scene} emotion={emotion} group={group} animKey={animKey}
+                  displayNum={usedScenes.length + 1}
+                  onChangeEmotion={ready ? changeEmotion : null}
+                  onChangeScene={ready ? changeScene : null}
+                />
+              )}
+            </div>
           </div>
 
-          <div className="dd-footer">
+          <BottomBar>
             {ready ? (
-              <button
-                className="dd-btn"
-                onClick={startStory}
-                style={{ maxWidth:340 }}
-              >{STRINGS.turn.startBtn}</button>
+              <GradPill width={cardW} grad={group && group.grad} textColor={group && group.text} onClick={startStory}>
+                {STRINGS.turn.startBtn}
+              </GradPill>
             ) : (
-              <div style={{ width:'100%', maxWidth:340, display:'flex', gap:'var(--sp-2)' }}>
-                <div className={'dd-timer' + (isUrgent ? ' is-urgent' : '')} role="timer" aria-live="off">
-                  <span>{timeStr}</span>
-                  <span className="dd-timer__bar" style={{ width: (progress * 100) + '%', background: isUrgent ? 'var(--danger)' : emoColor(group) }} />
-                </div>
-                <button className="dd-btn" onClick={handleEnd} style={{ width:'auto', flexShrink:0 }}>
-                  ✓ {STRINGS.turn.finishBtn}
-                </button>
-              </div>
+              <TimerBar width={cardW} timeLeft={timeLeft} grad={group && group.grad} finishLabel={'✓ ' + STRINGS.turn.finishBtn} onFinish={handleEnd} />
             )}
-          </div>
+          </BottomBar>
         </React.Fragment>
       )}
 
-      {/* Süre doldu örtüsü */}
       {phase === 'revealed' && timeUp && (
-        <div className="dd-cover" style={{ background: coverBg, color: coverInk }}>
-          <div className="dd-heading-block" style={{ animation:'dd-count 220ms var(--ease) both' }}>
-            <span style={{ fontSize:64, lineHeight:1 }}>⏳</span>
-            <span className="dd-title" style={{ color:'inherit' }}>Süre Doldu!</span>
-          </div>
-          <button className="dd-btn dd-btn--light" onClick={onTurnEnd} style={{ maxWidth:320 }}>Tahminleri Al →</button>
-        </div>
+        <TimeUpCover color={overlayColor} buttonLabel="Tahminleri Al →" onContinue={onTurnEnd} />
       )}
 
-      {/* 3-2-1 geri sayım — seçilen duygunun renginde düz örtü */}
       {phase === 'revealed' && countdown > 0 && (
-        <div className="dd-cover" style={{ background: coverBg, color: coverInk }}>
-          <span key={countdown} style={{
-            fontWeight:900, lineHeight:1, fontSize:'clamp(120px,40vw,180px)',
-            fontVariantNumeric:'tabular-nums',
-            animation:'dd-count 260ms var(--ease) both',
-          }}>{countdown}</span>
-        </div>
+        <CountdownCover count={countdown} color={overlayColor} groups={scene && scene.groups} caption={STRINGS.turn.possibleColors} />
       )}
-
     </div>
   );
 }

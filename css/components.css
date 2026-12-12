@@ -778,3 +778,19 @@
   .dd-footer { padding-left: var(--sp-3); padding-right: var(--sp-3); }
   .dd-tile { padding: var(--sp-4) var(--sp-2); }
 }
+
+/* ============ İKİLİ SAHNE: tahmin işaret düğmesi ============ */
+.dd-toggle {
+  min-width: 44px;
+  height: 40px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--line);
+  background: var(--bg-2);
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink-3);
+  opacity: 0.55;
+  transition: background var(--dur), border-color var(--dur), opacity var(--dur);
+}
+.dd-toggle.is-on { opacity: 1; background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }

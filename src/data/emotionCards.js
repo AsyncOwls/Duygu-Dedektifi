@@ -11,7 +11,8 @@
  * Tedirginlik / Panik, Utanç / Mahcubiyet / Suçluluk) ayırt edici ipuçlarıyla
  * ayrılır. Her öğe tek başına da bir hikâye tohumu olabilir.
  *
- * Her duygu:
+ * Her duygu (kartlar yalnız eski kelime modunda kullanılıyordu; İkili Sahne
+ * ve Klasik sahne kartı yalnız `not` alanını kullanır):
  *   kartlar   → 3 kart × 3 öğe; her çekilişte biri rastgele gösterilir.
  *               Aynı duygunun kartları farklı dünyalara yaslanır.
  *   not       → psikolog notu; yalnızca cevap açıklandıktan sonra gösterilir
@@ -57,7 +58,7 @@ export var CARDS = {
         ["Son ders", "Duvar saati", "Zil"],
         ["Görüldü, cevap yok", "Yazıyor...", "Ayak tıkırtısı"],
       ],
-      not: "Bir şeyi çok önemsediğini gösterir; derin bir nefes beklemeyi kolaylaştırır.", zorluk: 2,
+      not: "Bir şeyi çok önemsediğini gösterir; beklerken nefesine odaklanmak süreyi kolaylaştırır.", zorluk: 2,
     },
     "İnat": {
       kartlar: [
@@ -377,7 +378,7 @@ export var CARDS = {
         ["Kimse yazmadı", "Sessiz grup", "Cumartesi akşamı"],
         ["Yeni şehir", "Tanıdık yok", "Pencere"],
       ],
-      not: "Bağ kurma ihtiyacının sinyali; çok genç hisseder, küçük bir adım değiştirebilir.", zorluk: 2,
+      not: "Bağ kurma ihtiyacının sinyali; gençlerin çoğu bunu yaşar, küçük bir adım çok şeyi değiştirebilir.", zorluk: 2,
     },
     "Pişmanlık": {
       kartlar: [
@@ -401,7 +402,7 @@ export var CARDS = {
         ["Takım seçimi", "Son kalan", "Ayakkabı bağcığı"],
         ["Fısıltılar", "Yaklaşınca susmak", "Dönen sırtlar"],
       ],
-      not: "Beyin bunu fiziksel acı gibi işler; hissetmen çok doğal ve gerçek.", zorluk: 2,
+      not: "Dışlanmak gerçekten acıtır; bu, ait olmanın ne kadar önemli olduğunu gösterir. Hissetmen çok doğal.", zorluk: 2,
     },
     "Boşluk": {
       kartlar: [
@@ -433,7 +434,7 @@ export var CARDS = {
         ["Yağmurlu pazar", "Siyah beyaz fotoğraflar", "Gri gökyüzü"],
         ["Yaz bitiyor", "Boş plaj", "Akşamüstü"],
       ],
-      not: "Belli bir sebebi olmayan, biraz tatlı bir hüzün; şarkıların ilham kaynağı.", zorluk: 3,
+      not: "Yumuşak, tatlı-acı bir hüzün; uzun sürer ve ağırlaşırsa güvendiğin biriyle konuş.", zorluk: 3,
     },
 
     /* 🔹 Lacivert — Kararlılık Ailesi */
@@ -499,7 +500,7 @@ export var CARDS = {
         ["Kazanan takım", "Rakibe parmak", "Tek yıldız benim"],
         ["Yeni telefon", "Herkesinki eski", "Masaya bırakmak"],
       ],
-      not: "Kendini beğenmişlik de denir. Çoğu zaman içteki güvensizliği saklar.", zorluk: 2,
+      not: "Kendini üstün gösterme isteği; çoğu zaman altında görülme ihtiyacı ya da kırılganlık yatar.", zorluk: 2,
     },
     "Onur": {
       kartlar: [
@@ -599,6 +600,44 @@ export var CARDS = {
       ],
       not: "Bedenin geçici bir alarmı; yavaş nefes alıp vermek dalgayı geçirir.", zorluk: 1,
     },
+
+    /* ── Psikolog revizyonu ile eklenen duygular (yalnız not; ipucu kartı yok) ── */
+    "Haset": {
+      kartlar: [],
+      not: "Başkasında olanı istemek insani; neyi özlediğini gösterir, onu kendi yolunla arayabilirsin.", zorluk: 3,
+    },
+    "Tiksinti": {
+      kartlar: [],
+      not: "Bedeninin 'bu bana iyi gelmez' deme biçimi; seni zararlı şeylerden uzak tutar.", zorluk: 1,
+    },
+    "Bıkkınlık": {
+      kartlar: [],
+      not: "Aynı şey çok tekrarlanınca gelir; bir mola ya da küçük bir değişiklik iyi gelir.", zorluk: 2,
+    },
+    "Küskünlük": {
+      kartlar: [],
+      not: "Kırılınca uzaklaşmak normal; hazır olunca ne hissettiğini söylemek bağı onarır.", zorluk: 2,
+    },
+    "Beklenti": {
+      kartlar: [],
+      not: "Bir şeyin olmasını iple çekmek; heyecanla kaygı aynı anda olabilir.", zorluk: 2,
+    },
+    "Sevinç": {
+      kartlar: [],
+      not: "Güzel bir şeye anında verilen cevap; kısa sürse de günü aydınlatır.", zorluk: 1,
+    },
+    "Yetkinlik": {
+      kartlar: [],
+      not: "'Bunu yapabiliyorum' hissi; pratikle büyür, hatalar da yolun parçası.", zorluk: 3,
+    },
+    "Haklılık": {
+      kartlar: [],
+      not: "Doğru bildiğinin yanında durmak; karşındakini dinlemek onu daha da güçlendirir.", zorluk: 3,
+    },
+    "Değerlilik": {
+      kartlar: [],
+      not: "Görüldüğünü ve önemsendiğini hissetmek; değerin başkalarının onayına bağlı değil.", zorluk: 3,
+    },
   },
 
   /* ════════════════════ YETİŞKİN ════════════════════ */
@@ -683,7 +722,7 @@ export var CARDS = {
         ["Emekli terzi", "Kırk yıllık eş", "Eski plak"],
         ["İş seyahati", "Gecikmeli uçak", "Yan koltuk"],
       ],
-      not: "Yaşın kaç olursa olsun, kalbin hâlâ şaşırtabildiğini hatırlatan güzel bir sarsıntı.", zorluk: 1,
+      not: "Kalbin bir başkasına doğru açılması; insanı hem hafifletir hem savunmasız kılar.", zorluk: 1,
     },
 
     /* 🧡 Turuncu — Heyecan Ailesi */
@@ -1176,6 +1215,44 @@ export var CARDS = {
         ["Küçük yeğen", "Kalabalık çarşı", "Kırmızı mont"],
       ],
       not: "Alarm sisteminin en yüksek sesi; dalga gibi yükselir ve mutlaka geri çekilir.", zorluk: 1,
+    },
+
+    /* ── Psikolog revizyonu ile eklenen duygular (yalnız not; ipucu kartı yok) ── */
+    "Haset": {
+      kartlar: [],
+      not: "Başkasının şansı bize kendi eksikliğimizi hatırlatır; utanılacak değil, merak edilecek bir his.", zorluk: 3,
+    },
+    "Tiksinti": {
+      kartlar: [],
+      not: "En eski koruma refleksimiz; bazen yiyeceğe, bazen bir davranışa karşı yükselir.", zorluk: 1,
+    },
+    "Bıkkınlık": {
+      kartlar: [],
+      not: "Sabrın dolduğunu haber verir; neyin değişmesi gerektiğine işaret eder.", zorluk: 2,
+    },
+    "Küskünlük": {
+      kartlar: [],
+      not: "Öfke ile kırgınlığın sessiz karışımı; çoğu zaman 'beni fark et' demenin bir yolu.", zorluk: 2,
+    },
+    "Beklenti": {
+      kartlar: [],
+      not: "Gelecek bir şeye uzanan dikkat; umutla da gerginlikle de dolabilir.", zorluk: 2,
+    },
+    "Sevinç": {
+      kartlar: [],
+      not: "Anlık ve kıpır bir mutluluk; fark edip paylaşınca uzar.", zorluk: 1,
+    },
+    "Yetkinlik": {
+      kartlar: [],
+      not: "Emekle kazanılan sağlam bir zemin; bilmediğini kabul etmekle çelişmez.", zorluk: 3,
+    },
+    "Haklılık": {
+      kartlar: [],
+      not: "Haklı olmak güç verir; haklı kalırken kırmamak ise ustalık ister.", zorluk: 3,
+    },
+    "Değerlilik": {
+      kartlar: [],
+      not: "Kim olduğunla kabul gördüğün an; insanın en temel ihtiyaçlarından.", zorluk: 3,
     },
   },
 
