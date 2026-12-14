@@ -33,7 +33,7 @@ export var STRINGS = {
         shadow:  'rgba(30,185,84,0.5)',
         tag:     'ADIM 2',
         title:   'Anlat',
-        caption: 'Aynı olayı ikiniz de yaşadınız. Sırayla "ben ne yaptım?" diye anlatın.',
+        caption: 'Aynı olayı sen de yaşadın, partnerin de. Sırayla "ben ne yaptım?" diye anlat.',
         pills:   ['⏱️ kişi başı 45 sn', '🙊 duygunun adını söyleme'],
       },
       {
@@ -115,7 +115,7 @@ export var STRINGS = {
     passTo:       (name) => `Gördüm · ${name} alsın →`,
     showScene:    'Gördüm · Sahneyi aç →',
     sceneLabel:   'Ortak sahne',
-    order:        'Bu olayı ikiniz de yaşadınız',
+    order:        'Bu olayı sen de yaşadın, partnerin de',
     possibleColors: 'İki duygu da bu ailelerden',
     toGuesses:    'Tahminlere geç →',
     // Psikolog: anlatıcıya iskele + rol çerçevesi + geçme hakkı
@@ -125,8 +125,8 @@ export var STRINGS = {
     passHint:     'Bu kart iyi gelmiyorsa değiştir, sebep söylemen gerekmez.',
     skipScene:    'Bu sahneyi geç',
     guessRule:    'Herkes her anlatıcı için tek duygu söyler.',
-    reflectDiff:  'Aynı olay, iki farklı duygu. Olayın hangi yanına baktınız?',
-    reflectSame:  'Aynı duygu, farklı davranış. Neyi farklı yaptınız?',
+    reflectDiff:  'Aynı olay, iki farklı duygu. Sen olayın hangi yanına baktın?',
+    reflectSame:  'Aynı duygu, farklı davranış. Sen neyi farklı yaptın?',
     colFor:       (name) => name + "'" + genitive(name),
     colSame:      'Aynı mı?',
     colOne:       'Duygu',
